@@ -1,0 +1,7 @@
+{
+  "name": "label",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/label/label.tsx", "type": "registry:ui" }]
+}

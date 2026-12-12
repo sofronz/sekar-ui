@@ -1,0 +1,7 @@
+{
+  "name": "button",
+  "type": "registry:ui",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/button/button.tsx", "type": "registry:ui" }]
+}

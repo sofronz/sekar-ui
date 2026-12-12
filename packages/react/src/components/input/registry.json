@@ -1,0 +1,7 @@
+{
+  "name": "input",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/input/input.tsx", "type": "registry:ui" }]
+}

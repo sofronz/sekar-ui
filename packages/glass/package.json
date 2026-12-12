@@ -1,0 +1,14 @@
+{
+  "name": "@karina/glass",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./index.css": "./src/index.css",
+    "./glass.css": "./src/glass.css",
+    "./base.css": "./src/base.css",
+    "./fallbacks.css": "./src/fallbacks.css"
+  },
+  "files": [
+    "src"
+  ]
+}

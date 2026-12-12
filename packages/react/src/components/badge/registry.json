@@ -1,0 +1,7 @@
+{
+  "name": "badge",
+  "type": "registry:ui",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/badge/badge.tsx", "type": "registry:ui" }]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "sheet",
+  "type": "registry:ui",
+  "dependencies": ["@radix-ui/react-dialog", "class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/sheet/sheet.tsx", "type": "registry:ui" }]
+}

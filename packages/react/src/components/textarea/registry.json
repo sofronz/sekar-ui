@@ -1,0 +1,7 @@
+{
+  "name": "textarea",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/textarea/textarea.tsx", "type": "registry:ui" }]
+}

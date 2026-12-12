@@ -1,0 +1,7 @@
+{
+  "name": "chart",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/chart/chart.tsx", "type": "registry:ui" }]
+}

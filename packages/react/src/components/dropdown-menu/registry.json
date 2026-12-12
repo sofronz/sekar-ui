@@ -1,0 +1,7 @@
+{
+  "name": "dropdown-menu",
+  "type": "registry:ui",
+  "dependencies": ["@radix-ui/react-dropdown-menu", "clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/dropdown-menu/dropdown-menu.tsx", "type": "registry:ui" }]
+}

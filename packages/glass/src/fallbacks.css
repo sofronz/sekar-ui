@@ -1,0 +1,32 @@
+/* Browser tanpa backdrop-filter → pakai surface opak. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .k-glass,
+  .k-glass-strong {
+    background-color: var(--k-color-surface-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Reduced transparency → matikan blur (background sudah opak via tokens). */
+@media (prefers-reduced-transparency: reduce) {
+  .k-glass,
+  .k-glass-strong {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+[data-transparency="reduced"] .k-glass,
+[data-transparency="reduced"] .k-glass-strong {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media print {
+  .k-glass,
+  .k-glass-strong {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

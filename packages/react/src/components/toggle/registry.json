@@ -1,0 +1,7 @@
+{
+  "name": "toggle",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/toggle/toggle.tsx", "type": "registry:ui" }]
+}

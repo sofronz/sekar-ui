@@ -1,0 +1,7 @@
+{
+  "name": "toast",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/toast/toast.tsx", "type": "registry:ui" }]
+}

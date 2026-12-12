@@ -1,0 +1,7 @@
+{
+  "name": "card",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/card/card.tsx", "type": "registry:ui" }]
+}

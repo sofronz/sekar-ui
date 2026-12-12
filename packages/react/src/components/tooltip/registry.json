@@ -1,0 +1,7 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "dependencies": ["@radix-ui/react-tooltip", "clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/tooltip/tooltip.tsx", "type": "registry:ui" }]
+}

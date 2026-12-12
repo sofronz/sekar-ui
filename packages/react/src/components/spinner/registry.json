@@ -1,0 +1,7 @@
+{
+  "name": "spinner",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/spinner/spinner.tsx", "type": "registry:ui" }]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "dialog",
+  "type": "registry:ui",
+  "dependencies": ["@radix-ui/react-dialog", "clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/dialog/dialog.tsx", "type": "registry:ui" }]
+}

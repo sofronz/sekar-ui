@@ -1,0 +1,7 @@
+{
+  "name": "data-table",
+  "type": "registry:ui",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/data-table/data-table.tsx", "type": "registry:ui" }]
+}

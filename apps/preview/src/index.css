@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Wallpaper netral (grayscale) — vibrancy kaca di atas permukaan abu, ala macOS. */
+body {
+  background-color: var(--k-color-bg);
+  background-image:
+    radial-gradient(60rem 60rem at 8% -12%, color-mix(in srgb, var(--k-color-text) 12%, transparent), transparent 58%),
+    radial-gradient(52rem 52rem at 104% 6%, color-mix(in srgb, var(--k-color-text) 8%, transparent), transparent 55%),
+    radial-gradient(48rem 48rem at 50% 124%, color-mix(in srgb, var(--k-color-text) 10%, transparent), transparent 60%),
+    radial-gradient(38rem 38rem at 88% 84%, color-mix(in srgb, var(--k-color-text) 6%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--k-color-text) 4%, var(--k-color-bg)), var(--k-color-bg));
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}

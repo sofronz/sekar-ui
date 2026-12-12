@@ -1,0 +1,7 @@
+{
+  "name": "select",
+  "type": "registry:ui",
+  "dependencies": ["@radix-ui/react-select", "clsx", "tailwind-merge"],
+  "registryDependencies": ["tokens"],
+  "files": [{ "path": "components/select/select.tsx", "type": "registry:ui" }]
+}
