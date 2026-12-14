@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { cn } from "@sekar/react";
 import { COMPONENT_DOCS, type ComponentDoc } from "./components/registry";
 import { COMPONENT_USAGE } from "./components/usages";
@@ -20,9 +21,12 @@ function groupDocs(docs: ComponentDoc[]): Array<{ group: string; docs: Component
  *
  * Semua komponen ditampilkan sekaligus per grup, masing-masing dengan
  * preview interaktif dan bagian "Cara pakai" berisi contoh kode.
- * `focusId` dipakai sidebar untuk scroll ke komponen tertentu.
+ * Param route `componentId` dipakai untuk scroll ke komponen tertentu.
  */
-export function ComponentPage({ focusId }: { focusId?: string }) {
+export function ComponentPage() {
+  const { componentId } = useParams<{ componentId?: string }>();
+  const navigate = useNavigate();
+  const focusId = componentId ?? "";
   const { t, pick } = useLanguage();
   const groups = React.useMemo(() => groupDocs(COMPONENT_DOCS), []);
 
@@ -34,6 +38,7 @@ export function ComponentPage({ focusId }: { focusId?: string }) {
   }, [focusId]);
 
   const scrollTo = (id: string) => {
+    navigate(`/components/${id}`, { replace: true });
     document
       .getElementById(`component-${id}`)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });

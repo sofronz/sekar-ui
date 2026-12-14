@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   Badge,
   Button,
@@ -60,6 +61,7 @@ import {
   type UserStatus,
 } from "../data/users";
 import { useLanguage, type Language, type MessageKey } from "../i18n";
+import { decodeParam } from "../lib/route";
 
 const ROLE_ORDER: UserRole[] = ["owner", "admin", "editor", "viewer"];
 const STATUS_ORDER: UserStatus[] = ["active", "invited", "suspended"];
@@ -249,19 +251,22 @@ function UserDialog({
  * invite/edit, suspend/activate, reset password, dan detail pengguna.
  */
 export function Users() {
+  const { id: rawId } = useParams<{ id?: string }>();
+  const id = decodeParam(rawId);
+  const navigate = useNavigate();
   const { lang, t } = useLanguage();
   const { toast } = useToast();
   const [rows, setRows] = React.useState<ManagedUser[]>(managedUsers);
   const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
-  const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = React.useState(false);
   const [editingId, setEditingId] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [selectedId]);
+  }, [id]);
 
-  const active = selectedId ? rows.find((row) => row.id === selectedId) : undefined;
+  const active = id ? rows.find((row) => row.id === id) : undefined;
+  const detailPath = (rowId: string) => `/users/${rowId}`;
   const editing = editingId ? rows.find((row) => row.id === editingId) : undefined;
 
   const stats = React.useMemo(() => {
@@ -300,7 +305,7 @@ export function Users() {
 
   const handleDelete = (row: ManagedUser) => {
     setRows((prev) => prev.filter((item) => item.id !== row.id));
-    if (selectedId === row.id) setSelectedId(null);
+    if (id === row.id) navigate("/users");
     toast({ title: t("users.deletedToast"), description: row.name, variant: "danger" });
   };
 
@@ -411,7 +416,7 @@ export function Users() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => setSelectedId(row.id)}>
+              <DropdownMenuItem onSelect={() => navigate(detailPath(row.id))}>
                 <UsersIcon className="h-4 w-4" /> {t("users.viewDetail")}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setEditingId(row.id)}>
@@ -467,7 +472,7 @@ export function Users() {
       {active ? (
         <UserDetail
           user={active}
-          onBack={() => setSelectedId(null)}
+          onBack={() => navigate("/users")}
           onEdit={() => setEditingId(active.id)}
           onResetPassword={() => handleResetPassword(active)}
           onResendInvite={() => handleResendInvite(active)}
@@ -520,7 +525,7 @@ export function Users() {
             filters={filters}
             selectable
             onSelectionChange={(selected) => setSelectedIds(selected.map((row) => row.id))}
-            onRowClick={(row) => setSelectedId(row.id)}
+            onRowClick={(row) => navigate(detailPath(row.id))}
             pageSize={10}
             pageSizeOptions={[10, 25, 50]}
             defaultSort={{ key: "lastActive", dir: "desc" }}

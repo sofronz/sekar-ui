@@ -52,6 +52,7 @@ const messages = {
   "app.notifications": { id: "Notifikasi", en: "Notifications" },
   "app.globalSearch": { id: "Pencarian global", en: "Global search" },
   "app.navigation": { id: "Navigasi", en: "Navigation" },
+  "app.loadingPage": { id: "Memuat halaman…", en: "Loading page…" },
   "app.notFoundTitle": { id: "Halaman tidak ditemukan", en: "Page not found" },
   "app.notFoundDesc": { id: "Pilih menu di sidebar.", en: "Pick a menu from the sidebar." },
   "app.switchLanguage": { id: "Ganti bahasa", en: "Switch language" },

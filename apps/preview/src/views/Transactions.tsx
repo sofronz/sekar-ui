@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   Badge,
   Button,
@@ -49,6 +50,7 @@ import {
   type TxEventKind,
 } from "../data/transactions";
 import { useLanguage, type Language, type MessageKey } from "../i18n";
+import { decodeParam } from "../lib/route";
 
 const STATUS_ORDER: TransactionStatus[] = ["success", "pending", "failed", "refunded"];
 const METHOD_ORDER: PaymentMethod[] = ["qris", "bank_transfer", "credit_card", "ewallet"];
@@ -111,17 +113,20 @@ function StatusBadge({
  * dan berpindah ke detail transaksi saat baris diklik.
  */
 export function Transactions() {
+  const { id: rawId } = useParams<{ id?: string }>();
+  const id = decodeParam(rawId);
+  const navigate = useNavigate();
   const { lang, t } = useLanguage();
   const { toast } = useToast();
   const [rows, setRows] = React.useState<Transaction[]>(transactions);
   const [selected, setSelected] = React.useState<Transaction[]>([]);
-  const [selectedId, setSelectedId] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [selectedId]);
+  }, [id]);
 
-  const active = selectedId ? rows.find((row) => row.id === selectedId) : undefined;
+  const active = id ? rows.find((row) => row.id === id) : undefined;
+  const detailPath = (rowId: string) => `/transactions/${encodeURIComponent(rowId)}`;
 
   const stats = React.useMemo(() => {
     const success = rows.filter((row) => row.status === "success");
@@ -239,7 +244,7 @@ export function Transactions() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => setSelectedId(row.id)}>
+              <DropdownMenuItem onSelect={() => navigate(detailPath(row.id))}>
                 <Eye className="h-4 w-4" /> {t("tx.viewDetail")}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => handleCopy(row)}>
@@ -286,14 +291,14 @@ export function Transactions() {
     },
   ];
 
-  if (selectedId && !active) {
+  if (id && !active) {
     return (
       <ContentState
         state="error"
         title={t("tx.notFoundTitle")}
         description={t("tx.notFoundDesc")}
         action={
-          <Button variant="outline" onClick={() => setSelectedId(null)}>
+          <Button variant="outline" onClick={() => navigate("/transactions")}>
             {t("tx.back")}
           </Button>
         }
@@ -305,7 +310,7 @@ export function Transactions() {
     return (
       <TransactionDetail
         transaction={active}
-        onBack={() => setSelectedId(null)}
+        onBack={() => navigate("/transactions")}
         onRefund={() => handleRefund(active)}
         onRetry={() => handleRetry(active)}
         onCopy={() => handleCopy(active)}
@@ -363,7 +368,7 @@ export function Transactions() {
         filters={filters}
         selectable
         onSelectionChange={setSelected}
-        onRowClick={(row) => setSelectedId(row.id)}
+        onRowClick={(row) => navigate(detailPath(row.id))}
         pageSize={10}
         pageSizeOptions={[10, 20, 50]}
         defaultSort={{ key: "createdAt", dir: "desc" }}

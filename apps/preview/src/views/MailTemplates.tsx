@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, ContentState } from "@sekar/react";
 import { ChevronLeft, Mail } from "@sekar/icons";
 import { useLanguage } from "../i18n";
@@ -10,17 +11,14 @@ import { findMailTemplate, MAIL_TEMPLATES } from "./mail/registry";
  * Menampilkan galeri template email; memilih salah satu membuka preview
  * email lengkap dengan header From/Subject.
  */
-export function MailTemplates({
-  templateId,
-  onSelect,
-  onBack,
-}: {
-  templateId: string;
-  onSelect: (id: string) => void;
-  onBack: () => void;
-}) {
+export function MailTemplates() {
+  const { templateId = "" } = useParams<{ templateId?: string }>();
+  const navigate = useNavigate();
   const { t, pick } = useLanguage();
   const template = templateId ? findMailTemplate(templateId) : undefined;
+
+  const onSelect = (id: string) => navigate(`/mail/${id}`);
+  const onBack = () => navigate("/mail");
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });

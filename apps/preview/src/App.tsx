@@ -1,4 +1,5 @@
 import * as React from "react";
+import { HashRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import {
   SekarLogo,
   LayoutDashboard,
@@ -32,61 +33,71 @@ import {
   cn,
   useToast,
 } from "@sekar/react";
-import { Overview } from "./views/Overview";
-import { Transactions } from "./views/Transactions";
-import { Settings } from "./views/Settings";
-import { IconsPage } from "./views/IconsPage";
-import { Users } from "./views/Users";
-import { Products } from "./views/Products";
-import { Analytics } from "./views/Analytics";
-import { ComponentPage } from "./views/ComponentPage";
 import { COMPONENT_DOCS } from "./views/components/registry";
-import { PageGallery } from "./views/pages/PageGallery";
-import { PagePreview } from "./views/pages/PagePreview";
 import { PAGE_EXAMPLES } from "./views/pages/registry";
-import type { AppPageId } from "./views/pages/types";
-import { MailTemplates } from "./views/MailTemplates";
 import { MAIL_TEMPLATES } from "./views/mail/registry";
 import { Scene } from "./components/Scene";
 import { LanguageProvider, useLanguage, type MessageKey } from "./i18n";
 
-type Page =
-  | "dashboard"
-  | "transactions"
-  | "users"
-  | "products"
-  | "analytics"
-  | "settings"
-  | "icons"
-  | "components"
-  | "pages"
-  | "mail";
+const Overview = React.lazy(() =>
+  import("./views/Overview").then((module) => ({ default: module.Overview })),
+);
+const Transactions = React.lazy(() =>
+  import("./views/Transactions").then((module) => ({ default: module.Transactions })),
+);
+const Users = React.lazy(() =>
+  import("./views/Users").then((module) => ({ default: module.Users })),
+);
+const Products = React.lazy(() =>
+  import("./views/Products").then((module) => ({ default: module.Products })),
+);
+const Analytics = React.lazy(() =>
+  import("./views/Analytics").then((module) => ({ default: module.Analytics })),
+);
+const Settings = React.lazy(() =>
+  import("./views/Settings").then((module) => ({ default: module.Settings })),
+);
+const IconsPage = React.lazy(() =>
+  import("./views/IconsPage").then((module) => ({ default: module.IconsPage })),
+);
+const ComponentPage = React.lazy(() =>
+  import("./views/ComponentPage").then((module) => ({ default: module.ComponentPage })),
+);
+const PageGallery = React.lazy(() =>
+  import("./views/pages/PageGallery").then((module) => ({ default: module.PageGallery })),
+);
+const PagePreview = React.lazy(() =>
+  import("./views/pages/PagePreview").then((module) => ({ default: module.PagePreview })),
+);
+const MailTemplates = React.lazy(() =>
+  import("./views/MailTemplates").then((module) => ({ default: module.MailTemplates })),
+);
 
 const NOTIFICATIONS: {
   id: string;
   titleKey: MessageKey;
   descKey: MessageKey;
   minutes: number;
-  page: Page;
+  path: string;
 }[] = [
-  { id: "notif-order", titleKey: "notifications.orderTitle", descKey: "notifications.orderDesc", minutes: 2, page: "transactions" },
-  { id: "notif-payment", titleKey: "notifications.paymentTitle", descKey: "notifications.paymentDesc", minutes: 5, page: "transactions" },
-  { id: "notif-user", titleKey: "notifications.userTitle", descKey: "notifications.userDesc", minutes: 12, page: "users" },
-  { id: "notif-stock", titleKey: "notifications.stockTitle", descKey: "notifications.stockDesc", minutes: 30, page: "products" },
+  { id: "notif-order", titleKey: "notifications.orderTitle", descKey: "notifications.orderDesc", minutes: 2, path: "/transactions" },
+  { id: "notif-payment", titleKey: "notifications.paymentTitle", descKey: "notifications.paymentDesc", minutes: 5, path: "/transactions" },
+  { id: "notif-user", titleKey: "notifications.userTitle", descKey: "notifications.userDesc", minutes: 12, path: "/users" },
+  { id: "notif-stock", titleKey: "notifications.stockTitle", descKey: "notifications.stockDesc", minutes: 30, path: "/products" },
 ];
 
 const NAV: {
-  id: Page;
+  path: string;
   labelKey: MessageKey;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: "dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard },
-  { id: "transactions", labelKey: "nav.transactions", icon: ArrowLeftRight },
-  { id: "users", labelKey: "nav.users", icon: UsersIcon },
-  { id: "products", labelKey: "nav.products", icon: Package },
-  { id: "analytics", labelKey: "nav.analytics", icon: BarChart3 },
-  { id: "settings", labelKey: "nav.settings", icon: SettingsIcon },
-  { id: "icons", labelKey: "nav.icons", icon: Star },
+  { path: "/", labelKey: "nav.dashboard", icon: LayoutDashboard },
+  { path: "/transactions", labelKey: "nav.transactions", icon: ArrowLeftRight },
+  { path: "/users", labelKey: "nav.users", icon: UsersIcon },
+  { path: "/products", labelKey: "nav.products", icon: Package },
+  { path: "/analytics", labelKey: "nav.analytics", icon: BarChart3 },
+  { path: "/settings", labelKey: "nav.settings", icon: SettingsIcon },
+  { path: "/icons", labelKey: "nav.icons", icon: Star },
 ];
 
 /** Root: provider global. */
@@ -95,7 +106,9 @@ export function App() {
     <LanguageProvider>
       <TooltipProvider delayDuration={200}>
         <ToastProvider>
-          <Shell />
+          <HashRouter>
+            <Shell />
+          </HashRouter>
         </ToastProvider>
       </TooltipProvider>
     </LanguageProvider>
@@ -128,7 +141,7 @@ function ProfileMenu({
 }: {
   children: React.ReactNode;
   align?: "start" | "end";
-  onNavigate: (page: Page) => void;
+  onNavigate: (path: string) => void;
 }) {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -145,10 +158,10 @@ function ProfileMenu({
           </Badge>
         </div>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => onNavigate("settings")}>
+        <DropdownMenuItem onSelect={() => onNavigate("/settings")}>
           {t("profile.myProfile")}
         </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => onNavigate("settings")}>
+        <DropdownMenuItem onSelect={() => onNavigate("/settings")}>
           {t("profile.accountSettings")}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => toast({ title: t("profile.helpToast") })}>
@@ -166,13 +179,24 @@ function ProfileMenu({
 /** Shell aplikasi: sidebar panel + topbar + konten di atas scene. */
 function Shell() {
   const { lang, setLang, t, pick } = useLanguage();
-  const [page, setPage] = React.useState<Page>("dashboard");
-  const [componentId, setComponentId] = React.useState("");
-  const [pageExampleId, setPageExampleId] = React.useState("");
-  const [mailTemplateId, setMailTemplateId] = React.useState("");
-  const [componentsOpen, setComponentsOpen] = React.useState(false);
-  const [pagesOpen, setPagesOpen] = React.useState(false);
-  const [mailOpen, setMailOpen] = React.useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const pathname = location.pathname;
+  const [componentsOpen, setComponentsOpen] = React.useState(pathname.startsWith("/components"));
+  const [pagesOpen, setPagesOpen] = React.useState(pathname.startsWith("/pages"));
+  const [mailOpen, setMailOpen] = React.useState(pathname.startsWith("/mail"));
+  const componentId = pathname.startsWith("/components/")
+    ? decodeURIComponent(pathname.slice("/components/".length))
+    : "";
+  const pageExampleId = pathname.startsWith("/pages/")
+    ? decodeURIComponent(pathname.slice("/pages/".length))
+    : "";
+  const mailTemplateId = pathname.startsWith("/mail/")
+    ? decodeURIComponent(pathname.slice("/mail/".length))
+    : "";
+
+  const isActive = (path: string) =>
+    path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
   const [readIds, setReadIds] = React.useState<Set<string>>(
     () => new Set(["notif-stock"]),
   );
@@ -180,7 +204,7 @@ function Shell() {
 
   const openNotification = (item: (typeof NOTIFICATIONS)[number]) => {
     setReadIds((prev) => new Set(prev).add(item.id));
-    setPage(item.page);
+    navigate(item.path);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -189,64 +213,37 @@ function Shell() {
   };
 
   const goComponent = (id: string) => {
-    setComponentId(id);
-    if (page === "components") {
-      document
-        .getElementById(`component-${id}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      setPage("components");
-    }
+    navigate(`/components/${encodeURIComponent(id)}`);
   };
 
   const openComponents = () => {
     setComponentsOpen((open) => !open);
-    if (page !== "components") {
-      setComponentId("");
-      setPage("components");
+    if (!pathname.startsWith("/components")) {
+      navigate("/components");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  };
-
-  /** Navigasi ke halaman aplikasi asli (dipakai preview Pages). */
-  const goAppPage = (target: AppPageId) => {
-    setPage(target);
-    setPageExampleId("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const goPageExample = (id: string) => {
-    setPageExampleId(id);
-    if (page === "pages") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      setPage("pages");
-    }
+    navigate(`/pages/${id}`);
   };
 
   const openPages = () => {
     setPagesOpen((open) => !open);
-    if (page !== "pages") {
-      setPageExampleId("");
-      setPage("pages");
+    if (!pathname.startsWith("/pages")) {
+      navigate("/pages");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   const goMailTemplate = (id: string) => {
-    setMailTemplateId(id);
-    if (page === "mail") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      setPage("mail");
-    }
+    navigate(`/mail/${id}`);
   };
 
   const openMail = () => {
     setMailOpen((open) => !open);
-    if (page !== "mail") {
-      setMailTemplateId("");
-      setPage("mail");
+    if (!pathname.startsWith("/mail")) {
+      navigate("/mail");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
@@ -275,10 +272,10 @@ function Shell() {
               const Icon = item.icon;
               return (
                 <NavigationItem
-                  key={item.id}
+                  key={item.path}
                   label={t(item.labelKey)}
-                  active={page === item.id}
-                  onClick={() => setPage(item.id)}
+                  active={isActive(item.path)}
+                  onClick={() => navigate(item.path)}
                   icon={<Icon className="h-4 w-4" />}
                 />
               );
@@ -291,7 +288,7 @@ function Shell() {
               aria-expanded={componentsOpen}
               className={cn(
                 "flex h-10 w-full shrink-0 items-center gap-3 rounded-md border-2 px-3 font-display text-sm font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-none",
-                page === "components"
+                pathname.startsWith("/components")
                   ? "border-border-strong bg-accent text-[color:var(--k-color-accent-text)] shadow-pop-sm"
                   : "border-transparent text-content-muted hover:bg-surface-alt hover:text-content",
               )}
@@ -310,7 +307,7 @@ function Shell() {
             {componentsOpen ? (
               <div className="flex flex-col gap-1 pl-3">
                 {COMPONENT_DOCS.map((doc) => {
-                  const active = page === "components" && componentId === doc.id;
+                  const active = componentId === doc.id;
                   return (
                     <button
                       key={doc.id}
@@ -337,7 +334,7 @@ function Shell() {
               aria-expanded={pagesOpen}
               className={cn(
                 "flex h-10 w-full shrink-0 items-center gap-3 rounded-md border-2 px-3 font-display text-sm font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-none",
-                page === "pages"
+                pathname.startsWith("/pages")
                   ? "border-border-strong bg-accent text-[color:var(--k-color-accent-text)] shadow-pop-sm"
                   : "border-transparent text-content-muted hover:bg-surface-alt hover:text-content",
               )}
@@ -356,7 +353,7 @@ function Shell() {
             {pagesOpen ? (
               <div className="flex flex-col gap-1 pl-3">
                 {PAGE_EXAMPLES.map((example) => {
-                  const active = page === "pages" && pageExampleId === example.id;
+                  const active = pageExampleId === example.id;
                   return (
                     <button
                       key={example.id}
@@ -383,7 +380,7 @@ function Shell() {
               aria-expanded={mailOpen}
               className={cn(
                 "flex h-10 w-full shrink-0 items-center gap-3 rounded-md border-2 px-3 font-display text-sm font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-none",
-                page === "mail"
+                pathname.startsWith("/mail")
                   ? "border-border-strong bg-accent text-[color:var(--k-color-accent-text)] shadow-pop-sm"
                   : "border-transparent text-content-muted hover:bg-surface-alt hover:text-content",
               )}
@@ -402,7 +399,7 @@ function Shell() {
             {mailOpen ? (
               <div className="flex flex-col gap-1 pl-3">
                 {MAIL_TEMPLATES.map((template) => {
-                  const active = page === "mail" && mailTemplateId === template.id;
+                  const active = mailTemplateId === template.id;
                   return (
                     <button
                       key={template.id}
@@ -423,7 +420,7 @@ function Shell() {
             ) : null}
           </nav>
 
-          <ProfileMenu onNavigate={setPage}>
+          <ProfileMenu onNavigate={navigate}>
             <button
               type="button"
               aria-label={t("profile.menu")}
@@ -464,7 +461,10 @@ function Shell() {
                 <DropdownMenuContent align="start">
                   <DropdownMenuLabel>{t("app.navigation")}</DropdownMenuLabel>
                   {NAV.map((item) => (
-                    <DropdownMenuItem key={item.id} onSelect={() => setPage(item.id)}>
+                    <DropdownMenuItem
+                      key={item.path}
+                      onSelect={() => navigate(item.path)}
+                    >
                       {t(item.labelKey)}
                     </DropdownMenuItem>
                   ))}
@@ -599,7 +599,7 @@ function Shell() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <ProfileMenu onNavigate={setPage}>
+              <ProfileMenu onNavigate={navigate}>
                 <button
                   type="button"
                   aria-label={t("profile.menu")}
@@ -614,42 +614,38 @@ function Shell() {
 
           {/* Content */}
           <main className="flex flex-col gap-4 pb-10">
-            {page === "dashboard" && <Overview />}
-            {page === "transactions" && <Transactions />}
-            {page === "users" && <Users />}
-            {page === "products" && <Products />}
-            {page === "analytics" && <Analytics />}
-            {page === "settings" && <Settings />}
-            {page === "icons" && <IconsPage />}
-            {page === "components" && <ComponentPage focusId={componentId} />}
-            {page === "mail" && (
-              <MailTemplates
-                templateId={mailTemplateId}
-                onSelect={goMailTemplate}
-                onBack={() => setMailTemplateId("")}
-              />
-            )}
-            {page === "pages" &&
-              (pageExampleId ? (
-                <PagePreview
-                  exampleId={pageExampleId}
-                  onBack={() => setPageExampleId("")}
-                  onSelectExample={goPageExample}
-                  onNavigate={goAppPage}
+            <React.Suspense
+              fallback={<ContentState state="loading" title={t("app.loadingPage")} />}
+            >
+              <Routes>
+                <Route path="/" element={<Overview />} />
+                <Route path="/transactions" element={<Transactions />} />
+                <Route path="/transactions/:id" element={<Transactions />} />
+                <Route path="/users" element={<Users />} />
+                <Route path="/users/:id" element={<Users />} />
+                <Route path="/products" element={<Products />} />
+                <Route path="/products/:id" element={<Products />} />
+                <Route path="/analytics" element={<Analytics />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/icons" element={<IconsPage />} />
+                <Route path="/components" element={<ComponentPage />} />
+                <Route path="/components/:componentId" element={<ComponentPage />} />
+                <Route path="/pages" element={<PageGallery />} />
+                <Route path="/pages/:pageId" element={<PagePreview />} />
+                <Route path="/mail" element={<MailTemplates />} />
+                <Route path="/mail/:templateId" element={<MailTemplates />} />
+                <Route
+                  path="*"
+                  element={
+                    <ContentState
+                      state="empty"
+                      title={t("app.notFoundTitle")}
+                      description={t("app.notFoundDesc")}
+                    />
+                  }
                 />
-              ) : (
-                <PageGallery onSelect={goPageExample} />
-              ))}
-            {!NAV.some((item) => item.id === page) &&
-              page !== "components" &&
-              page !== "pages" &&
-              page !== "mail" && (
-              <ContentState
-                state="empty"
-                title={t("app.notFoundTitle")}
-                description={t("app.notFoundDesc")}
-              />
-            )}
+              </Routes>
+            </React.Suspense>
           </main>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useNavigate } from "react-router-dom";
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@sekar/react";
 import { AlertCircle, Lock, Sparkles } from "@sekar/icons";
 import { useLanguage, type MessageKey } from "../../i18n";
@@ -17,8 +18,10 @@ const GROUP_ICON: Record<PageGroup, React.ComponentType<{ className?: string }>>
  *
  * Halaman dikelompokkan per kategori; memilih kartu membuka `PagePreview`.
  */
-export function PageGallery({ onSelect }: { onSelect: (id: string) => void }) {
+export function PageGallery() {
   const { t } = useLanguage();
+  const navigate = useNavigate();
+  const onSelect = (id: string) => navigate(`/pages/${id}`);
 
   return (
     <div className="flex flex-col gap-6">

@@ -1,9 +1,10 @@
 import * as React from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { Button, ContentState } from "@sekar/react";
 import { ChevronLeft } from "@sekar/icons";
 import { useLanguage } from "../../i18n";
 import { findPageExample } from "./registry";
-import type { AppPageId } from "./types";
+import { APP_PAGE_PATH, type AppPageId } from "./types";
 
 /**
  * Preview satu contoh halaman.
@@ -11,23 +12,19 @@ import type { AppPageId } from "./types";
  * Menampilkan header (nama, deskripsi, tombol kembali) lalu komponen
  * halaman contoh. `onSelectExample` dipakai untuk lompat antar halaman auth.
  */
-export function PagePreview({
-  exampleId,
-  onBack,
-  onSelectExample,
-  onNavigate,
-}: {
-  exampleId: string;
-  onBack: () => void;
-  onSelectExample: (id: string) => void;
-  onNavigate: (page: AppPageId) => void;
-}) {
+export function PagePreview() {
+  const { pageId = "" } = useParams<{ pageId?: string }>();
+  const navigate = useNavigate();
   const { t, pick } = useLanguage();
-  const example = findPageExample(exampleId);
+  const example = findPageExample(pageId);
+
+  const onBack = () => navigate("/pages");
+  const onSelectExample = (id: string) => navigate(`/pages/${id}`);
+  const onNavigate = (page: AppPageId) => navigate(APP_PAGE_PATH[page]);
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [exampleId]);
+  }, [pageId]);
 
   if (!example) {
     return (
