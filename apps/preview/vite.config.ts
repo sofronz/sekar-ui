@@ -8,9 +8,9 @@ export default defineConfig({
       output: {
         manualChunks(id: string) {
           if (!id.includes("node_modules")) return undefined;
-          if (id.includes("react-router")) return "router";
           if (id.includes("@radix-ui")) return "radix";
-          if (id.includes("react-dom") || id.includes("/react/")) return "react";
+          // Sisanya (react, react-dom, scheduler, router) tetap satu chunk
+          // untuk menghindari circular dependency antar chunk.
           return "vendor";
         },
       },
