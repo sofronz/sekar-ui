@@ -1,6 +1,12 @@
 {
   "name": "sekar",
   "private": true,
+  "description": "Sekar v1 — admin dashboard design system (React + Laravel Blade).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sofronz/karina.git"
+  },
   "type": "module",
   "packageManager": "bun@1.4.4",
   "engines": {
@@ -13,12 +19,15 @@
   ],
   "scripts": {
     "tokens:build": "node packages/tokens/scripts/build.mjs",
+    "laravel:sync": "node scripts/sync-laravel-css.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
     "dev": "node packages/tokens/scripts/build.mjs && bun --filter @sekar/preview dev",
-    "build": "node packages/tokens/scripts/build.mjs && bun --filter @sekar/preview build",
+    "build": "node packages/tokens/scripts/build.mjs && node scripts/sync-laravel-css.mjs && bun --filter @sekar/preview build",
     "typecheck": "bun --filter @sekar/react typecheck && bun --filter @sekar/preview typecheck",
     "test": "bun --filter @sekar/preview test"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.0",
     "typescript": "^5.6.3"
   }
 }

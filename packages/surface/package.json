@@ -1,6 +1,14 @@
 {
   "name": "@sekar/surface",
   "version": "1.0.0",
+  "description": "Base styles, panel surfaces, and effects for the Sekar v1 design system.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sofronz/karina.git",
+    "directory": "packages/surface"
+  },
+  "homepage": "https://github.com/sofronz/karina#readme",
   "type": "module",
   "exports": {
     "./index.css": "./src/index.css",

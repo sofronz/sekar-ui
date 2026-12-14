@@ -1,8 +1,9 @@
 {
   "name": "sekar/laravel",
-  "description": "Sekar UI components untuk Laravel Blade (cream + ink, single accent).",
+  "description": "Sekar v1 UI components for Laravel Blade (cream + ink, single purple accent, hard pop shadows).",
   "type": "library",
   "license": "MIT",
+  "keywords": ["sekar", "laravel", "blade", "ui", "design-system"],
   "require": {
     "php": "^8.1",
     "illuminate/support": "^10.0 || ^11.0"
