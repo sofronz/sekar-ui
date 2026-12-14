@@ -1,4 +1,4 @@
-import preset from "@karina/tokens/tailwind-preset";
+import preset from "@sekar/tokens/tailwind-preset";
 import animate from "tailwindcss-animate";
 
 /** @type {import('tailwindcss').Config} */

@@ -1,6 +1,6 @@
 {
-  "name": "@karina/tokens",
-  "version": "0.0.0",
+  "name": "@sekar/tokens",
+  "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -12,9 +12,6 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
-    "./themes/dark.css": "./dist/themes/dark.css",
-    "./themes/high-contrast.css": "./dist/themes/high-contrast.css",
-    "./themes/reduce-transparency.css": "./dist/themes/reduce-transparency.css",
     "./tailwind-preset": "./dist/tailwind-preset.js"
   },
   "scripts": {

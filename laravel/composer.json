@@ -1,6 +1,6 @@
 {
-  "name": "karina/laravel",
-  "description": "Karina liquid glass UI components untuk Laravel Blade.",
+  "name": "sekar/laravel",
+  "description": "Sekar UI components untuk Laravel Blade (cream + ink, single accent).",
   "type": "library",
   "license": "MIT",
   "require": {
@@ -9,13 +9,13 @@
   },
   "autoload": {
     "psr-4": {
-      "Karina\\Laravel\\": "src/"
+      "Sekar\\Laravel\\": "src/"
     }
   },
   "extra": {
     "laravel": {
       "providers": [
-        "Karina\\Laravel\\KarinaServiceProvider"
+        "Sekar\\Laravel\\SekarServiceProvider"
       ]
     }
   }

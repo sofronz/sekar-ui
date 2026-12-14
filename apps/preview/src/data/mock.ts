@@ -1,4 +1,4 @@
-import type { ChartPoint } from "@karina/react";
+import type { ChartPoint } from "@sekar/react";
 
 export type UserRow = {
   id: number;
@@ -10,14 +10,14 @@ export type UserRow = {
 };
 
 export const users: UserRow[] = [
-  { id: 1, name: "Ayu Lestari", email: "ayu@karina.dev", role: "Admin", status: "Aktif", joined: "2024-11-02" },
-  { id: 2, name: "Budi Santoso", email: "budi@karina.dev", role: "Editor", status: "Aktif", joined: "2024-10-18" },
-  { id: 3, name: "Citra Dewi", email: "citra@karina.dev", role: "Viewer", status: "Nonaktif", joined: "2024-09-27" },
-  { id: 4, name: "Dimas Pratama", email: "dimas@karina.dev", role: "Editor", status: "Aktif", joined: "2024-09-12" },
-  { id: 5, name: "Elena Wijaya", email: "elena@karina.dev", role: "Viewer", status: "Aktif", joined: "2024-08-30" },
-  { id: 6, name: "Fajar Nugroho", email: "fajar@karina.dev", role: "Admin", status: "Aktif", joined: "2024-08-11" },
-  { id: 7, name: "Gita Permata", email: "gita@karina.dev", role: "Viewer", status: "Nonaktif", joined: "2024-07-25" },
-  { id: 8, name: "Hendra Kusuma", email: "hendra@karina.dev", role: "Editor", status: "Aktif", joined: "2024-07-04" },
+  { id: 1, name: "Ayu Lestari", email: "ayu@sekar.dev", role: "Admin", status: "Aktif", joined: "2024-11-02" },
+  { id: 2, name: "Budi Santoso", email: "budi@sekar.dev", role: "Editor", status: "Aktif", joined: "2024-10-18" },
+  { id: 3, name: "Citra Dewi", email: "citra@sekar.dev", role: "Viewer", status: "Nonaktif", joined: "2024-09-27" },
+  { id: 4, name: "Dimas Pratama", email: "dimas@sekar.dev", role: "Editor", status: "Aktif", joined: "2024-09-12" },
+  { id: 5, name: "Elena Wijaya", email: "elena@sekar.dev", role: "Viewer", status: "Aktif", joined: "2024-08-30" },
+  { id: 6, name: "Fajar Nugroho", email: "fajar@sekar.dev", role: "Admin", status: "Aktif", joined: "2024-08-11" },
+  { id: 7, name: "Gita Permata", email: "gita@sekar.dev", role: "Viewer", status: "Nonaktif", joined: "2024-07-25" },
+  { id: 8, name: "Hendra Kusuma", email: "hendra@sekar.dev", role: "Editor", status: "Aktif", joined: "2024-07-04" },
 ];
 
 export const revenue: ChartPoint[] = [

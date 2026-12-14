@@ -1,0 +1,136 @@
+/*
+ * Sekar Blade component styles (v1).
+ *
+ * Memerlukan `@sekar/tokens` (tokens.css) dan `@sekar/surface` (index.css)
+ * sudah dimuat lebih dulu karena memakai variabel `--k-*`.
+ *
+ * Bahasa visual: cream + ink, satu aksen ungu, radius 4px, shadow pop keras.
+ */
+
+.k-app {
+  min-height: 100vh;
+  padding: 1.5rem;
+  font-family: var(--k-font-sans);
+  font-size: var(--k-font-size-base);
+  line-height: var(--k-line-height-base);
+  color: var(--k-color-text);
+  background-color: var(--k-color-bg);
+  background-image: var(--k-color-bg-gradient);
+  background-attachment: fixed;
+}
+
+/* Button */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--k-radius-md);
+  font-family: var(--k-font-display);
+  font-weight: var(--k-font-weight-semibold);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+.k-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--k-color-accent-soft), var(--k-pop-sm);
+}
+.k-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.k-btn--sm { height: 2rem; padding: 0 0.75rem; font-size: var(--k-font-size-xs); }
+.k-btn--md { height: 2.25rem; padding: 0 1rem; font-size: var(--k-font-size-sm); }
+.k-btn--lg { height: 2.75rem; padding: 0 1.25rem; font-size: var(--k-font-size-lg); }
+
+.k-btn--primary {
+  background: var(--k-color-accent);
+  border-color: var(--k-color-border-strong);
+  color: var(--k-color-accent-text);
+  box-shadow: var(--k-pop-md);
+}
+.k-btn--primary:hover {
+  background: var(--k-color-accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--k-pop-lg);
+}
+.k-btn--secondary {
+  background: var(--k-color-surface-alt);
+  border-color: var(--k-color-border);
+  color: var(--k-color-text);
+  box-shadow: var(--k-pop-sm);
+}
+.k-btn--secondary:hover { transform: translate(-1px, -1px); box-shadow: var(--k-pop-md); }
+.k-btn--ghost { background: transparent; color: var(--k-color-text); }
+.k-btn--ghost:hover { background: var(--k-color-surface-alt); }
+.k-btn--outline { border-color: var(--k-color-border); color: var(--k-color-text); }
+.k-btn--outline:hover { background: var(--k-color-surface-alt); }
+.k-btn--danger {
+  background: var(--k-color-danger-soft);
+  border-color: var(--k-color-danger);
+  color: var(--k-color-danger-text);
+}
+
+/* Card */
+.k-card {
+  background: var(--k-color-surface);
+  border: 2px solid var(--k-color-border);
+  border-radius: var(--k-radius-lg);
+  padding: 1rem;
+  box-shadow: var(--k-pop-md);
+}
+
+/* Badge */
+.k-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--k-radius-sm);
+  padding: 0.1875rem 0.625rem;
+  font-family: var(--k-font-display);
+  font-size: var(--k-font-size-xs);
+  font-weight: var(--k-font-weight-semibold);
+  line-height: 1;
+  border: 1px solid var(--k-color-border);
+  color: var(--k-color-text);
+  background: var(--k-color-surface-alt);
+}
+.k-badge--accent {
+  background: var(--k-color-accent-soft);
+  border-color: var(--k-color-accent-strong);
+  color: var(--k-color-accent-alt);
+}
+.k-badge--success {
+  background: var(--k-color-success-soft);
+  border-color: var(--k-color-success);
+  color: var(--k-color-success-text);
+}
+.k-badge--warning {
+  background: var(--k-color-warning-soft);
+  border-color: var(--k-color-warning);
+  color: var(--k-color-warning-text);
+}
+.k-badge--danger {
+  background: var(--k-color-danger-soft);
+  border-color: var(--k-color-danger);
+  color: var(--k-color-danger-text);
+}
+
+/* Input */
+.k-input {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: var(--k-radius-md);
+  border: 2px solid var(--k-color-border);
+  background: var(--k-color-surface-alt);
+  color: var(--k-color-text);
+  padding: 0 0.75rem;
+  font-family: var(--k-font-display);
+  font-size: var(--k-font-size-sm);
+}
+.k-input::placeholder { color: var(--k-color-text-muted); }
+.k-input:focus-visible {
+  outline: none;
+  border-color: var(--k-color-accent-strong);
+  box-shadow: var(--k-pop-sm);
+}

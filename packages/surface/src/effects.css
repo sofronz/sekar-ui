@@ -1,0 +1,41 @@
+/*
+ * Sekar effects (v1): pola titik halus, bentuk mengapung, focus ring.
+ */
+
+/* Pola titik halus untuk latar. */
+.k-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--k-color-pixel) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(120% 100% at 50% 0%, black 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, black 20%, transparent 78%);
+}
+
+/* Bentuk dekoratif mengapung pelan. */
+@keyframes k-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--k-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(calc(var(--k-rot, 0deg) + 3deg));
+  }
+}
+
+.k-float {
+  animation: k-float 7s ease-in-out infinite;
+}
+
+/* Focus ring. */
+.k-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--k-color-accent-soft), var(--k-pop-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-float {
+    animation: none;
+  }
+}

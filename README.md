@@ -1,62 +1,67 @@
-# Karina
+# Sekar
 
-Admin dashboard **liquid glass monokrom** ala macOS — dirancang sebagai *design system* yang bisa dipakai ulang (React/Blade) dan dikonsumsi AI.
+Design system admin dashboard berbasis **cream + ink** dengan satu aksen ungu,
+sudut 4px, dan *pop shadow* keras. Dipakai ulang untuk React dan Blade.
 
-> Status: **pra-produksi (repo private)**. Belum stabil, desain masih diiterasi.
+> Status: pra-produksi (repo private). Design masih diiterasi.
+
+## Karakter visual
+
+| Aspek | Nilai |
+|---|---|
+| Background | `#FFF8EC` (cream) |
+| Teks / border | `#1B1530` (ink) |
+| Primary | `#7C4DFF` (grape) |
+| Radius | 10px seragam |
+| Shadow | `4px 4px 0 #1B1530` (offset keras, tanpa blur) |
+| Font | Fredoka (display) · Plus Jakarta Sans (body) |
+| Tema | **light only** |
 
 ## Struktur
 
 ```
-karina-admin/
+sekar-admin/
 ├── packages/
-│   ├── tokens/   @karina/tokens  — design tokens (CSS vars + TS + Tailwind preset)
-│   ├── glass/    @karina/glass   — utility glass/vibrancy + fallback
-│   └── react/    @karina/react   — komponen (Tier A/B/C-lite) + registry manifest
+│   ├── tokens/   @sekar/tokens  — design tokens → CSS vars + TS + Tailwind preset
+│   ├── surface/  @sekar/surface — panel, efek, base (pengganti "glass")
+│   ├── react/    @sekar/react   — komponen React (Radix-based)
+│   └── icons/    @sekar/icons   — kontrak ikon (Lucide)
 ├── apps/
-│   └── preview/  dashboard macOS (Vite + React + Tailwind) — showcase
-├── laravel/      paket Composer blade (scaffold)
-├── docs/
-│   ├── README.md
-│   └── lld/      Low Level Design per fitur (F-01 … F-08)
-└── PLAN.md       High Level Design / roadmap
+│   └── preview/  dashboard (Vite + React + Tailwind) — showcase, Components, Pages
+├── laravel/      adapter Blade (memakai tokens + surface)
+└── PLAN.md       arsitektur & roadmap
 ```
 
 ## Prasyarat
 
-- [Bun](https://bun.sh) `1.4+` (package manager)
-- Node.js `>= 20`
+- Bun ≥ 1.4
+- Node ≥ 20
 
-## Menjalankan
+## Perintah
 
-```bash
+```sh
 bun install
-bun run dev        # build tokens lalu jalankan dashboard di http://localhost:5173
+bun run dev        # generate token + jalankan preview
+bun run build      # generate token + build preview
+bun run typecheck
+bun run tokens:build
 ```
 
-`dev` dan `build` otomatis men-generate tokens (`packages/tokens/dist`) sebelum menjalankan app.
+## Token
 
-## Scripts
+Sumber kebenaran: `packages/tokens/src/core.tokens.json`.
+Hasil generate di-commit di `packages/tokens/dist/` dan dikonsumsi lewat
+`@sekar/tokens/tokens.css` + `@sekar/tokens/tailwind-preset`.
 
-| Script | Fungsi |
-|--------|--------|
-| `bun run dev` | build tokens + jalankan preview dev server |
-| `bun run build` | build tokens + build preview |
-| `bun run tokens:build` | generate tokens (CSS + TS + Tailwind preset) |
-| `bun run typecheck` | typecheck semua paket |
+Kelompok token: `radius`, `space`, `font`, `fontSize`, `fontWeight`,
+`lineHeight`, `letterSpacing`, `z`, `elevation`, `pop`, `gradient`, `color`.
 
-## Design system
+## Aturan styling
 
-- **Monokrom**: accent hitam (`#1d1d1f`) di light / putih (`#f5f5f7`) di dark.
-- **Vibrancy**: `backdrop-filter: blur()`, rim highlight, noise halus (`packages/glass`).
-- **Mode**: light, dark (`[data-theme]`), high-contrast (`[data-contrast]`), reduced-transparency (`[data-transparency]` + media query).
-- Tokens bersumber tunggal di `packages/tokens/src/core.tokens.json` → di-generate oleh `scripts/build.mjs`.
-
-## Dokumentasi
-
-- [`PLAN.md`](PLAN.md) — visi, roadmap fase, risiko.
-- [`docs/README.md`](docs/README.md) — index LLD + status fitur.
-- [`docs/lld/`](docs/lld) — detail teknis per fitur.
-
-## Lisensi
-
-MIT — lihat [`LICENSE`](LICENSE).
+1. **Jangan hardcode warna/radius/shadow.** Selalu pakai token atau utility
+   dari preset (`bg-surface`, `border-border`, `shadow-pop-md`, dst).
+2. **Permukaan memakai `.k-panel` / `.k-panel-alt` / `.k-panel-inset`.**
+   Tidak ada `backdrop-filter` atau gradient transparan.
+3. **Satu aksen.** Semua elemen interaktif memakai `--k-color-accent*`.
+4. **Radius 10px.** Tidak ada sudut bulat; `rounded-full` juga 4px.
+5. Ikuti pola yang sudah ada di `packages/react/src/components/*`.

@@ -11,18 +11,18 @@ export const SheetClose = SheetPrimitive.Close;
 export const SheetPortal = SheetPrimitive.Portal;
 
 const sheetVariants = cva(
-  "k-glass-strong fixed z-[var(--k-z-modal)] flex flex-col gap-4 p-6 focus:outline-none",
+  "k-panel fixed z-[var(--k-z-modal)] flex flex-col gap-4 p-5 focus:outline-none",
   {
     variants: {
       side: {
         right:
-          "inset-y-0 right-0 h-full w-3/4 max-w-sm rounded-l-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
+          "inset-y-0 right-0 h-full w-3/4 max-w-sm rounded-l-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
         left:
-          "inset-y-0 left-0 h-full w-3/4 max-w-sm rounded-r-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
+          "inset-y-0 left-0 h-full w-3/4 max-w-sm rounded-r-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
         top:
-          "inset-x-0 top-0 h-auto max-h-[85vh] rounded-b-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
+          "inset-x-0 top-0 h-auto max-h-[85vh] rounded-b-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
         bottom:
-          "inset-x-0 bottom-0 h-auto max-h-[85vh] rounded-t-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
+          "inset-x-0 bottom-0 h-auto max-h-[85vh] rounded-t-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
       },
     },
     defaultVariants: { side: "right" },
@@ -38,7 +38,7 @@ export const SheetOverlay = React.forwardRef<
     ref={ref}
     data-slot="sheet-overlay"
     className={cn(
-      "fixed inset-0 z-[var(--k-z-overlay)] bg-backdrop backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+      "fixed inset-0 z-[var(--k-z-overlay)] bg-backdrop data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
       className,
     )}
     {...props}
@@ -66,7 +66,7 @@ export const SheetContent = React.forwardRef<
       {children}
       <SheetPrimitive.Close
         aria-label="Tutup"
-        className="absolute right-4 top-4 rounded-sm text-content-muted opacity-70 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+        className="absolute right-4 top-4 rounded-sm text-content-muted transition hover:text-content focus-visible:outline-none focus-visible:shadow-pop-sm"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d="M18 6 6 18M6 6l12 12" />
@@ -92,7 +92,7 @@ export const SheetTitle = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Title>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Title ref={ref} data-slot="sheet-title" className={cn("text-lg font-semibold text-content", className)} {...props} />
+  <SheetPrimitive.Title ref={ref} data-slot="sheet-title" className={cn("font-display text-lg font-bold text-content", className)} {...props} />
 ));
 SheetTitle.displayName = "SheetTitle";
 

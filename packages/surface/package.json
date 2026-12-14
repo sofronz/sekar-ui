@@ -1,0 +1,14 @@
+{
+  "name": "@sekar/surface",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    "./index.css": "./src/index.css",
+    "./base.css": "./src/base.css",
+    "./panel.css": "./src/panel.css",
+    "./effects.css": "./src/effects.css"
+  },
+  "files": [
+    "src"
+  ]
+}

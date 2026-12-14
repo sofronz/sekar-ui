@@ -1,109 +1,217 @@
+import * as React from "react";
+import {
+  CreditCard,
+  Percent,
+  Users as UsersIcon,
+  Wallet,
+} from "@sekar/icons";
 import {
   AreaChart,
   Badge,
   BarChart,
-  Button,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
   DataTable,
+  DateInput,
+  MetricCard,
+  Pagination,
+  Sparkline,
+  type ChartPoint,
   type DataTableColumn,
-} from "@karina/react";
-import { Icon } from "../components/Icon";
-import { revenue, traffic, users, type UserRow } from "../data/mock";
+} from "@sekar/react";
+import { revenue, traffic, users } from "../data/mock";
+import { localizeDay, useLanguage, type MessageKey } from "../i18n";
 
-const stats = [
-  { label: "Total Pengguna", value: "12,480", delta: "+8.2%", up: true, icon: "users" },
-  { label: "Pendapatan", value: "$42.9k", delta: "+3.1%", up: true, icon: "dollar" },
-  { label: "Sesi", value: "8,204", delta: "-1.2%", up: false, icon: "activity" },
-  { label: "Konversi", value: "3.8%", delta: "+0.4%", up: true, icon: "chart" },
-] as const;
+const sp = (values: number[]): ChartPoint[] => values.map((value, i) => ({ label: String(i), value }));
 
-const recentColumns: DataTableColumn<UserRow>[] = [
-  { key: "name", header: "Nama", sortable: false },
-  { key: "email", header: "Email", sortable: false },
+const stats: {
+  labelKey: MessageKey;
+  value: string;
+  delta: string;
+  up: boolean;
+  icon: React.ComponentType<{ className?: string }>;
+  spark: ChartPoint[];
+}[] = [
   {
-    key: "role",
-    header: "Role",
-    sortable: false,
-    render: (row) => (
-      <Badge variant={row.role === "Admin" ? "accent" : row.role === "Editor" ? "warning" : "neutral"}>
-        {row.role}
-      </Badge>
-    ),
+    labelKey: "overview.totalRevenue",
+    value: "Rp 125.400.000",
+    delta: "12.5%",
+    up: true,
+    icon: Wallet,
+    spark: sp([8, 12, 10, 16, 14, 20, 18, 24]),
   },
   {
-    key: "status",
-    header: "Status",
-    sortable: false,
-    render: (row) => <Badge variant={row.status === "Aktif" ? "success" : "glass"}>{row.status}</Badge>,
+    labelKey: "overview.totalTransactions",
+    value: "24.780",
+    delta: "8.2%",
+    up: true,
+    icon: CreditCard,
+    spark: sp([10, 9, 14, 12, 18, 16, 20, 22]),
+  },
+  {
+    labelKey: "overview.activeUsers",
+    value: "12.450",
+    delta: "15.3%",
+    up: true,
+    icon: UsersIcon,
+    spark: sp([6, 10, 9, 13, 17, 15, 21, 23]),
+  },
+  {
+    labelKey: "overview.conversionRate",
+    value: "3.48%",
+    delta: "0.2%",
+    up: true,
+    icon: Percent,
+    spark: sp([12, 11, 13, 12, 15, 14, 16, 18]),
   },
 ];
 
-/** Halaman ringkasan performa. */
+type TxRow = {
+  id: string;
+  user: string;
+  amount: string;
+  status: string;
+  date: string;
+  [key: string]: unknown;
+};
+
+const txData: TxRow[] = users.slice(0, 4).map((u, i) => ({
+  id: `#TRX-7849${4 - i}`,
+  user: u.name,
+  amount: `Rp ${(50000 * (4 - i)).toLocaleString("id-ID")}`,
+  status: i === 2 ? "Pending" : "Success",
+  date: `Dec 11, 14:${20 - i}`,
+}));
+
+const recentTx = [
+  { id: "#TRX-78492", amount: "Rp 50.000", status: "Success", minutes: 2 },
+  { id: "#TRX-78491", amount: "Rp 100.000", status: "Success", minutes: 5 },
+  { id: "#TRX-78490", amount: "Rp 25.000", status: "Pending", minutes: 8 },
+  { id: "#TRX-78489", amount: "Rp 75.000", status: "Success", minutes: 10 },
+];
+
+/** Halaman ringkasan dashboard — disusun dari komponen default tanpa style custom. */
 export function Overview() {
+  const { lang, t } = useLanguage();
+  const [page, setPage] = React.useState(1);
+  const [date, setDate] = React.useState("2026-12-11");
+
+  const txColumns: DataTableColumn<TxRow>[] = [
+    { key: "id", header: t("overview.colId"), sortable: false },
+    { key: "user", header: t("overview.colUser") },
+    { key: "amount", header: t("overview.colAmount"), align: "right" },
+    {
+      key: "status",
+      header: t("overview.colStatus"),
+      sortable: false,
+      render: (row) => (
+        <Badge variant={row.status === "Success" ? "success" : "pending"}>
+          {row.status === "Success" ? t("common.statusSuccess") : t("common.statusPending")}
+        </Badge>
+      ),
+    },
+    { key: "date", header: t("overview.colDate") },
+  ];
+
+  const revenueData = React.useMemo(
+    () => revenue.map((point) => ({ ...point, label: localizeDay(point.label, lang) })),
+    [lang],
+  );
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
+      {/* Greeting */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-content">Overview</h1>
-          <p className="text-sm text-content-muted">Ringkasan performa hari ini.</p>
+          <p className="text-sm text-content-muted">{t("overview.greeting")}</p>
+          <h1 className="text-2xl font-bold tracking-tight text-content">Sofronius Ruddy</h1>
+          <p className="text-sm text-content-muted">{t("overview.subtitle")}</p>
         </div>
-        <div className="flex gap-2">
-          <Button variant="secondary">Export</Button>
-          <Button>
-            <Icon name="plus" className="h-4 w-4" /> Tambah
-          </Button>
-        </div>
+        <DateInput
+          value={date}
+          onChange={setDate}
+          aria-label={t("overview.selectDate")}
+          className="w-44"
+        />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map((s) => (
-          <Card key={s.label}>
-            <CardContent className="flex flex-col gap-2 p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-content-muted">{s.label}</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-content text-bg">
-                  <Icon name={s.icon} />
-                </span>
-              </div>
-              <span className="text-2xl font-semibold text-content">{s.value}</span>
-              <Badge variant={s.up ? "success" : "danger"}>{s.delta}</Badge>
-            </CardContent>
-          </Card>
-        ))}
+      {/* Stat cards */}
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map((s) => {
+          const Icon = s.icon;
+          return (
+            <MetricCard
+              key={s.labelKey}
+              label={t(s.labelKey)}
+              value={s.value}
+              trend={s.delta}
+              trendDirection={s.up ? "up" : "down"}
+              icon={<Icon className="h-4 w-4" />}
+              sparkline={<Sparkline data={s.spark} height={32} />}
+            />
+          );
+        })}
       </div>
 
+      {/* Revenue + Recent transactions */}
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Pendapatan</CardTitle>
-            <CardDescription>7 hari terakhir</CardDescription>
+            <CardTitle>{t("overview.revenueOverview")}</CardTitle>
+            <CardDescription>{t("overview.last30")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <AreaChart data={revenue} height={200} color="var(--k-color-accent)" />
+            <AreaChart data={revenueData} height={220} />
           </CardContent>
         </Card>
+
         <Card>
           <CardHeader>
-            <CardTitle>Traffic per platform</CardTitle>
-            <CardDescription>Distribusi sesi</CardDescription>
+            <CardTitle>{t("overview.recentTransactions")}</CardTitle>
+            <CardDescription>{t("overview.lastUpdate")}</CardDescription>
           </CardHeader>
-          <CardContent>
-            <BarChart data={traffic} height={200} color="var(--k-color-text-muted)" />
+          <CardContent className="flex flex-col gap-3">
+            {recentTx.map((tx) => (
+              <div key={tx.id} className="flex items-center gap-3">
+                <Badge variant={tx.status === "Success" ? "success" : "pending"}>
+                  {tx.status === "Success" ? t("common.statusSuccess") : t("common.statusPending")}
+                </Badge>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-content">{tx.id}</p>
+                  <p className="text-xs text-content-muted">{tx.amount}</p>
+                </div>
+                <span className="shrink-0 text-xs text-content-muted">
+                  {t("common.minutesAgo", { count: tx.minutes })}
+                </span>
+              </div>
+            ))}
           </CardContent>
         </Card>
       </div>
 
+      {/* Table */}
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold text-content">{t("overview.transactions")}</h2>
+          <span className="text-sm text-content-muted">
+            {t("overview.showing", { to: txData.length, total: 100 })}
+          </span>
+        </div>
+        <DataTable columns={txColumns} data={txData} />
+        <Pagination page={page} totalPages={25} onPageChange={setPage} className="self-end" />
+      </div>
+
+      {/* Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Pengguna terbaru</CardTitle>
-          <CardDescription>5 akun yang baru bergabung</CardDescription>
+          <CardTitle>{t("overview.trafficPerPlatform")}</CardTitle>
+          <CardDescription>{t("overview.sessionDistribution")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <DataTable columns={recentColumns} data={users.slice(0, 5)} />
+          <BarChart data={traffic} height={180} />
         </CardContent>
       </Card>
     </div>

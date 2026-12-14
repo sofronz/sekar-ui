@@ -1,5 +1,16 @@
 export { Button, buttonVariants, type ButtonProps } from "./components/button/button";
 export { Input, type InputProps } from "./components/input/input";
+export { DateInput, type DateInputProps } from "./components/date-input/date-input";
+export { TimeInput, type TimeInputProps } from "./components/time-input/time-input";
+export {
+  Combobox,
+  type ComboboxProps,
+  type ComboboxOption,
+} from "./components/combobox/combobox";
+export {
+  SearchField,
+  type SearchFieldProps,
+} from "./components/search-field/search-field";
 export { Textarea, type TextareaProps } from "./components/textarea/textarea";
 export { Label, type LabelProps } from "./components/label/label";
 export {
@@ -14,7 +25,31 @@ export { Badge, badgeVariants, type BadgeProps } from "./components/badge/badge"
 export { Separator, type SeparatorProps } from "./components/separator/separator";
 export { Spinner, type SpinnerProps } from "./components/spinner/spinner";
 export { Skeleton, type SkeletonProps } from "./components/skeleton/skeleton";
-export { Toggle, type ToggleProps } from "./components/toggle/toggle";
+export { ToggleButton, Toggle, type ToggleButtonProps } from "./components/toggle/toggle";
+export { Switch, type SwitchProps } from "./components/switch/switch";
+export {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  type TabsProps,
+  type TabsListProps,
+  type TabsTriggerProps,
+  type TabsContentProps,
+} from "./components/tabs/tabs";
+export {
+  DescriptionList,
+  DescriptionItem,
+  type DescriptionListProps,
+  type DescriptionItemProps,
+} from "./components/description-list/description-list";
+export {
+  Timeline,
+  TimelineItem,
+  type TimelineProps,
+  type TimelineItemProps,
+  type TimelineTone,
+} from "./components/timeline/timeline";
 
 // Tier B — overlay
 export {
@@ -82,13 +117,64 @@ export {
   DataTable,
   type DataTableProps,
   type DataTableColumn,
+  type DataTableFilter,
+  type DataTableLabels,
 } from "./components/data-table/data-table";
+export { Checkbox, type CheckboxProps } from "./components/checkbox/checkbox";
 export {
   AreaChart,
+  LineChart,
   BarChart,
+  HorizontalBarChart,
+  StackedBarChart,
+  DonutChart,
+  Sparkline,
+  CHART_PALETTE,
   type ChartPoint,
+  type ChartSeries,
+  type StackSegment,
+  type StackDatum,
   type AreaChartProps,
+  type LineChartProps,
   type BarChartProps,
+  type HorizontalBarChartProps,
+  type StackedBarChartProps,
+  type DonutChartProps,
+  type SparklineProps,
 } from "./components/chart/chart";
 
 export { cn } from "./lib/cn";
+
+// Layout
+export {
+  Grid,
+  GridItem,
+  type GridProps,
+  type GridItemProps,
+  type GridCols,
+  type GridGap,
+} from "./components/grid/grid";
+
+// Tier D — layout, HUD & feedback (v2)
+export { MetricCard, type MetricCardProps } from "./components/metric-card/metric-card";
+export {
+  ContentState,
+  type ContentStateProps,
+  type ContentStateKind,
+} from "./components/content-state/content-state";
+export { Progress, type ProgressProps } from "./components/progress/progress";
+export { Pagination, type PaginationProps } from "./components/pagination/pagination";
+export {
+  NavigationItem,
+  type NavigationItemProps,
+} from "./components/navigation-item/navigation-item";
+export {
+  FeedbackBanner,
+  type FeedbackBannerProps,
+  type BannerTone,
+} from "./components/feedback-banner/feedback-banner";
+export {
+  InformationAlert,
+  type InformationAlertProps,
+  type AlertTone,
+} from "./components/information-alert/information-alert";

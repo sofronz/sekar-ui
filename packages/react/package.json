@@ -1,6 +1,6 @@
 {
-  "name": "@karina/react",
-  "version": "0.0.0",
+  "name": "@sekar/react",
+  "version": "1.0.0",
   "type": "module",
   "main": "./src/index.ts",
   "module": "./src/index.ts",

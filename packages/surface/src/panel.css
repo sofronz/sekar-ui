@@ -1,0 +1,43 @@
+/*
+ * Sekar panel surfaces (v1 · Botak Pop).
+ *
+ * Bahasa visual: kartu putih dengan border tipis + **shadow pop keras**
+ * (offset tanpa blur) berwarna ink. Tidak ada blur/glow.
+ *
+ *   .k-panel        → kartu utama (putih)
+ *   .k-panel-alt    → permukaan sekunder (lavender muda)
+ *   .k-panel-inset  → area dalam (tanpa shadow)
+ *   .k-panel-glow   → varian elevate (pop lebih besar)
+ */
+
+.k-panel,
+.k-panel-alt,
+.k-panel-inset {
+  border: 2px solid var(--k-color-border);
+  background-repeat: no-repeat;
+}
+
+.k-panel {
+  background-color: var(--k-color-surface);
+  box-shadow: var(--k-pop-md);
+}
+
+.k-panel-alt {
+  background-color: var(--k-color-surface-alt);
+  box-shadow: var(--k-pop-md);
+}
+
+.k-panel-inset {
+  background-color: var(--k-color-surface-inset);
+  box-shadow: none;
+}
+
+/* Kombinasi: panel + elevate (hover/aktif). */
+.k-panel-glow {
+  box-shadow: var(--k-pop-lg);
+}
+
+/* Border tipis tanpa panel. */
+.k-hairline {
+  border: 1px solid var(--k-color-border);
+}

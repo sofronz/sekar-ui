@@ -16,7 +16,7 @@ export function Spinner({ className, size = 16, ...props }: SpinnerProps) {
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      className={cn("animate-spin text-accent", className)}
+      className={cn("animate-spin text-accent-strong", className)}
       {...props}
     >
       <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" opacity="0.25" />

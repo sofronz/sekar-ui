@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "../../lib/cn";
 
-export interface ToggleProps
+export interface ToggleButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Nilai terkontrol. */
   pressed?: boolean;
@@ -11,8 +11,13 @@ export interface ToggleProps
   onPressedChange?: (pressed: boolean) => void;
 }
 
-/** Tombol toggle (on/off) bergaya glass. Mendukung mode terkontrol & tak terkontrol. */
-export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
+/**
+ * Tombol toggle (on/off) bergaya panel. Mendukung mode terkontrol & tak terkontrol.
+ *
+ * Catatan: ini BUKAN saklar. Untuk kontrol on/off sesuai Figma `Switch`,
+ * gunakan komponen `Switch`.
+ */
+export const ToggleButton = React.forwardRef<HTMLButtonElement, ToggleButtonProps>(
   (
     { className, pressed: controlled, defaultPressed = false, onPressedChange, onClick, ...props },
     ref,
@@ -24,7 +29,7 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       <button
         ref={ref}
         type="button"
-        data-slot="toggle"
+        data-slot="toggle-button"
         aria-pressed={isPressed}
         data-state={isPressed ? "on" : "off"}
         onClick={(event) => {
@@ -34,10 +39,10 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
           onPressedChange?.(next);
         }}
         className={cn(
-          "inline-flex h-10 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+          "inline-flex h-9 items-center justify-center rounded-md border-2 px-3.5 font-display text-sm font-semibold leading-none transition-[transform,box-shadow,background-color,border-color] duration-150 focus-visible:outline-none focus-visible:shadow-pop-sm",
           isPressed
-            ? "k-glass-strong text-content shadow-e1"
-            : "bg-transparent text-content-muted hover:bg-surface-glass",
+            ? "border-border-strong bg-accent-soft text-content shadow-pop-sm"
+            : "border-transparent bg-transparent text-content-muted hover:bg-surface-alt",
           className,
         )}
         {...props}
@@ -45,4 +50,10 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
     );
   },
 );
-Toggle.displayName = "Toggle";
+ToggleButton.displayName = "ToggleButton";
+
+/**
+ * @deprecated Gunakan `ToggleButton` (tombol) atau `Switch` (saklar).
+ * Alias dipertahankan agar pemakaian lama tidak langsung pecah.
+ */
+export const Toggle = ToggleButton;

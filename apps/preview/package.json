@@ -1,5 +1,5 @@
 {
-  "name": "@karina/preview",
+  "name": "@sekar/preview",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,9 +9,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@karina/glass": "workspace:*",
-    "@karina/react": "workspace:*",
-    "@karina/tokens": "workspace:*",
+    "@fontsource/fredoka": "^5.2.10",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
+    "@sekar/surface": "workspace:*",
+    "@sekar/icons": "workspace:*",
+    "@sekar/react": "workspace:*",
+    "@sekar/tokens": "workspace:*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

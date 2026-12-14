@@ -1,164 +1,656 @@
 import * as React from "react";
 import {
-  cn,
+  SekarLogo,
+  LayoutDashboard,
+  ArrowLeftRight,
+  Users as UsersIcon,
+  Package,
+  BarChart3,
+  Settings as SettingsIcon,
+  Layers,
+  Bell,
+  Star,
+  ChevronDown,
+  ChevronRight,
+  FileText,
+  Mail,
+} from "@sekar/icons";
+import {
+  Badge,
+  ContentState,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  Input,
+  NavigationItem,
+  SearchField,
+  Switch,
   ToastProvider,
-  Toggle,
   TooltipProvider,
-} from "@karina/react";
-import { Icon } from "./components/Icon";
+  cn,
+  useToast,
+} from "@sekar/react";
 import { Overview } from "./views/Overview";
-import { Data } from "./views/Data";
+import { Transactions } from "./views/Transactions";
 import { Settings } from "./views/Settings";
+import { IconsPage } from "./views/IconsPage";
+import { Users } from "./views/Users";
+import { Products } from "./views/Products";
+import { Analytics } from "./views/Analytics";
+import { ComponentPage } from "./views/ComponentPage";
+import { COMPONENT_DOCS } from "./views/components/registry";
+import { PageGallery } from "./views/pages/PageGallery";
+import { PagePreview } from "./views/pages/PagePreview";
+import { PAGE_EXAMPLES } from "./views/pages/registry";
+import type { AppPageId } from "./views/pages/types";
+import { MailTemplates } from "./views/MailTemplates";
+import { MAIL_TEMPLATES } from "./views/mail/registry";
+import { Scene } from "./components/Scene";
+import { LanguageProvider, useLanguage, type MessageKey } from "./i18n";
 
-type Page = "overview" | "data" | "settings";
+type Page =
+  | "dashboard"
+  | "transactions"
+  | "users"
+  | "products"
+  | "analytics"
+  | "settings"
+  | "icons"
+  | "components"
+  | "pages"
+  | "mail";
 
-const NAV: { id: Page; label: string; icon: string }[] = [
-  { id: "overview", label: "Overview", icon: "grid" },
-  { id: "data", label: "Data Pengguna", icon: "table" },
-  { id: "settings", label: "Pengaturan", icon: "gear" },
+const NOTIFICATIONS: {
+  id: string;
+  titleKey: MessageKey;
+  descKey: MessageKey;
+  minutes: number;
+  page: Page;
+}[] = [
+  { id: "notif-order", titleKey: "notifications.orderTitle", descKey: "notifications.orderDesc", minutes: 2, page: "transactions" },
+  { id: "notif-payment", titleKey: "notifications.paymentTitle", descKey: "notifications.paymentDesc", minutes: 5, page: "transactions" },
+  { id: "notif-user", titleKey: "notifications.userTitle", descKey: "notifications.userDesc", minutes: 12, page: "users" },
+  { id: "notif-stock", titleKey: "notifications.stockTitle", descKey: "notifications.stockDesc", minutes: 30, page: "products" },
+];
+
+const NAV: {
+  id: Page;
+  labelKey: MessageKey;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: "dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard },
+  { id: "transactions", labelKey: "nav.transactions", icon: ArrowLeftRight },
+  { id: "users", labelKey: "nav.users", icon: UsersIcon },
+  { id: "products", labelKey: "nav.products", icon: Package },
+  { id: "analytics", labelKey: "nav.analytics", icon: BarChart3 },
+  { id: "settings", labelKey: "nav.settings", icon: SettingsIcon },
+  { id: "icons", labelKey: "nav.icons", icon: Star },
 ];
 
 /** Root: provider global. */
 export function App() {
   return (
-    <TooltipProvider delayDuration={200}>
-      <ToastProvider>
-        <Shell />
-      </ToastProvider>
-    </TooltipProvider>
+    <LanguageProvider>
+      <TooltipProvider delayDuration={200}>
+        <ToastProvider>
+          <Shell />
+        </ToastProvider>
+      </TooltipProvider>
+    </LanguageProvider>
   );
 }
 
-/** Shell aplikasi bergaya window macOS. */
-function Shell() {
-  const [page, setPage] = React.useState<Page>("overview");
-  const [dark, setDark] = React.useState(false);
-  const [highContrast, setHighContrast] = React.useState(false);
-  const [reduced, setReduced] = React.useState(false);
+/** Tombol persegi untuk aksi ikon di topbar. */
+const IconButton = React.forwardRef<
+  HTMLButtonElement,
+  React.ButtonHTMLAttributes<HTMLButtonElement>
+>(function IconButton({ className, ...props }, ref) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={cn(
+        "relative flex h-8 w-8 items-center justify-center rounded-md border-2 border-transparent text-content-muted transition-[transform,box-shadow,background-color,border-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-alt hover:text-content hover:shadow-pop-sm focus-visible:outline-none focus-visible:border-border-strong",
+        className,
+      )}
+      {...props}
+    />
+  );
+});
 
-  React.useEffect(() => {
-    const html = document.documentElement;
-    html.setAttribute("data-theme", dark ? "dark" : "light");
-    if (highContrast) html.setAttribute("data-contrast", "high");
-    else html.removeAttribute("data-contrast");
-    if (reduced) html.setAttribute("data-transparency", "reduced");
-    else html.removeAttribute("data-transparency");
-  }, [dark, highContrast, reduced]);
+/** Menu akun yang dipakai bersama oleh topbar dan kartu profil sidebar. */
+function ProfileMenu({
+  children,
+  align = "end",
+  onNavigate,
+}: {
+  children: React.ReactNode;
+  align?: "start" | "end";
+  onNavigate: (page: Page) => void;
+}) {
+  const { t } = useLanguage();
+  const { toast } = useToast();
 
   return (
-    <div className="min-h-screen p-0 md:p-5">
-      <div className="mx-auto flex h-[100dvh] max-w-[1440px] flex-col overflow-hidden k-glass-strong md:h-[calc(100dvh-2.5rem)] md:rounded-2xl">
-        <div className="flex min-h-0 flex-1">
-          {/* Sidebar */}
-          <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-surface-glass p-3 md:flex">
-            <div className="flex items-center gap-1.5 px-2 py-2">
-              <span className="h-3 w-3 rounded-full bg-red" />
-              <span className="h-3 w-3 rounded-full bg-yellow" />
-              <span className="h-3 w-3 rounded-full bg-green" />
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      <DropdownMenuContent align={align} className="w-64">
+        <div className="flex flex-col gap-0.5 px-3 py-2">
+          <p className="font-display text-sm font-bold text-content">Sofronius Ruddy</p>
+          <p className="text-xs text-content-muted">sofronius@sekar.dev</p>
+          <Badge variant="accent" size="sm" className="mt-1 self-start">
+            {t("app.admin")}
+          </Badge>
+        </div>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => onNavigate("settings")}>
+          {t("profile.myProfile")}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => onNavigate("settings")}>
+          {t("profile.accountSettings")}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => toast({ title: t("profile.helpToast") })}>
+          {t("profile.helpCenter")}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => toast({ title: t("profile.signOutToast") })}>
+          {t("profile.signOut")}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** Shell aplikasi: sidebar panel + topbar + konten di atas scene. */
+function Shell() {
+  const { lang, setLang, t, pick } = useLanguage();
+  const [page, setPage] = React.useState<Page>("dashboard");
+  const [componentId, setComponentId] = React.useState("");
+  const [pageExampleId, setPageExampleId] = React.useState("");
+  const [mailTemplateId, setMailTemplateId] = React.useState("");
+  const [componentsOpen, setComponentsOpen] = React.useState(false);
+  const [pagesOpen, setPagesOpen] = React.useState(false);
+  const [mailOpen, setMailOpen] = React.useState(false);
+  const [readIds, setReadIds] = React.useState<Set<string>>(
+    () => new Set(["notif-stock"]),
+  );
+  const unread = NOTIFICATIONS.filter((item) => !readIds.has(item.id)).length;
+
+  const openNotification = (item: (typeof NOTIFICATIONS)[number]) => {
+    setReadIds((prev) => new Set(prev).add(item.id));
+    setPage(item.page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const markAllRead = () => {
+    setReadIds(new Set(NOTIFICATIONS.map((item) => item.id)));
+  };
+
+  const goComponent = (id: string) => {
+    setComponentId(id);
+    if (page === "components") {
+      document
+        .getElementById(`component-${id}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      setPage("components");
+    }
+  };
+
+  const openComponents = () => {
+    setComponentsOpen((open) => !open);
+    if (page !== "components") {
+      setComponentId("");
+      setPage("components");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  /** Navigasi ke halaman aplikasi asli (dipakai preview Pages). */
+  const goAppPage = (target: AppPageId) => {
+    setPage(target);
+    setPageExampleId("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const goPageExample = (id: string) => {
+    setPageExampleId(id);
+    if (page === "pages") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setPage("pages");
+    }
+  };
+
+  const openPages = () => {
+    setPagesOpen((open) => !open);
+    if (page !== "pages") {
+      setPageExampleId("");
+      setPage("pages");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const goMailTemplate = (id: string) => {
+    setMailTemplateId(id);
+    if (page === "mail") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setPage("mail");
+    }
+  };
+
+  const openMail = () => {
+    setMailOpen((open) => !open);
+    if (page !== "mail") {
+      setMailTemplateId("");
+      setPage("mail");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="relative min-h-screen p-3 md:p-4">
+      <Scene />
+
+      <div className="relative z-10 mx-auto flex max-w-[1440px] gap-4">
+        {/* Sidebar */}
+        <aside className="k-panel sticky top-4 hidden h-[calc(100vh-2rem)] w-60 shrink-0 flex-col p-3 md:flex">
+          <div className="flex shrink-0 items-center gap-2 px-1 py-1">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-border-strong bg-accent text-[color:var(--k-color-accent-text)]">
+              <SekarLogo className="h-5 w-5" />
             </div>
-            <div className="flex items-center gap-2 px-2 pb-4 pt-1">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-accent to-accent-alt" />
-              <div>
-                <p className="text-sm font-semibold leading-none text-content">Karina</p>
-                <p className="text-[11px] text-content-muted">Admin</p>
-              </div>
-            </div>
-            <nav className="flex flex-col gap-1">
-              {NAV.map((item) => {
-                const active = page === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setPage(item.id)}
-                    className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                      active
-                        ? "bg-gradient-to-r from-accent to-accent-alt text-white shadow-e1"
-                        : "text-content-muted hover:bg-surface-glass hover:text-content",
-                    )}
-                  >
-                    <Icon name={item.icon} className={active ? "text-white" : "text-content-muted"} />
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
-            <div className="mt-auto flex items-center gap-2 rounded-xl border border-border bg-surface-glass p-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-alt text-xs font-semibold text-white">
-                A
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-medium text-content">Ayu Lestari</p>
-                <p className="truncate text-[11px] text-content-muted">ayu@karina.dev</p>
-              </div>
-            </div>
-          </aside>
-
-          {/* Main */}
-          <div className="flex min-w-0 flex-1 flex-col">
-            <header className="flex items-center gap-3 border-b border-border px-4 py-3 md:px-6">
-              <div className="md:hidden">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type="button"
-                      aria-label="Menu"
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-content"
-                    >
-                      <Icon name="grid" />
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start">
-                    <DropdownMenuLabel>Navigasi</DropdownMenuLabel>
-                    {NAV.map((item) => (
-                      <DropdownMenuItem key={item.id} onSelect={() => setPage(item.id)}>
-                        <Icon name={item.icon} className="h-4 w-4 text-content-muted" />
-                        {item.label}
-                      </DropdownMenuItem>
-                    ))}
-                    <DropdownMenuSeparator />
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-
-              <div className="relative hidden max-w-xs flex-1 sm:block">
-                <Icon
-                  name="search"
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-content-muted"
-                />
-                <Input placeholder="Cari…" className="h-9 pl-9" />
-              </div>
-
-              <div className="ml-auto flex items-center gap-2">
-                <Toggle pressed={dark} onPressedChange={setDark} className="h-9">
-                  {dark ? "Dark" : "Light"}
-                </Toggle>
-                <Toggle pressed={reduced} onPressedChange={setReduced} className="hidden h-9 lg:inline-flex">
-                  Reduced
-                </Toggle>
-                <Toggle pressed={highContrast} onPressedChange={setHighContrast} className="hidden h-9 lg:inline-flex">
-                  Kontras
-                </Toggle>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-alt text-xs font-semibold text-white">
-                  A
-                </span>
-              </div>
-            </header>
-
-            <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
-              {page === "overview" && <Overview />}
-              {page === "data" && <Data />}
-              {page === "settings" && <Settings />}
-            </main>
+            <span className="font-display text-sm font-bold uppercase tracking-wider text-content">
+              SEKAR
+            </span>
+            <Badge variant="accent" size="sm" className="ml-auto">
+              v1
+            </Badge>
           </div>
+
+          <nav className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1">
+            {NAV.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavigationItem
+                  key={item.id}
+                  label={t(item.labelKey)}
+                  active={page === item.id}
+                  onClick={() => setPage(item.id)}
+                  icon={<Icon className="h-4 w-4" />}
+                />
+              );
+            })}
+
+            {/* Menu Components dengan dropdown */}
+            <button
+              type="button"
+              onClick={openComponents}
+              aria-expanded={componentsOpen}
+              className={cn(
+                "flex h-10 w-full shrink-0 items-center gap-3 rounded-md border-2 px-3 font-display text-sm font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-none",
+                page === "components"
+                  ? "border-border-strong bg-accent text-[color:var(--k-color-accent-text)] shadow-pop-sm"
+                  : "border-transparent text-content-muted hover:bg-surface-alt hover:text-content",
+              )}
+            >
+              <Layers className="h-4 w-4 shrink-0" />
+              <span className="truncate">{t("app.components")}</span>
+              <span className="ml-auto shrink-0">
+                {componentsOpen ? (
+                  <ChevronDown className="h-4 w-4" />
+                ) : (
+                  <ChevronRight className="h-4 w-4" />
+                )}
+              </span>
+            </button>
+
+            {componentsOpen ? (
+              <div className="flex flex-col gap-1 pl-3">
+                {COMPONENT_DOCS.map((doc) => {
+                  const active = page === "components" && componentId === doc.id;
+                  return (
+                    <button
+                      key={doc.id}
+                      type="button"
+                      onClick={() => goComponent(doc.id)}
+                      className={cn(
+                        "flex h-9 w-full shrink-0 items-center rounded-md border-2 px-3 text-left font-display text-sm font-semibold transition-colors focus-visible:outline-none",
+                        active
+                          ? "border-border-strong bg-accent-soft text-content shadow-pop-sm"
+                          : "border-transparent text-content-muted hover:border-border-strong hover:bg-surface-alt hover:text-content",
+                      )}
+                    >
+                      {doc.name}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            {/* Menu Pages dengan dropdown */}
+            <button
+              type="button"
+              onClick={openPages}
+              aria-expanded={pagesOpen}
+              className={cn(
+                "flex h-10 w-full shrink-0 items-center gap-3 rounded-md border-2 px-3 font-display text-sm font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-none",
+                page === "pages"
+                  ? "border-border-strong bg-accent text-[color:var(--k-color-accent-text)] shadow-pop-sm"
+                  : "border-transparent text-content-muted hover:bg-surface-alt hover:text-content",
+              )}
+            >
+              <FileText className="h-4 w-4 shrink-0" />
+              <span className="truncate">{t("nav.pages")}</span>
+              <span className="ml-auto shrink-0">
+                {pagesOpen ? (
+                  <ChevronDown className="h-4 w-4" />
+                ) : (
+                  <ChevronRight className="h-4 w-4" />
+                )}
+              </span>
+            </button>
+
+            {pagesOpen ? (
+              <div className="flex flex-col gap-1 pl-3">
+                {PAGE_EXAMPLES.map((example) => {
+                  const active = page === "pages" && pageExampleId === example.id;
+                  return (
+                    <button
+                      key={example.id}
+                      type="button"
+                      onClick={() => goPageExample(example.id)}
+                      className={cn(
+                        "flex h-9 w-full shrink-0 items-center rounded-md border-2 px-3 text-left font-display text-sm font-semibold transition-colors focus-visible:outline-none",
+                        active
+                          ? "border-border-strong bg-accent-soft text-content shadow-pop-sm"
+                          : "border-transparent text-content-muted hover:border-border-strong hover:bg-surface-alt hover:text-content",
+                      )}
+                    >
+                      {pick(example.name)}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            {/* Menu Mail Template dengan dropdown */}
+            <button
+              type="button"
+              onClick={openMail}
+              aria-expanded={mailOpen}
+              className={cn(
+                "flex h-10 w-full shrink-0 items-center gap-3 rounded-md border-2 px-3 font-display text-sm font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-none",
+                page === "mail"
+                  ? "border-border-strong bg-accent text-[color:var(--k-color-accent-text)] shadow-pop-sm"
+                  : "border-transparent text-content-muted hover:bg-surface-alt hover:text-content",
+              )}
+            >
+              <Mail className="h-4 w-4 shrink-0" />
+              <span className="truncate">{t("nav.mailTemplates")}</span>
+              <span className="ml-auto shrink-0">
+                {mailOpen ? (
+                  <ChevronDown className="h-4 w-4" />
+                ) : (
+                  <ChevronRight className="h-4 w-4" />
+                )}
+              </span>
+            </button>
+
+            {mailOpen ? (
+              <div className="flex flex-col gap-1 pl-3">
+                {MAIL_TEMPLATES.map((template) => {
+                  const active = page === "mail" && mailTemplateId === template.id;
+                  return (
+                    <button
+                      key={template.id}
+                      type="button"
+                      onClick={() => goMailTemplate(template.id)}
+                      className={cn(
+                        "flex h-9 w-full shrink-0 items-center rounded-md border-2 px-3 text-left font-display text-sm font-semibold transition-colors focus-visible:outline-none",
+                        active
+                          ? "border-border-strong bg-accent-soft text-content shadow-pop-sm"
+                          : "border-transparent text-content-muted hover:border-border-strong hover:bg-surface-alt hover:text-content",
+                      )}
+                    >
+                      {pick(template.name)}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+          </nav>
+
+          <ProfileMenu onNavigate={setPage}>
+            <button
+              type="button"
+              aria-label={t("profile.menu")}
+              aria-haspopup="menu"
+              className="mt-auto flex w-full shrink-0 items-center gap-2 rounded-md border-2 border-border bg-surface-alt p-2 text-left transition-[border-color,background-color] hover:border-border-strong focus-visible:border-border-strong focus-visible:outline-none"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-2 border-border-strong bg-accent-soft font-display text-sm font-bold text-content">
+                S
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-display text-[11px] font-bold text-content">
+                  Sofronius Ruddy
+                </p>
+                <p className="truncate text-[10px] uppercase tracking-wider text-content-muted">
+                  {t("app.admin")}
+                </p>
+              </div>
+              <ChevronDown className="h-4 w-4 shrink-0 text-content-muted" />
+            </button>
+          </ProfileMenu>
+        </aside>
+
+        {/* Main */}
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          {/* Topbar */}
+          <div className="flex items-center gap-3">
+            <div className="md:hidden">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={t("app.menu")}
+                    className="k-panel flex h-10 w-10 items-center justify-center text-content"
+                  >
+                    <LayoutDashboard className="h-5 w-5" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  <DropdownMenuLabel>{t("app.navigation")}</DropdownMenuLabel>
+                  {NAV.map((item) => (
+                    <DropdownMenuItem key={item.id} onSelect={() => setPage(item.id)}>
+                      {t(item.labelKey)}
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuLabel>{t("app.components")}</DropdownMenuLabel>
+                  {COMPONENT_DOCS.map((doc) => (
+                    <DropdownMenuItem key={doc.id} onSelect={() => goComponent(doc.id)}>
+                      {doc.name}
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuLabel>{t("nav.pages")}</DropdownMenuLabel>
+                  {PAGE_EXAMPLES.map((example) => (
+                    <DropdownMenuItem
+                      key={example.id}
+                      onSelect={() => goPageExample(example.id)}
+                    >
+                      {pick(example.name)}
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuLabel>{t("nav.mailTemplates")}</DropdownMenuLabel>
+                  {MAIL_TEMPLATES.map((template) => (
+                    <DropdownMenuItem
+                      key={template.id}
+                      onSelect={() => goMailTemplate(template.id)}
+                    >
+                      {pick(template.name)}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+
+            <SearchField
+              placeholder={t("app.searchPlaceholder")}
+              shortcut="⌘K"
+              containerClassName="max-w-md flex-1"
+              aria-label={t("app.globalSearch")}
+            />
+
+            <div
+              className="k-panel ml-auto flex items-center gap-2 px-2 py-1"
+              role="group"
+              aria-label={t("app.switchLanguage")}
+            >
+              <span
+                className={cn(
+                  "font-display text-xs font-bold uppercase",
+                  lang === "id" ? "text-content" : "text-content-muted",
+                )}
+              >
+                ID
+              </span>
+              <Switch
+                checked={lang === "en"}
+                onCheckedChange={(checked) => setLang(checked ? "en" : "id")}
+                aria-label={t("app.switchLanguage")}
+              />
+              <span
+                className={cn(
+                  "font-display text-xs font-bold uppercase",
+                  lang === "en" ? "text-content" : "text-content-muted",
+                )}
+              >
+                EN
+              </span>
+            </div>
+
+            <div className="k-panel flex items-center gap-1 p-1">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <IconButton
+                    aria-label={t("app.notifications")}
+                    aria-haspopup="menu"
+                  >
+                    <Bell className="h-4 w-4" />
+                    {unread > 0 ? (
+                      <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-surface bg-danger px-1 font-display text-[9px] font-bold leading-none text-white shadow-pop-sm">
+                        {unread}
+                      </span>
+                    ) : null}
+                  </IconButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80 p-0">
+                  <div className="flex items-center justify-between border-b-2 border-border px-3 py-2">
+                    <span className="font-display text-sm font-bold text-content">
+                      {t("notifications.title")}
+                    </span>
+                    <span className="text-xs text-content-muted">
+                      {t("notifications.unread", { count: unread })}
+                    </span>
+                  </div>
+
+                  {NOTIFICATIONS.map((item) => {
+                    const isUnread = !readIds.has(item.id);
+                    return (
+                      <DropdownMenuItem
+                        key={item.id}
+                        onSelect={() => openNotification(item)}
+                        className="items-start gap-2.5 px-3 py-2.5"
+                      >
+                        <span
+                          className={cn(
+                            "mt-1.5 h-2 w-2 shrink-0 rounded-full",
+                            isUnread ? "bg-accent" : "bg-border",
+                          )}
+                        />
+                        <div className="flex min-w-0 flex-col gap-0.5">
+                          <p className="font-display text-sm font-semibold text-content">
+                            {t(item.titleKey)}
+                          </p>
+                          <p className="text-xs text-content-muted">{t(item.descKey)}</p>
+                          <span className="text-[10px] uppercase tracking-wider text-content-muted">
+                            {t("common.minutesAgo", { count: item.minutes })}
+                          </span>
+                        </div>
+                      </DropdownMenuItem>
+                    );
+                  })}
+
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onSelect={(event) => {
+                      event.preventDefault();
+                      markAllRead();
+                    }}
+                    className="justify-center text-xs font-semibold text-accent-strong"
+                  >
+                    {t("notifications.markAll")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <ProfileMenu onNavigate={setPage}>
+                <button
+                  type="button"
+                  aria-label={t("profile.menu")}
+                  aria-haspopup="menu"
+                  className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-border-strong bg-accent-soft font-display text-[11px] font-bold text-content transition-colors hover:bg-surface-alt focus-visible:outline-none"
+                >
+                  S
+                </button>
+              </ProfileMenu>
+            </div>
+          </div>
+
+          {/* Content */}
+          <main className="flex flex-col gap-4 pb-10">
+            {page === "dashboard" && <Overview />}
+            {page === "transactions" && <Transactions />}
+            {page === "users" && <Users />}
+            {page === "products" && <Products />}
+            {page === "analytics" && <Analytics />}
+            {page === "settings" && <Settings />}
+            {page === "icons" && <IconsPage />}
+            {page === "components" && <ComponentPage focusId={componentId} />}
+            {page === "mail" && (
+              <MailTemplates
+                templateId={mailTemplateId}
+                onSelect={goMailTemplate}
+                onBack={() => setMailTemplateId("")}
+              />
+            )}
+            {page === "pages" &&
+              (pageExampleId ? (
+                <PagePreview
+                  exampleId={pageExampleId}
+                  onBack={() => setPageExampleId("")}
+                  onSelectExample={goPageExample}
+                  onNavigate={goAppPage}
+                />
+              ) : (
+                <PageGallery onSelect={goPageExample} />
+              ))}
+            {!NAV.some((item) => item.id === page) &&
+              page !== "components" &&
+              page !== "pages" &&
+              page !== "mail" && (
+              <ContentState
+                state="empty"
+                title={t("app.notFoundTitle")}
+                description={t("app.notFoundDesc")}
+              />
+            )}
+          </main>
         </div>
       </div>
     </div>

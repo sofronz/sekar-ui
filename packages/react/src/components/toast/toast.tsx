@@ -56,7 +56,7 @@ export function useToast(): ToastContextValue {
 }
 
 const variantBar: Record<NonNullable<ToastOptions["variant"]>, string> = {
-  default: "bg-accent",
+  default: "bg-accent-strong",
   success: "bg-success",
   danger: "bg-danger",
 };
@@ -74,11 +74,11 @@ function Toaster({ items, onDismiss }: { items: ToastItem[]; onDismiss: (id: num
         <div
           key={item.id}
           role="status"
-          className="k-glass-strong pointer-events-auto flex items-start gap-3 rounded-lg p-4 shadow-e3 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2"
+          className="k-panel pointer-events-auto flex items-start gap-3 rounded-md border-l-4 p-4 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2"
         >
           <span className={cn("mt-1 h-2 w-2 shrink-0 rounded-full", variantBar[item.variant ?? "default"])} />
           <div className="flex-1">
-            <p className="text-sm font-medium text-content">{item.title}</p>
+            <p className="font-display text-sm font-bold text-content">{item.title}</p>
             {item.description ? (
               <p className="mt-0.5 text-sm text-content-muted">{item.description}</p>
             ) : null}
@@ -87,7 +87,7 @@ function Toaster({ items, onDismiss }: { items: ToastItem[]; onDismiss: (id: num
             type="button"
             aria-label="Tutup notifikasi"
             onClick={() => onDismiss(item.id)}
-            className="rounded-sm text-content-muted opacity-70 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm text-content-muted transition hover:text-content focus-visible:outline-none focus-visible:shadow-pop-sm"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M18 6 6 18M6 6l12 12" />

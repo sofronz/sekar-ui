@@ -1,5 +1,5 @@
 {
-  "name": "karina",
+  "name": "sekar",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
@@ -13,9 +13,9 @@
   ],
   "scripts": {
     "tokens:build": "node packages/tokens/scripts/build.mjs",
-    "dev": "node packages/tokens/scripts/build.mjs && bun --filter @karina/preview dev",
-    "build": "node packages/tokens/scripts/build.mjs && bun --filter @karina/preview build",
-    "typecheck": "bun --filter @karina/react typecheck && bun --filter @karina/preview typecheck"
+    "dev": "node packages/tokens/scripts/build.mjs && bun --filter @sekar/preview dev",
+    "build": "node packages/tokens/scripts/build.mjs && bun --filter @sekar/preview build",
+    "typecheck": "bun --filter @sekar/react typecheck && bun --filter @sekar/preview typecheck"
   },
   "devDependencies": {
     "typescript": "^5.6.3"

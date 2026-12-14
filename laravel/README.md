@@ -1,4 +1,4 @@
-# Karina untuk Laravel (Blade)
+# Sekar untuk Laravel (Blade)
 
 Paket Blade memakai **tokens & glass CSS yang sama** dengan versi React, sehingga
 identitas visual identik. Fase ini adalah **scaffold**: komponen inti (Button,
@@ -7,16 +7,16 @@ Badge, Card, Input) + layout. Parity penuh Tier A/B menyusul.
 ## Instalasi
 
 ```bash
-composer require karina/laravel
-php artisan vendor:publish --tag=karina-assets
+composer require sekar/laravel
+php artisan vendor:publish --tag=sekar-assets
 ```
 
-Publikasikan aset token & glass (sekali), agar `vendor/karina/*.css` lengkap:
+Publikasikan aset token & glass (sekali), agar `vendor/sekar/*.css` lengkap:
 
 ```bash
 # dari paket npm / repo
-cp packages/tokens/dist/tokens.css   public/vendor/karina/tokens.css
-cp packages/glass/src/base.css       public/vendor/karina/glass.css   # atau gabungan
+cp packages/tokens/dist/tokens.css   public/vendor/sekar/tokens.css
+cp packages/glass/src/base.css       public/vendor/sekar/glass.css   # atau gabungan
 ```
 
 ## Pemakaian
@@ -42,5 +42,5 @@ Komponen anonymous tersedia sebagai `x-k::{nama}` (Laravel ≥ 9.32).
 
 ## Catatan
 
-- `karina.css` memakai variabel `--k-*`; pastikan `tokens.css` dimuat lebih dulu.
+- `sekar.css` memakai variabel `--k-*`; pastikan `tokens.css` dimuat lebih dulu.
 - Ini scaffold Fase 4; interaksi overlay (dialog/dropdown) via Alpine menyusul.

@@ -2,22 +2,30 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
+/**
+ * Varian tombol Sekar (v1).
+ *
+ * Tombol berwarna solid (primary ungu, secondary kuning) dengan border ink
+ * 2px dan shadow pop keras. Saat hover, tombol bergeser ke kiri-atas
+ * sehingga shadow hitamnya terlihat membesar; saat ditekan kembali rata.
+ */
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex select-none items-center justify-center gap-2 rounded-md border-[3px] border-border-strong font-display text-sm font-semibold leading-none shadow-pop-md transition-[transform,box-shadow,background-color,border-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-lg active:translate-x-0 active:translate-y-0 active:shadow-pop-sm focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary: "bg-accent text-accent-fg hover:bg-accent-hover",
-        secondary: "k-glass text-content shadow-e1 hover:bg-surface-glass-strong",
-        ghost: "bg-transparent text-content hover:bg-surface-glass",
-        outline: "border border-border bg-transparent text-content hover:bg-surface-glass",
-        danger: "bg-danger text-white hover:opacity-90",
+        primary: "bg-accent text-[color:var(--k-color-accent-text)]",
+        secondary: "bg-gold text-[color:var(--k-color-text)]",
+        outline: "bg-surface text-content",
+        ghost:
+          "border-transparent bg-transparent text-content shadow-none hover:translate-x-0 hover:translate-y-0 hover:bg-surface-alt hover:shadow-none active:shadow-none",
+        danger: "bg-danger text-white",
       },
       size: {
-        sm: "h-8 px-3 text-sm",
-        md: "h-10 px-4 text-sm",
-        lg: "h-12 px-6 text-base",
-        icon: "h-10 w-10",
+        sm: "h-8 px-2.5 text-xs",
+        md: "h-10 px-3",
+        lg: "h-12 px-4 text-lg",
+        icon: "h-10 w-10 p-0",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },
@@ -28,7 +36,7 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {}
 
-/** Tombol Karina dengan varian glass. Meneruskan ref ke <button>. */
+/** Tombol Sekar — warna solid, border ink, shadow membesar saat hover. */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, type = "button", ...props }, ref) => (
     <button

@@ -1,10 +1,13 @@
 /**
- * Karina token generator.
+ * Sekar token generator (v2 — Pixel Vector RPG).
  *
  * Membaca `src/core.tokens.json` (source of truth) lalu menghasilkan:
  *   dist/base.css, dist/themes/*.css, dist/tokens.css (gabungan)
  *   dist/index.js + dist/index.d.ts (typed token map)
  *   dist/tailwind-preset.js
+ *
+ * Palet `color.base` = tema default (dark). `color.light` di-emit ke
+ * `[data-theme="light"]`, `color.highContrast` ke `[data-contrast="high"]`.
  *
  * Jalankan: node packages/tokens/scripts/build.mjs
  */
@@ -23,12 +26,24 @@ const tokens = JSON.parse(readFileSync(resolve(root, "src/core.tokens.json"), "u
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
 /** Grup token non-warna yang selalu ada di :root. */
-const NON_COLOR_GROUPS = ["blur", "radius", "space", "z", "elevation", "gradient", "glass", "font"];
+const NON_COLOR_GROUPS = [
+  "radius",
+  "space",
+  "font",
+  "fontSize",
+  "fontWeight",
+  "lineHeight",
+  "letterSpacing",
+  "z",
+  "elevation",
+  "pop",
+  "gradient",
+];
 
 /** Render deklarasi CSS untuk grup token non-warna. */
 function nonColorDecls() {
   return NON_COLOR_GROUPS.flatMap((group) =>
-    Object.entries(tokens[group]).map(([k, v]) => `  --k-${group}-${kebab(k)}: ${v};`),
+    Object.entries(tokens[group]).map(([k, v]) => `  --k-${kebab(group)}-${kebab(k)}: ${v};`),
   ).join("\n");
 }
 
@@ -39,81 +54,38 @@ function colorDecls(palette) {
     .join("\n");
 }
 
-const baseCss = `/* Karina base tokens (light) — generated, jangan edit manual */
+const baseCss = `/* Sekar tokens (light, single theme) — generated, jangan edit manual */
 :root {
   color-scheme: light;
 ${nonColorDecls()}
-${colorDecls(tokens.color.light)}
+${colorDecls(tokens.color.base)}
 }
 `;
 
-const darkCss = `/* Karina dark theme — generated */
-[data-theme="dark"] {
-  color-scheme: dark;
-${colorDecls(tokens.color.dark)}
-}
-`;
-
-const highContrastCss = `/* Karina high-contrast theme — generated */
-[data-contrast="high"] {
-  color-scheme: light;
-${colorDecls(tokens.color.highContrast)}
-}
-`;
-
-const reduceTransparencyCss = `/* Karina reduced transparency / print — surface glass jadi opak */
-@media (prefers-reduced-transparency: reduce) {
-  :root {
-    --k-color-surface-glass: var(--k-color-surface-solid);
-    --k-color-surface-glass-strong: var(--k-color-surface-solid);
-  }
-}
-[data-transparency="reduced"] {
-  --k-color-surface-glass: var(--k-color-surface-solid);
-  --k-color-surface-glass-strong: var(--k-color-surface-solid);
-}
-@media print {
-  :root {
-    --k-color-surface-glass: var(--k-color-surface-solid);
-    --k-color-surface-glass-strong: var(--k-color-surface-solid);
-  }
-}
-`;
-
-const tokensCss = `/* Karina combined tokens — generated */
-${baseCss}
-${darkCss}
-${highContrastCss}
-${reduceTransparencyCss}
-`;
+const tokensCss = baseCss;
 
 writeFileSync(resolve(dist, "base.css"), baseCss);
-writeFileSync(resolve(dist, "themes/dark.css"), darkCss);
-writeFileSync(resolve(dist, "themes/high-contrast.css"), highContrastCss);
-writeFileSync(resolve(dist, "themes/reduce-transparency.css"), reduceTransparencyCss);
 writeFileSync(resolve(dist, "tokens.css"), tokensCss);
 
 // --- Typed map (index.js + index.d.ts) ---
-const colorKeys = Object.keys(tokens.color.light);
-const groups = {};
-for (const group of NON_COLOR_GROUPS) {
-  groups[group] = Object.keys(tokens[group]);
-}
-groups.color = colorKeys;
+/** Bangun map grup -> daftar key untuk typed map. */
+const groupKeys = {};
+for (const group of NON_COLOR_GROUPS) groupKeys[group] = Object.keys(tokens[group]);
+groupKeys.color = Object.keys(tokens.color.base);
 
 const kObject = {};
-for (const [group, keys] of Object.entries(groups)) {
+for (const [group, keys] of Object.entries(groupKeys)) {
   kObject[group] = Object.fromEntries(
-    keys.map((key) => [key, `var(--k-${group}-${kebab(key)})`]),
+    keys.map((key) => [key, `var(--k-${kebab(group)}-${kebab(key)})`]),
   );
 }
 
 writeFileSync(
   resolve(dist, "index.js"),
-  `/* Karina typed token map — generated */\nexport const k = ${JSON.stringify(kObject, null, 2)};\n`,
+  `/* Sekar typed token map — generated */\nexport const k = ${JSON.stringify(kObject, null, 2)};\n`,
 );
 
-const dtsGroups = Object.entries(groups)
+const dtsGroups = Object.entries(groupKeys)
   .map(
     ([group, keys]) =>
       `  ${group}: {\n${keys.map((key) => `    ${key}: string;`).join("\n")}\n  };`,
@@ -122,85 +94,134 @@ const dtsGroups = Object.entries(groups)
 
 writeFileSync(
   resolve(dist, "index.d.ts"),
-  `/* Karina typed token map — generated */\nexport declare const k: {\n${dtsGroups}\n};\n`,
+  `/* Sekar typed token map — generated */\nexport declare const k: {\n${dtsGroups}\n};\n`,
 );
 
 // --- Tailwind preset ---
-const tailwindPreset = `/* Karina Tailwind preset — generated */
-/** @type {import('tailwindcss').Config} */
+const v = (name) => `var(${name})`;
+const c = (key) => v(`--k-color-${kebab(key)}`);
+const scale = (group, map) =>
+  Object.fromEntries(
+    Object.entries(map).map(([key, tokenKey]) => [
+      key,
+      v(`--k-${kebab(group)}-${kebab(tokenKey)}`),
+    ]),
+  );
+
+const fontSize = Object.fromEntries(
+  Object.entries(tokens.fontSize).map(([key, size]) => [
+    key,
+    [size, { lineHeight: tokens.lineHeight[key] ?? "1.5" }],
+  ]),
+);
+
 const preset = {
   content: [],
   theme: {
     extend: {
       colors: {
-        bg: "var(--k-color-bg)",
+        bg: { DEFAULT: c("bg"), alt: c("bgAlt") },
         surface: {
-          DEFAULT: "var(--k-color-surface)",
-          solid: "var(--k-color-surface-solid)",
-          glass: "var(--k-color-surface-glass)",
-          "glass-strong": "var(--k-color-surface-glass-strong)",
+          DEFAULT: c("surface"),
+          alt: c("surfaceAlt"),
+          inset: c("surfaceInset"),
         },
         border: {
-          DEFAULT: "var(--k-color-border)",
-          glass: "var(--k-color-border-glass)",
+          DEFAULT: c("border"),
+          strong: c("borderStrong"),
         },
         content: {
-          DEFAULT: "var(--k-color-text)",
-          muted: "var(--k-color-text-muted)",
+          DEFAULT: c("text"),
+          muted: c("textMuted"),
         },
         accent: {
-          DEFAULT: "var(--k-color-accent)",
-          alt: "var(--k-color-accent-alt)",
-          hover: "var(--k-color-accent-hover)",
-          fg: "var(--k-color-accent-text)",
+          DEFAULT: c("accent"),
+          strong: c("accentStrong"),
+          alt: c("accentAlt"),
+          soft: c("accentSoft"),
+          hover: c("accentHover"),
+          fg: c("accentText"),
         },
-        danger: "var(--k-color-danger)",
-        success: "var(--k-color-success)",
-        warning: "var(--k-color-warning)",
-        ring: "var(--k-color-ring)",
-        backdrop: "var(--k-color-overlay-backdrop)",
-        blue: "var(--k-color-blue)",
-        indigo: "var(--k-color-indigo)",
-        purple: "var(--k-color-purple)",
-        pink: "var(--k-color-pink)",
-        red: "var(--k-color-red)",
-        orange: "var(--k-color-orange)",
-        yellow: "var(--k-color-yellow)",
-        green: "var(--k-color-green)",
-        teal: "var(--k-color-teal)",
+        lav: c("lav"),
+        pink: c("pink"),
+        gold: c("gold"),
+        star: c("star"),
+        success: c("success"),
+        "success-soft": c("successSoft"),
+        "success-text": c("successText"),
+        warning: c("warning"),
+        "warning-soft": c("warningSoft"),
+        "warning-text": c("warningText"),
+        danger: c("danger"),
+        "danger-soft": c("dangerSoft"),
+        "danger-text": c("dangerText"),
+        error: c("error"),
+        "error-soft": c("errorSoft"),
+        "error-text": c("errorText"),
+        info: c("info"),
+        "info-soft": c("infoSoft"),
+        "info-text": c("infoText"),
+        ring: c("ring"),
+        backdrop: c("overlayBackdrop"),
+        switch: {
+          on: c("switchOnBg"),
+          off: c("switchOffBg"),
+          thumb: c("switchThumb"),
+        },
       },
       borderRadius: {
-        sm: "var(--k-radius-sm)",
-        md: "var(--k-radius-md)",
-        lg: "var(--k-radius-lg)",
-        xl: "var(--k-radius-xl)",
-        "2xl": "var(--k-radius-2xl)",
-        full: "var(--k-radius-full)",
-      },
-      backdropBlur: {
-        xs: "var(--k-blur-xs)",
-        sm: "var(--k-blur-sm)",
-        md: "var(--k-blur-md)",
-        lg: "var(--k-blur-lg)",
-        xl: "var(--k-blur-xl)",
+        xs: v("--k-radius-xs"),
+        sm: v("--k-radius-sm"),
+        md: v("--k-radius-md"),
+        lg: v("--k-radius-lg"),
+        xl: v("--k-radius-xl"),
+        "2xl": v("--k-radius-2xl"),
+        "3xl": v("--k-radius-3xl"),
+        full: v("--k-radius-full"),
       },
       boxShadow: {
-        e1: "var(--k-elevation-1)",
-        e2: "var(--k-elevation-2)",
-        e3: "var(--k-elevation-3)",
-        e4: "var(--k-elevation-4)",
+        ...scale("elevation", { e1: "1", e2: "2", e3: "3", e4: "4", panel: "panel" }),
+        "pop-sm": v("--k-pop-sm"),
+        "pop-md": v("--k-pop-md"),
+        "pop-lg": v("--k-pop-lg"),
+        "pop-xl": v("--k-pop-xl"),
+        "pop-xxl": v("--k-pop-xxl"),
       },
       fontFamily: {
-        sans: "var(--k-font-sans)",
-        mono: "var(--k-font-mono)",
+        sans: v("--k-font-sans"),
+        display: v("--k-font-display"),
+        pixel: v("--k-font-pixel"),
+        metric: v("--k-font-metric"),
+        mono: v("--k-font-mono"),
+      },
+      fontSize,
+      fontWeight: scale("fontWeight", {
+        regular: "regular",
+        medium: "medium",
+        semibold: "semibold",
+        bold: "bold",
+      }),
+      letterSpacing: {
+        tight: v("--k-letter-spacing-tight"),
+        normal: v("--k-letter-spacing-normal"),
+        wide: v("--k-letter-spacing-wide"),
+        wider: v("--k-letter-spacing-wider"),
+      },
+      backgroundImage: {
+        "gradient-accent": v("--k-gradient-accent"),
+        "gradient-accent-soft": v("--k-gradient-accent-soft"),
       },
     },
   },
 };
 
-export default preset;
-`;
+writeFileSync(
+  resolve(dist, "tailwind-preset.js"),
+  `/* Sekar Tailwind preset — generated */\n/** @type {import('tailwindcss').Config} */\nconst preset = ${JSON.stringify(
+    preset,
+    null,
+    2,
+  )};\n\nexport default preset;\n`,
+);
 
-writeFileSync(resolve(dist, "tailwind-preset.js"), tailwindPreset);
-
-console.log("Karina tokens generated →", dist);
+console.log("Sekar tokens generated →", dist);

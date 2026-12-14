@@ -33,7 +33,7 @@ export const SelectTrigger = React.forwardRef<
     ref={ref}
     data-slot="select-trigger"
     className={cn(
-      "flex h-10 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-content shadow-e1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg data-[placeholder]:text-content-muted disabled:cursor-not-allowed disabled:opacity-50",
+      "k-panel-alt flex h-10 w-full items-center justify-between gap-2 rounded-md px-3 py-2 font-display text-sm text-content transition-[box-shadow,border-color] focus-visible:border-accent-strong focus-visible:shadow-pop-lg focus-visible:outline-none data-[placeholder]:text-content-muted disabled:cursor-not-allowed disabled:opacity-50",
       className,
     )}
     {...props}
@@ -48,7 +48,7 @@ export const SelectTrigger = React.forwardRef<
 ));
 SelectTrigger.displayName = "SelectTrigger";
 
-/** Konten menu select bergaya glass. */
+/** Konten menu select bergaya panel. */
 export const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
@@ -60,7 +60,7 @@ export const SelectContent = React.forwardRef<
       sideOffset={sideOffset}
       data-slot="select-content"
       className={cn(
-        "k-glass-strong relative z-[var(--k-z-overlay)] max-h-72 min-w-[8rem] overflow-hidden rounded-lg text-content shadow-e3 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+        "k-panel relative z-[var(--k-z-overlay)] max-h-72 min-w-[8rem] overflow-hidden rounded-md text-content data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
         className,
       )}
       {...props}
@@ -80,7 +80,7 @@ export const SelectItem = React.forwardRef<
     ref={ref}
     data-slot="select-item"
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-md py-2 pl-8 pr-2 text-sm text-content outline-none transition-colors focus:bg-surface-glass data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-8 pr-2 font-display text-sm text-content outline-none transition-colors focus:bg-surface-alt data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}
@@ -103,7 +103,7 @@ export const SelectLabel = React.forwardRef<
   <SelectPrimitive.Label
     ref={ref}
     data-slot="select-label"
-    className={cn("px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-content-muted", className)}
+    className={cn("px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-content-muted", className)}
     {...props}
   />
 ));
