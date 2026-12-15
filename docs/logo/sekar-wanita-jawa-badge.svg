@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Sekar UI logo badge">
+  <defs>
+    <clipPath id="badge-clip">
+      <rect x="16" y="16" width="480" height="480" rx="120" />
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="#FFF8EC" stroke="#1B1530" stroke-width="16" />
+  <g clip-path="url(#badge-clip)">
+    <circle cx="88" cy="86" r="56" fill="#F3EEFF" />
+    <circle cx="432" cy="438" r="70" fill="#F3EEFF" />
+    <circle cx="420" cy="96" r="18" fill="#7C4DFF" opacity="0.18" />
+    <circle cx="92" cy="420" r="14" fill="#FFCB1F" opacity="0.5" />
+  </g>
+  <g transform="translate(51 46) scale(0.8)">
+<defs>
+    <!-- Motif batik kawung untuk kebaya -->
+    <pattern id="kawung" width="56" height="56" patternUnits="userSpaceOnUse">
+      <circle cx="28" cy="12" r="9" fill="none" stroke="#CDB8FF" stroke-width="5" opacity="0.55" />
+      <circle cx="28" cy="44" r="9" fill="none" stroke="#CDB8FF" stroke-width="5" opacity="0.55" />
+      <circle cx="12" cy="28" r="9" fill="none" stroke="#CDB8FF" stroke-width="5" opacity="0.55" />
+      <circle cx="44" cy="28" r="9" fill="none" stroke="#CDB8FF" stroke-width="5" opacity="0.55" />
+      <circle cx="28" cy="28" r="3.5" fill="#FFCB1F" opacity="0.6" />
+    </pattern>
+  </defs>
+
+  <!-- ===================== Tusuk konde & sanggul ===================== -->
+  <g id="sanggul">
+    <!-- tusuk konde -->
+    <path d="M236 66 L126 30" fill="none" stroke="#1B1530" stroke-width="18" stroke-linecap="round" />
+    <path d="M236 66 L126 30" fill="none" stroke="#FFCB1F" stroke-width="10" stroke-linecap="round" />
+    <!-- ornamen ujung tusuk konde -->
+    <g transform="translate(106 24)">
+      <path d="M0 -20 L16 -6 L0 10 L-16 -6 Z" fill="#FFCB1F" stroke="#1B1530" stroke-width="8" stroke-linejoin="round" />
+      <circle cx="0" cy="-6" r="5" fill="#7C4DFF" />
+    </g>
+
+    <!-- gelung / sanggul -->
+    <circle cx="246" cy="80" r="54" fill="#1B1530" />
+    <path d="M214 92 C206 62 224 38 250 36" fill="none" stroke="#CDB8FF" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+    <path d="M262 44 C288 52 300 78 290 102" fill="none" stroke="#CDB8FF" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+    <path d="M232 112 C248 122 268 120 282 108" fill="none" stroke="#CDB8FF" stroke-width="6" stroke-linecap="round" opacity="0.7" />
+
+    <!-- melati (bunga putih) -->
+    <g id="melati-1" transform="translate(300 58)">
+      <circle cx="0" cy="-11" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="-6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="-10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="0" cy="0" r="6" fill="#FFCB1F" stroke="#1B1530" stroke-width="4" />
+    </g>
+    <g id="melati-2" transform="translate(324 92) scale(0.8)">
+      <circle cx="0" cy="-11" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="-6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="-10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="0" cy="0" r="6" fill="#FFCB1F" stroke="#1B1530" stroke-width="4" />
+    </g>
+    <g id="melati-3" transform="translate(288 30) scale(0.7)">
+      <circle cx="0" cy="-11" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="-6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="-10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" stroke-width="5" />
+      <circle cx="0" cy="0" r="6" fill="#FFCB1F" stroke="#1B1530" stroke-width="4" />
+    </g>
+  </g>
+
+  <!-- ===================== Kebaya & selendang ===================== -->
+  <g id="kebaya">
+    <!-- badan kebaya -->
+    <path
+      d="M96 492 C96 404 148 360 206 344 L256 394 L306 344 C364 360 416 404 416 492 C416 502 408 508 398 508 L114 508 C104 508 96 502 96 492 Z"
+      fill="#7C4DFF"
+      stroke="#1B1530"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+    <!-- motif batik kawung -->
+    <path
+      d="M96 492 C96 404 148 360 206 344 L256 394 L306 344 C364 360 416 404 416 492 C416 502 408 508 398 508 L114 508 C104 508 96 502 96 492 Z"
+      fill="url(#kawung)"
+      stroke="none"
+    />
+    <!-- selendang -->
+    <path
+      d="M302 342 C358 358 400 402 410 482 L366 490 C354 426 324 390 280 364 Z"
+      fill="#FFCB1F"
+      stroke="#1B1530"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+    <!-- garis lipatan selendang -->
+    <path d="M334 372 C366 400 384 440 390 478" fill="none" stroke="#1B1530" stroke-width="5" stroke-linecap="round" opacity="0.35" />
+    <!-- kerah V dengan trim emas -->
+    <path d="M206 344 L256 394 L306 344" fill="none" stroke="#1B1530" stroke-width="20" stroke-linejoin="round" />
+    <path d="M206 344 L256 394 L306 344" fill="none" stroke="#FFCB1F" stroke-width="12" stroke-linejoin="round" />
+    <!-- bros -->
+    <circle cx="256" cy="394" r="15" fill="#FFCB1F" stroke="#1B1530" stroke-width="8" />
+    <circle cx="256" cy="394" r="5" fill="#7C4DFF" />
+  </g>
+
+  <!-- ===================== Leher ===================== -->
+  <path
+    d="M216 254 H296 V308 C296 330 278 344 256 348 C234 344 216 330 216 308 Z"
+    fill="#F6C9A0"
+    stroke="#1B1530"
+    stroke-width="10"
+    stroke-linejoin="round"
+  />
+
+  <!-- ===================== Telinga & anting ===================== -->
+  <ellipse cx="180" cy="196" rx="14" ry="22" fill="#F6C9A0" stroke="#1B1530" stroke-width="10" />
+  <ellipse cx="332" cy="196" rx="14" ry="22" fill="#F6C9A0" stroke="#1B1530" stroke-width="10" />
+  <circle cx="178" cy="234" r="10" fill="#FFCB1F" stroke="#1B1530" stroke-width="7" />
+  <circle cx="334" cy="234" r="10" fill="#FFCB1F" stroke="#1B1530" stroke-width="7" />
+
+  <!-- ===================== Rambut belakang ===================== -->
+  <path
+    d="M172 196 C160 130 192 82 256 82 C320 82 352 130 340 196 C336 168 326 142 306 126 C282 146 228 148 200 128 C184 142 176 166 172 196 Z"
+    fill="#1B1530"
+  />
+
+  <!-- ===================== Wajah ===================== -->
+  <g id="wajah">
+    <path
+      d="M184 170 C184 114 216 84 256 84 C296 84 328 114 328 170 C328 226 298 268 256 272 C214 268 184 226 184 170 Z"
+      fill="#F6C9A0"
+      stroke="#1B1530"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+
+    <!-- hairline / rambut depan -->
+    <path
+      d="M182 182 C174 118 206 76 256 76 C306 76 338 118 330 182 C322 142 304 114 256 114 C208 114 190 142 182 182 Z"
+      fill="#1B1530"
+      stroke="#1B1530"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+    <!-- belahan rambut -->
+    <path d="M256 82 C252 96 250 106 250 114" fill="none" stroke="#CDB8FF" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+
+    <!-- alis -->
+    <path d="M208 168 Q224 156 242 166" fill="none" stroke="#1B1530" stroke-width="8" stroke-linecap="round" />
+    <path d="M270 166 Q288 156 304 168" fill="none" stroke="#1B1530" stroke-width="8" stroke-linecap="round" />
+
+    <!-- mata -->
+    <path d="M214 191 Q226 179 240 191 Q226 201 214 191 Z" fill="#1B1530" />
+    <path d="M272 191 Q286 179 298 191 Q286 201 272 191 Z" fill="#1B1530" />
+    <circle cx="223" cy="187" r="3" fill="#FFFFFF" />
+    <circle cx="283" cy="187" r="3" fill="#FFFFFF" />
+
+    <!-- pipi -->
+    <circle cx="208" cy="221" r="16" fill="#F48FA5" opacity="0.45" />
+    <circle cx="304" cy="221" r="16" fill="#F48FA5" opacity="0.45" />
+
+    <!-- hidung -->
+    <path d="M255 208 Q246 220 259 222" fill="none" stroke="#1B1530" stroke-width="6" stroke-linecap="round" />
+
+    <!-- bibir -->
+    <path
+      d="M234 240 Q256 256 278 240 Q256 247 234 240 Z"
+      fill="#E0456E"
+      stroke="#1B1530"
+      stroke-width="6"
+      stroke-linejoin="round"
+    />
+  </g>
+  </g>
+</svg>

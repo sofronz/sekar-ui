@@ -1,9 +1,17 @@
+<div align="center">
+  <img src="docs/logo/sekar-wanita-jawa-badge.svg" alt="Sekar UI logo" width="160" height="160" />
+</div>
+
 # Sekar UI
+
+<div align="center">
 
 [![npm version](https://img.shields.io/npm/v/%40sofronzz%2Fsekar-ui?color=%237C4DFF&label=npm)](https://www.npmjs.com/package/@sofronzz/sekar-ui)
 [![npm downloads](https://img.shields.io/npm/dm/%40sofronzz%2Fsekar-ui?color=%237C4DFF)](https://www.npmjs.com/package/@sofronzz/sekar-ui)
 [![license MIT](https://img.shields.io/badge/license-MIT-1B1530)](LICENSE)
 [![react >=18](https://img.shields.io/badge/react-%3E%3D18-1B1530)](https://react.dev)
+
+</div>
 
 **Sekar UI** is an opinionated React admin dashboard UI library: cream + ink
 palette, a single purple accent, 10px radii, and hard "pop" shadows. One
@@ -24,6 +32,7 @@ dependencies.
 - [Quick start](#quick-start)
 - [Components](#components)
 - [DataTable example](#datatable-example)
+- [Rich Text Editor](#rich-text-editor)
 - [Icons](#icons)
 - [Theming](#theming)
 - [Tailwind preset](#tailwind-preset)
@@ -135,6 +144,8 @@ Every component accepts `className` and spreads standard HTML attributes.
 | Component | Notes |
 | --- | --- |
 | `DataTable` | Sorting, search, column filters, selection, pagination, sticky header, loading and empty states |
+| `FileUpload` | File upload dropzone with file list, `accept`, `maxSizeMb`, `maxFiles`, and drag & drop |
+| `RichTextEditor` | Dependency-free rich text editor: bold/italic/underline/strike, H2/H3, lists, quote, code block, link, undo/redo, paste sanitization |
 | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | Panel container |
 | `MetricCard` | KPI tile with label, value, trend, and icon |
 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Accessible tabs |
@@ -199,6 +210,61 @@ export function UsersTable({ users }: { users: User[] }) {
 `DataTable` also supports `defaultSort`, `pageSizeOptions`, `toolbarActions`,
 `onRowClick`, `stickyHeader` with `maxHeight`, `loading`, `emptyState`, and
 localized `labels`.
+
+
+## Rich Text Editor
+
+`RichTextEditor` is a dependency-free rich text editor built on `contenteditable`
+with a toolbar consistent with Sekar's visual language.
+
+```tsx
+import { useState } from "@sofronzz/sekar-ui";
+import { RichTextEditor } from "@sofronzz/sekar-ui";
+
+export function PostBody() {
+  const [html, setHtml] = useState("<p>Hello <strong>Sekar</strong>!</p>");
+  return (
+    <RichTextEditor
+      value={html}
+      onChange={setHtml}
+      placeholder="Write something…"
+      minHeight={240}
+    />
+  );
+}
+```
+
+Props: `value` / `defaultValue` / `onChange(html)`, `placeholder`, `disabled`,
+`readOnly`, `minHeight`, `className`. Supports controlled and uncontrolled usage.
+
+The editor outputs HTML. Rendering it outside the editor uses the bundled
+content styles (`.k-prose` or `.k-editor-content`):
+
+```tsx
+<article className="k-prose" dangerouslySetInnerHTML={{ __html: html }} />
+```
+
+### Using Quill, TinyMCE, or Summernote
+
+Sekar ships content + minimal chrome styling for popular editors. Wrap the
+editor with the matching class and the shared content class:
+
+```tsx
+// Quill
+<div className="k-editor-quill">
+  <div className="ql-editor k-editor-content" dangerouslySetInnerHTML={{ __html: html }} />
+</div>
+
+// TinyMCE (init Option)
+// tinymce.init({ body_class: "k-editor-content", ... })
+<div className="k-editor-tinymce">…</div>
+
+// Summernote
+<div className="k-editor-summernote">…</div>
+```
+
+No Quill/TinyMCE/Summernote runtime is bundled — consumers install those
+themselves. See [`docs/rich-text-editor.md`](docs/rich-text-editor.md).
 
 ## Icons
 
@@ -275,11 +341,18 @@ export function Root() {
 ```
 
 Supported keys: `fontDisplay`, `fontBody`, `fontMono`, `accent`,
-`accentStrong`, `accentAlt`, `accentSoft`, `accentText`, `background`,
+`accentStrong`, `accentAlt`, `accentSoft`, `accentText`, `accentHover`, `ring`,
+`switchOnBg`, `switchOffBg`, `switchThumb`, `background`,
 `surface`, `surfaceAlt`, `surfaceInset`, `text`, `textMuted`, `border`,
 `borderStrong`, `shadow`, `radius`.
 
 `themeToCssVars(theme)` is exported if you need the CSS variable map directly.
+
+When only `accent` is provided, all derived accent tokens (`accentStrong`,
+`accentAlt`, `accentSoft`, `accentHover`, `accentText`, `ring`, `switchOnBg`) are
+computed automatically from the primary color. Use `createSekarTheme({ accent })`
+to build a complete theme object (and `deriveAccentTokens(accent)` for the raw
+derived tokens).
 
 ## Tailwind preset
 
