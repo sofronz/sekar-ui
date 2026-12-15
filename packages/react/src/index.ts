@@ -178,3 +178,15 @@ export {
   type InformationAlertProps,
   type AlertTone,
 } from "./components/information-alert/information-alert";
+export {
+  RichTextEditor,
+  sanitizeRichText,
+  type RichTextEditorProps,
+} from "./components/rich-text-editor/rich-text-editor";
+export {
+  FileUpload,
+  formatFileSize,
+  matchesAccept,
+  type FileUploadProps,
+  type FileUploadMessages,
+} from "./components/file-upload/file-upload";

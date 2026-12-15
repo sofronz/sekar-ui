@@ -2,6 +2,36 @@
 
 All notable changes to Sekar are documented here.
 
+## [1.1.0] — 2026-12-15
+
+### Added
+
+- **`RichTextEditor`** — dependency-free rich text editor with toolbar
+  (bold, italic, underline, strikethrough, H2/H3, lists, quote, code block,
+  link, clear formatting, undo/redo), controlled/uncontrolled API, and
+  paste HTML sanitization baseline (`sanitizeRichText`).
+- **`FileUpload`** — styled file upload input: dropzone + button, file list
+  (name, size, remove), `accept`, `maxSizeMb`, `maxFiles`, controlled /
+  uncontrolled, drag & drop, and localizable messages (`formatFileSize`,
+  `matchesAccept`).
+- **Prose & editor CSS** — `.k-prose` / `.k-editor-content` content styles plus
+  wrapper adapters for Quill (`.k-editor-quill`), TinyMCE
+  (`.k-editor-tinymce`), and Summernote (`.k-editor-summernote`).
+- **Theme accent auto-derivation** — `SekarProvider` / `themeToCssVars` now
+  derive `accentStrong`, `accentAlt`, `accentSoft`, `accentHover`,
+  `accentText` (contrast-aware), `ring`, and `switchOnBg` from `accent`.
+  Added `createSekarTheme`, `deriveAccentTokens`, and color helpers
+  (`parseColor`, `toHex`, `mixColor`, `luminance`, `contrastRatio`,
+  `contrastText`).
+- New theme keys: `accentHover`, `ring`, `switchOnBg`, `switchOffBg`,
+  `switchThumb`.
+- Updated **`SekarLogo`** to a full-color vector illustration of a Javanese
+  woman (sanggul, tusuk konde, melati, batik kawung kebaya).
+- New icons: `Bold`, `Italic`, `Underline`, `Strikethrough`, `List`,
+  `ListOrdered`, `Quote`, `Code`, `Undo`, `Redo`, `Heading2`, `Heading3`,
+  `RemoveFormatting`, `Image`, `Tag`.
+- Docs: `docs/rich-text-editor.md` (editor usage + Quill/TinyMCE/Summernote).
+
 ## [1.0.2] — 2026-12-15
 
 ### Removed

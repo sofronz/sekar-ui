@@ -1,12 +1,17 @@
 "use client";
 
 import * as React from "react";
+import { deriveAccentTokens } from "./color";
 
 /**
  * Token tema yang bisa di-override pemakai.
  *
  * Semua nilai dipetakan ke CSS variables `--k-*` pada `:root`, sehingga
  * komponen Sekar otomatis mengikuti tanpa perlu mengubah class.
+ *
+ * Saat `accent` diisi, token turunan (`accentStrong`, `accentAlt`,
+ * `accentSoft`, `accentHover`, `accentText`, `ring`, `switchOnBg`) dihitung
+ * otomatis kecuali di-override eksplisit.
  */
 export interface SekarTheme {
   /** Font untuk heading/display (default: Fredoka). */
@@ -15,7 +20,7 @@ export interface SekarTheme {
   fontBody?: string;
   /** Font monospace. */
   fontMono?: string;
-  /** Warna aksen utama. */
+  /** Warna aksen utama (primary). */
   accent?: string;
   /** Warna aksen lebih terang (hover/highlight). */
   accentStrong?: string;
@@ -25,6 +30,16 @@ export interface SekarTheme {
   accentSoft?: string;
   /** Warna teks di atas aksen solid. */
   accentText?: string;
+  /** Warna aksen saat hover (default turunan dari `accent`). */
+  accentHover?: string;
+  /** Warna focus ring (default `accent`). */
+  ring?: string;
+  /** Background switch saat aktif (default `accent`). */
+  switchOnBg?: string;
+  /** Background switch saat nonaktif. */
+  switchOffBg?: string;
+  /** Warna thumb switch. */
+  switchThumb?: string;
   /** Background halaman. */
   background?: string;
   /** Warna panel/kartu utama. */
@@ -67,6 +82,11 @@ const THEME_VARS: Record<Exclude<keyof SekarTheme, "radius">, string> = {
   accentAlt: "--k-color-accent-alt",
   accentSoft: "--k-color-accent-soft",
   accentText: "--k-color-accent-text",
+  accentHover: "--k-color-accent-hover",
+  ring: "--k-color-ring",
+  switchOnBg: "--k-color-switch-on-bg",
+  switchOffBg: "--k-color-switch-off-bg",
+  switchThumb: "--k-color-switch-thumb",
   background: "--k-color-bg",
   surface: "--k-color-surface",
   surfaceAlt: "--k-color-surface-alt",
@@ -78,19 +98,66 @@ const THEME_VARS: Record<Exclude<keyof SekarTheme, "radius">, string> = {
   shadow: "--k-color-shadow",
 };
 
-/** Konversi objek tema menjadi map CSS variable `--k-*`. */
+/** Key tema yang dihitung ulang dari `accent` bila tidak diisi eksplisit. */
+const DERIVED_FROM_ACCENT = [
+  "accentStrong",
+  "accentAlt",
+  "accentSoft",
+  "accentHover",
+  "accentText",
+  "ring",
+  "switchOnBg",
+] as const;
+
+/**
+ * Konversi objek tema menjadi map CSS variable `--k-*`.
+ *
+ * Bila `theme.accent` diisi, token aksen turunan yang tidak disebut eksplisit
+ * akan didapat dari {@link deriveAccentTokens} agar palet tetap harmonis.
+ */
 export function themeToCssVars(theme: SekarTheme): Record<string, string> {
   const vars: Record<string, string> = {};
+  const derived = theme.accent
+    ? deriveAccentTokens(theme.accent, {
+        background: theme.background,
+        ink: theme.text,
+      })
+    : undefined;
+
   for (const [key, cssVar] of Object.entries(THEME_VARS)) {
-    const value = theme[key as keyof typeof THEME_VARS];
+    const explicit = theme[key as keyof typeof THEME_VARS];
+    let value: string | undefined = explicit;
+    if (!value && derived && (DERIVED_FROM_ACCENT as readonly string[]).includes(key)) {
+      value = derived[key as keyof typeof derived];
+    }
     if (value) vars[cssVar] = value;
   }
+
   if (theme.radius !== undefined) {
     const radius =
       typeof theme.radius === "number" ? `${theme.radius}px` : theme.radius;
     for (const key of RADIUS_KEYS) vars[key] = radius;
   }
   return vars;
+}
+
+/**
+ * Buat objek tema lengkap dari satu warna primary.
+ *
+ * Token turunan aksen dihitung otomatis, lalu field tambahan pada `theme`
+ * (font, radius, surface, dst.) menimpa hasil default.
+ *
+ * @param theme Tema dengan minimal `accent`.
+ * @returns Tema siap dikirim ke `<SekarProvider theme={...} />`.
+ */
+export function createSekarTheme(
+  theme: SekarTheme & { accent: string },
+): SekarTheme {
+  const derived = deriveAccentTokens(theme.accent, {
+    background: theme.background,
+    ink: theme.text,
+  });
+  return { ...theme, ...derived, ...theme };
 }
 
 /**
@@ -130,3 +197,5 @@ export function SekarProvider({
 
   return <>{children}</>;
 }
+
+export { deriveAccentTokens };

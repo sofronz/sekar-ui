@@ -48,6 +48,8 @@ Tailwind unless they want to extend it themselves.
 - `.k-panel-alt` — lavender panel
 - `.k-panel-inset` — inset area without shadow
 - `.k-panel-glow` — elevated shadow variant
+- `.k-prose` / `.k-editor-content` — rich text content styling (headings, lists, quote, code, images, tables)
+- `.k-editor-quill`, `.k-editor-tinymce`, `.k-editor-summernote` — wrapper utilities for third-party editors
 
 ## Styling rules
 

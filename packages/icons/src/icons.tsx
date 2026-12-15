@@ -27,28 +27,144 @@ function Base({ children, ...props }: IconProps & { children: React.ReactNode })
 /* ============================ Brand ============================ */
 
 /**
- * Logo Sekar — perempuan Jawa sederhana (sanggul, wajah, kebaya).
+ * Logo Sekar — ilustrasi vector wanita Jawa.
  *
- * Sengaja line-art minimal agar tetap terbaca pada ukuran kecil; memakai
- * konvensi yang sama dengan ikon lain (24×24, stroke, currentColor).
+ * Menampilkan sanggul dengan tusuk konde, hiasan melati, anting, dan kebaya
+ * berbatik kawung dalam palet warna Sekar. Logo ini full-color (bukan
+ * `currentColor`); sesuaikan ukuran lewat `className` atau `width`/`height`.
  */
 export function SekarLogo(props: IconProps) {
+  const patternId = React.useId().replace(/:/g, "");
   return (
-    <Base {...props}>
-      <circle cx="12" cy="3.2" r="1.6" />
-      <path d="M8 10c0-2.8 1.8-4.6 4-4.6s4 1.8 4 4.6" />
-      <ellipse cx="12" cy="11" rx="4" ry="4.4" />
-      <path d="M8 10c-.5 2.6.3 4.5 1.7 5.7" />
-      <path d="M16 10c.5 2.6-.3 4.5-1.7 5.7" />
-      <path d="M10 11h.01" />
-      <path d="M14 11h.01" />
-      <path d="M12 11.6v1.1" />
-      <path d="M10.6 14.4c.4.5.9.8 1.4.8s1-.3 1.4-.8" />
-      <circle cx="7.4" cy="13.5" r="0.7" />
-      <circle cx="16.6" cy="13.5" r="0.7" />
-      <path d="M5.5 21c.4-2.8 3-4.8 6.5-4.8s6.1 2 6.5 4.8" />
-      <path d="M9.5 17 12 19.4 14.5 17" />
-    </Base>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 512 512"
+      width={24}
+      height={24}
+      role="img"
+      aria-hidden="true"
+      {...props}
+    >
+        <defs>
+      <pattern id={patternId} width="56" height="56" patternUnits="userSpaceOnUse">
+            <circle cx="28" cy="12" r="9" fill="none" stroke="#CDB8FF" strokeWidth="5" opacity="0.55" />
+            <circle cx="28" cy="44" r="9" fill="none" stroke="#CDB8FF" strokeWidth="5" opacity="0.55" />
+            <circle cx="12" cy="28" r="9" fill="none" stroke="#CDB8FF" strokeWidth="5" opacity="0.55" />
+            <circle cx="44" cy="28" r="9" fill="none" stroke="#CDB8FF" strokeWidth="5" opacity="0.55" />
+            <circle cx="28" cy="28" r="3.5" fill="#FFCB1F" opacity="0.6" />
+          </pattern>
+        </defs>
+      <g id="sanggul">
+      <path d="M236 66 L126 30" fill="none" stroke="#1B1530" strokeWidth="18" strokeLinecap="round" />
+          <path d="M236 66 L126 30" fill="none" stroke="#FFCB1F" strokeWidth="10" strokeLinecap="round" />
+      <g transform="translate(106 24)">
+            <path d="M0 -20 L16 -6 L0 10 L-16 -6 Z" fill="#FFCB1F" stroke="#1B1530" strokeWidth="8" strokeLinejoin="round" />
+            <circle cx="0" cy="-6" r="5" fill="#7C4DFF" />
+          </g>
+      <circle cx="246" cy="80" r="54" fill="#1B1530" />
+          <path d="M214 92 C206 62 224 38 250 36" fill="none" stroke="#CDB8FF" strokeWidth="7" strokeLinecap="round" opacity="0.9" />
+          <path d="M262 44 C288 52 300 78 290 102" fill="none" stroke="#CDB8FF" strokeWidth="7" strokeLinecap="round" opacity="0.9" />
+          <path d="M232 112 C248 122 268 120 282 108" fill="none" stroke="#CDB8FF" strokeWidth="6" strokeLinecap="round" opacity="0.7" />
+      <g id="melati-1" transform="translate(300 58)">
+            <circle cx="0" cy="-11" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="-6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="-10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="0" cy="0" r="6" fill="#FFCB1F" stroke="#1B1530" strokeWidth="4" />
+          </g>
+          <g id="melati-2" transform="translate(324 92) scale(0.8)">
+            <circle cx="0" cy="-11" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="-6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="-10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="0" cy="0" r="6" fill="#FFCB1F" stroke="#1B1530" strokeWidth="4" />
+          </g>
+          <g id="melati-3" transform="translate(288 30) scale(0.7)">
+            <circle cx="0" cy="-11" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="-6.5" cy="9" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="-10.5" cy="-3.5" r="8" fill="#FFFFFF" stroke="#1B1530" strokeWidth="5" />
+            <circle cx="0" cy="0" r="6" fill="#FFCB1F" stroke="#1B1530" strokeWidth="4" />
+          </g>
+        </g>
+      <g id="kebaya">
+      <path
+            d="M96 492 C96 404 148 360 206 344 L256 394 L306 344 C364 360 416 404 416 492 C416 502 408 508 398 508 L114 508 C104 508 96 502 96 492 Z"
+            fill="#7C4DFF"
+            stroke="#1B1530"
+            strokeWidth="10"
+            strokeLinejoin="round"
+          />
+      <path
+            d="M96 492 C96 404 148 360 206 344 L256 394 L306 344 C364 360 416 404 416 492 C416 502 408 508 398 508 L114 508 C104 508 96 502 96 492 Z"
+            fill={`url(#${patternId})`}
+            stroke="none"
+          />
+      <path
+            d="M302 342 C358 358 400 402 410 482 L366 490 C354 426 324 390 280 364 Z"
+            fill="#FFCB1F"
+            stroke="#1B1530"
+            strokeWidth="10"
+            strokeLinejoin="round"
+          />
+      <path d="M334 372 C366 400 384 440 390 478" fill="none" stroke="#1B1530" strokeWidth="5" strokeLinecap="round" opacity="0.35" />
+      <path d="M206 344 L256 394 L306 344" fill="none" stroke="#1B1530" strokeWidth="20" strokeLinejoin="round" />
+          <path d="M206 344 L256 394 L306 344" fill="none" stroke="#FFCB1F" strokeWidth="12" strokeLinejoin="round" />
+      <circle cx="256" cy="394" r="15" fill="#FFCB1F" stroke="#1B1530" strokeWidth="8" />
+          <circle cx="256" cy="394" r="5" fill="#7C4DFF" />
+        </g>
+      <path
+          d="M216 254 H296 V308 C296 330 278 344 256 348 C234 344 216 330 216 308 Z"
+          fill="#F6C9A0"
+          stroke="#1B1530"
+          strokeWidth="10"
+          strokeLinejoin="round"
+        />
+      <ellipse cx="180" cy="196" rx="14" ry="22" fill="#F6C9A0" stroke="#1B1530" strokeWidth="10" />
+        <ellipse cx="332" cy="196" rx="14" ry="22" fill="#F6C9A0" stroke="#1B1530" strokeWidth="10" />
+        <circle cx="178" cy="234" r="10" fill="#FFCB1F" stroke="#1B1530" strokeWidth="7" />
+        <circle cx="334" cy="234" r="10" fill="#FFCB1F" stroke="#1B1530" strokeWidth="7" />
+      <path
+          d="M172 196 C160 130 192 82 256 82 C320 82 352 130 340 196 C336 168 326 142 306 126 C282 146 228 148 200 128 C184 142 176 166 172 196 Z"
+          fill="#1B1530"
+        />
+      <g id="wajah">
+          <path
+            d="M184 170 C184 114 216 84 256 84 C296 84 328 114 328 170 C328 226 298 268 256 272 C214 268 184 226 184 170 Z"
+            fill="#F6C9A0"
+            stroke="#1B1530"
+            strokeWidth="10"
+            strokeLinejoin="round"
+          />
+      <path
+            d="M182 182 C174 118 206 76 256 76 C306 76 338 118 330 182 C322 142 304 114 256 114 C208 114 190 142 182 182 Z"
+            fill="#1B1530"
+            stroke="#1B1530"
+            strokeWidth="10"
+            strokeLinejoin="round"
+          />
+      <path d="M256 82 C252 96 250 106 250 114" fill="none" stroke="#CDB8FF" strokeWidth="6" strokeLinecap="round" opacity="0.85" />
+      <path d="M208 168 Q224 156 242 166" fill="none" stroke="#1B1530" strokeWidth="8" strokeLinecap="round" />
+          <path d="M270 166 Q288 156 304 168" fill="none" stroke="#1B1530" strokeWidth="8" strokeLinecap="round" />
+      <path d="M214 191 Q226 179 240 191 Q226 201 214 191 Z" fill="#1B1530" />
+          <path d="M272 191 Q286 179 298 191 Q286 201 272 191 Z" fill="#1B1530" />
+          <circle cx="223" cy="187" r="3" fill="#FFFFFF" />
+          <circle cx="283" cy="187" r="3" fill="#FFFFFF" />
+      <circle cx="208" cy="221" r="16" fill="#F48FA5" opacity="0.45" />
+          <circle cx="304" cy="221" r="16" fill="#F48FA5" opacity="0.45" />
+      <path d="M255 208 Q246 220 259 222" fill="none" stroke="#1B1530" strokeWidth="6" strokeLinecap="round" />
+      <path
+            d="M234 240 Q256 256 278 240 Q256 247 234 240 Z"
+            fill="#E0456E"
+            stroke="#1B1530"
+            strokeWidth="6"
+            strokeLinejoin="round"
+          />
+        </g>
+    </svg>
   );
 }
 
@@ -618,6 +734,178 @@ export function Moon(props: IconProps) {
   return (
     <Base {...props}>
       <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+    </Base>
+  );
+}
+
+/* ============================ Editor & CMS ============================ */
+
+/** Huruf tebal (bold). */
+export function Bold(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M7 5h6a3.5 3.5 0 0 1 0 7H7Z" />
+      <path d="M7 12h7a3.5 3.5 0 0 1 0 7H7Z" />
+    </Base>
+  );
+}
+
+/** Huruf miring (italic). */
+export function Italic(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M19 4h-9" />
+      <path d="M14 20H5" />
+      <path d="M15 4 9 20" />
+    </Base>
+  );
+}
+
+/** Garis bawah (underline). */
+export function Underline(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M6 4v6a6 6 0 0 0 12 0V4" />
+      <path d="M4 20h16" />
+    </Base>
+  );
+}
+
+/** Teks dicoret (strikethrough). */
+export function Strikethrough(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 12h16" />
+      <path d="M17 7a4 4 0 0 0-4-3h-1a4 4 0 0 0-4 4c0 1.5.8 2.5 2 3" />
+      <path d="M7 17a4 4 0 0 0 4 3h1a4 4 0 0 0 4-4c0-1.4-.7-2.4-1.8-3" />
+    </Base>
+  );
+}
+
+/** Daftar bullet. */
+export function List(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M8 6h13" />
+      <path d="M8 12h13" />
+      <path d="M8 18h13" />
+      <path d="M3 6h.01" />
+      <path d="M3 12h.01" />
+      <path d="M3 18h.01" />
+    </Base>
+  );
+}
+
+/** Daftar bernomor. */
+export function ListOrdered(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M10 6h11" />
+      <path d="M10 12h11" />
+      <path d="M10 18h11" />
+      <path d="M4 6h1v4" />
+      <path d="M4 10h2" />
+      <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+    </Base>
+  );
+}
+
+/** Kutipan (blockquote). */
+export function Quote(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M10 7H6a2 2 0 0 0-2 2v3h4.5a3 3 0 0 1 0 6H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h3Z" />
+      <path d="M21 7h-4a2 2 0 0 0-2 2v3h4.5a3 3 0 0 1 0 6H18a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h3Z" />
+    </Base>
+  );
+}
+
+/** Blok kode. */
+export function Code(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="m8 8-4 4 4 4" />
+      <path d="m16 8 4 4-4 4" />
+      <path d="m13.5 6-3 12" />
+    </Base>
+  );
+}
+
+/** Batalkan aksi (undo). */
+export function Undo(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M9 14 4 9l5-5" />
+      <path d="M4 9h11a5 5 0 0 1 0 10h-4" />
+    </Base>
+  );
+}
+
+/** Ulangi aksi (redo). */
+export function Redo(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="m15 14 5-5-5-5" />
+      <path d="M20 9H9a5 5 0 0 0 0 10h4" />
+    </Base>
+  );
+}
+
+/** Heading level 2. */
+export function Heading2(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 5v14" />
+      <path d="M12 5v14" />
+      <path d="M4 12h8" />
+      <path d="M15 18a3 3 0 0 1 5-2c1 1 1 2 0 3l-5 5h6" />
+    </Base>
+  );
+}
+
+/** Heading level 3. */
+export function Heading3(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 5v14" />
+      <path d="M12 5v14" />
+      <path d="M4 12h8" />
+      <path d="M15 7a3 3 0 0 1 5 2c0 1.5-1 2-2 2" />
+      <path d="M18 11a3 3 0 0 1 0 6 3 3 0 0 1-3-2" />
+    </Base>
+  );
+}
+
+/** Hapus format teks. */
+export function RemoveFormatting(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 7V5h12v2" />
+      <path d="M9 5 7 19" />
+      <path d="M5 19h5" />
+      <path d="m15 11 6 6" />
+      <path d="m21 11-6 6" />
+    </Base>
+  );
+}
+
+/** Gambar / media. */
+export function Image(props: IconProps) {
+  return (
+    <Base {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="8.5" cy="9.5" r="1.5" />
+      <path d="m21 16-5-5-9 9" />
+    </Base>
+  );
+}
+
+/** Tag / kategori. */
+export function Tag(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z" />
+      <circle cx="7.5" cy="7.5" r="1.5" />
     </Base>
   );
 }

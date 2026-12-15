@@ -1,0 +1,281 @@
+/*
+ * Sekar prose & editor content (v1).
+ *
+ * `.k-editor-content` dipakai area editable `RichTextEditor`, `.k-prose`
+ * untuk rendering konten di luar editor. Kedua class juga kompatibel dengan
+ * output editor pihak ketiga (Quill, TinyMCE, Summernote) lewat wrapper class
+ * `.k-editor-quill`, `.k-editor-tinymce`, `.k-editor-summernote`.
+ */
+
+.k-editor-content,
+.k-prose,
+.k-editor-quill .ql-editor,
+.k-editor-tinymce .mce-content-body,
+.k-editor-summernote .note-editable {
+  font-family: var(--k-font-sans);
+  font-size: var(--k-font-size-sm);
+  line-height: var(--k-line-height-base);
+  color: var(--k-color-text);
+  overflow-wrap: anywhere;
+}
+
+.k-editor-content > *:first-child,
+.k-prose > *:first-child,
+.k-editor-quill .ql-editor > *:first-child,
+.k-editor-tinymce .mce-content-body > *:first-child,
+.k-editor-summernote .note-editable > *:first-child {
+  margin-top: 0;
+}
+
+.k-editor-content > *:last-child,
+.k-prose > *:last-child,
+.k-editor-quill .ql-editor > *:last-child,
+.k-editor-tinymce .mce-content-body > *:last-child,
+.k-editor-summernote .note-editable > *:last-child {
+  margin-bottom: 0;
+}
+
+.k-editor-content p,
+.k-prose p,
+.k-editor-quill .ql-editor p,
+.k-editor-tinymce .mce-content-body p,
+.k-editor-summernote .note-editable p {
+  margin: 0 0 0.75em;
+}
+
+.k-editor-content h1,
+.k-editor-content h2,
+.k-editor-content h3,
+.k-prose h1,
+.k-prose h2,
+.k-prose h3,
+.k-editor-quill .ql-editor h1,
+.k-editor-quill .ql-editor h2,
+.k-editor-quill .ql-editor h3,
+.k-editor-tinymce .mce-content-body h1,
+.k-editor-tinymce .mce-content-body h2,
+.k-editor-tinymce .mce-content-body h3,
+.k-editor-summernote .note-editable h1,
+.k-editor-summernote .note-editable h2,
+.k-editor-summernote .note-editable h3 {
+  margin: 1em 0 0.5em;
+  color: var(--k-color-text);
+  letter-spacing: var(--k-letter-spacing-tight);
+}
+
+.k-editor-content h1,
+.k-prose h1,
+.k-editor-quill .ql-editor h1,
+.k-editor-tinymce .mce-content-body h1,
+.k-editor-summernote .note-editable h1 {
+  font-size: var(--k-font-size-2xl);
+}
+
+.k-editor-content h2,
+.k-prose h2,
+.k-editor-quill .ql-editor h2,
+.k-editor-tinymce .mce-content-body h2,
+.k-editor-summernote .note-editable h2 {
+  font-size: var(--k-font-size-xl);
+}
+
+.k-editor-content h3,
+.k-prose h3,
+.k-editor-quill .ql-editor h3,
+.k-editor-tinymce .mce-content-body h3,
+.k-editor-summernote .note-editable h3 {
+  font-size: var(--k-font-size-lg);
+}
+
+.k-editor-content ul,
+.k-editor-content ol,
+.k-prose ul,
+.k-prose ol,
+.k-editor-quill .ql-editor ul,
+.k-editor-quill .ql-editor ol,
+.k-editor-tinymce .mce-content-body ul,
+.k-editor-tinymce .mce-content-body ol,
+.k-editor-summernote .note-editable ul,
+.k-editor-summernote .note-editable ol {
+  margin: 0 0 0.75em;
+  padding-left: 1.4em;
+}
+
+.k-editor-content ul,
+.k-prose ul,
+.k-editor-quill .ql-editor ul,
+.k-editor-tinymce .mce-content-body ul,
+.k-editor-summernote .note-editable ul {
+  list-style: disc;
+}
+
+.k-editor-content ol,
+.k-prose ol,
+.k-editor-quill .ql-editor ol,
+.k-editor-tinymce .mce-content-body ol,
+.k-editor-summernote .note-editable ol {
+  list-style: decimal;
+}
+
+.k-editor-content li,
+.k-prose li,
+.k-editor-quill .ql-editor li,
+.k-editor-tinymce .mce-content-body li,
+.k-editor-summernote .note-editable li {
+  margin: 0.2em 0;
+}
+
+.k-editor-content a,
+.k-prose a,
+.k-editor-quill .ql-editor a,
+.k-editor-tinymce .mce-content-body a,
+.k-editor-summernote .note-editable a {
+  color: var(--k-color-accent-alt);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.k-editor-content blockquote,
+.k-prose blockquote,
+.k-editor-quill .ql-editor blockquote,
+.k-editor-tinymce .mce-content-body blockquote,
+.k-editor-summernote .note-editable blockquote {
+  margin: 0 0 0.75em;
+  padding: 0.5em 0.9em;
+  border-left: 4px solid var(--k-color-accent);
+  background-color: var(--k-color-surface-alt);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-color-text-muted);
+}
+
+.k-editor-content code,
+.k-prose code,
+.k-editor-quill .ql-editor code,
+.k-editor-tinymce .mce-content-body code,
+.k-editor-summernote .note-editable code {
+  font-family: var(--k-font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-sm);
+  background-color: var(--k-color-surface-alt);
+}
+
+.k-editor-content pre,
+.k-prose pre,
+.k-editor-quill .ql-editor pre,
+.k-editor-tinymce .mce-content-body pre,
+.k-editor-summernote .note-editable pre {
+  margin: 0 0 0.75em;
+  padding: 0.85em 1em;
+  overflow-x: auto;
+  border: 2px solid var(--k-color-border);
+  border-radius: var(--k-radius-md);
+  background-color: var(--k-color-surface-inset);
+  color: var(--k-color-text);
+}
+
+.k-editor-content pre code,
+.k-prose pre code,
+.k-editor-quill .ql-editor pre code,
+.k-editor-tinymce .mce-content-body pre code,
+.k-editor-summernote .note-editable pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.85em;
+}
+
+.k-editor-content img,
+.k-prose img,
+.k-editor-quill .ql-editor img,
+.k-editor-tinymce .mce-content-body img,
+.k-editor-summernote .note-editable img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--k-color-border);
+  border-radius: var(--k-radius-md);
+  box-shadow: var(--k-pop-sm);
+}
+
+.k-editor-content hr,
+.k-prose hr,
+.k-editor-quill .ql-editor hr,
+.k-editor-tinymce .mce-content-body hr,
+.k-editor-summernote .note-editable hr {
+  margin: 1.25em 0;
+  border: 0;
+  border-top: 2px solid var(--k-color-border);
+}
+
+.k-editor-content table,
+.k-prose table,
+.k-editor-quill .ql-editor table,
+.k-editor-tinymce .mce-content-body table,
+.k-editor-summernote .note-editable table {
+  width: 100%;
+  margin: 0 0 0.75em;
+  border-collapse: collapse;
+}
+
+.k-editor-content th,
+.k-editor-content td,
+.k-prose th,
+.k-prose td,
+.k-editor-quill .ql-editor th,
+.k-editor-quill .ql-editor td,
+.k-editor-tinymce .mce-content-body th,
+.k-editor-tinymce .mce-content-body td,
+.k-editor-summernote .note-editable th,
+.k-editor-summernote .note-editable td {
+  padding: 0.45em 0.65em;
+  border: 1px solid var(--k-color-border);
+  text-align: left;
+}
+
+.k-editor-content th,
+.k-prose th,
+.k-editor-quill .ql-editor th,
+.k-editor-tinymce .mce-content-body th,
+.k-editor-summernote .note-editable th {
+  background-color: var(--k-color-surface-alt);
+  font-family: var(--k-font-display);
+  font-weight: 600;
+}
+
+/* Area editable: caret & seleksi mengikuti aksen. */
+.k-editor-input {
+  caret-color: var(--k-color-accent);
+  outline: none;
+}
+
+.k-editor-input::selection,
+.k-prose ::selection {
+  background-color: var(--k-color-accent-soft);
+}
+
+/* Chrome minimal untuk wrapper editor pihak ketiga. */
+.k-editor-quill .ql-toolbar.ql-snow,
+.k-editor-summernote .note-toolbar {
+  background-color: var(--k-color-surface);
+  border-color: var(--k-color-border);
+}
+
+.k-editor-quill .ql-container.ql-snow,
+.k-editor-summernote .note-editor {
+  border-color: var(--k-color-border);
+  background-color: var(--k-color-surface);
+}
+
+.k-editor-tinymce .tox-tinymce {
+  border: 2px solid var(--k-color-border);
+  border-radius: var(--k-radius-md);
+  box-shadow: var(--k-pop-sm);
+}
+
+.k-editor-tinymce .tox .tox-toolbar__primary,
+.k-editor-tinymce .tox .tox-menubar {
+  background-color: var(--k-color-surface-alt);
+}

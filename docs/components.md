@@ -21,6 +21,8 @@ import { Button, DataTable, Plus } from "@sofronzz/sekar-ui";
 - `Checkbox` — checked / indeterminate / disabled
 - `Switch`, `ToggleButton` / `Toggle`
 - `Progress`, `Separator`, `Spinner`, `Skeleton`
+- `FileUpload` — file upload dropzone + file list (`value`, `onChange(files)`, `accept`, `multiple`, `maxSizeMb`, `maxFiles`, `disabled`, `messages`)
+- `RichTextEditor` — dependency-free rich text editor (`value`, `onChange(html)`, `placeholder`, `readOnly`, `disabled`, `minHeight`); content styling via `.k-prose`/`.k-editor-content` and adapters for Quill/TinyMCE/Summernote
 - `Grid` & `GridItem` — responsive 12-column grid (`cols`, `sm/md/lg/xl`, `gap`, `span`)
 
 ## Data display

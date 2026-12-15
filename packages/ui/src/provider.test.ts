@@ -33,3 +33,33 @@ describe("themeToCssVars", () => {
     expect(Object.keys(themeToCssVars({}))).toHaveLength(0);
   });
 });
+
+describe("themeToCssVars — derivasi accent", () => {
+  test("accent mengisi token turunan yang tidak disebut eksplisit", () => {
+    const vars = themeToCssVars({ accent: "#2563eb" });
+    expect(vars["--k-color-accent"]).toBe("#2563eb");
+    expect(vars["--k-color-accent-strong"]).toBeDefined();
+    expect(vars["--k-color-accent-alt"]).toBeDefined();
+    expect(vars["--k-color-accent-soft"]).toBeDefined();
+    expect(vars["--k-color-accent-hover"]).toBeDefined();
+    expect(vars["--k-color-ring"]).toBe("#2563eb");
+    expect(vars["--k-color-switch-on-bg"]).toBe("#2563eb");
+    expect(vars["--k-color-accent-text"]).toBeDefined();
+  });
+
+  test("override eksplisit menang atas hasil derivasi", () => {
+    const vars = themeToCssVars({
+      accent: "#2563eb",
+      accentSoft: "#eeeeee",
+      accentText: "#000000",
+    });
+    expect(vars["--k-color-accent-soft"]).toBe("#eeeeee");
+    expect(vars["--k-color-accent-text"]).toBe("#000000");
+  });
+
+  test("accent tidak valid hanya mengisi --k-color-accent tanpa turunan", () => {
+    const vars = themeToCssVars({ accent: "var(--brand)" });
+    expect(vars["--k-color-accent"]).toBe("var(--brand)");
+    expect(vars["--k-color-accent-strong"]).toBeUndefined();
+  });
+});

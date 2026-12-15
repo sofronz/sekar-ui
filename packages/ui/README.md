@@ -82,7 +82,8 @@ import { SekarProvider } from "@sofronzz/sekar-ui";
 ```
 
 Available theme keys: `fontDisplay`, `fontBody`, `fontMono`, `accent`,
-`accentStrong`, `accentAlt`, `accentSoft`, `accentText`, `background`,
+`accentStrong`, `accentAlt`, `accentSoft`, `accentText`, `accentHover`, `ring`,
+`switchOnBg`, `switchOffBg`, `switchThumb`, `background`,
 `surface`, `surfaceAlt`, `surfaceInset`, `text`, `textMuted`, `border`,
 `borderStrong`, `shadow`, `radius`.
 
@@ -112,10 +113,12 @@ You can still import `@sofronzz/sekar-ui/styles.css` for tokens/base CSS.
   Sheet, DropdownMenu, Tooltip, Toast, FeedbackBanner, InformationAlert,
   ContentState, charts (Area/Line/Bar/HorizontalBar/StackedBar/Donut/Sparkline)
 - Icons: custom SVG set + `SekarLogo`
-- Utilities: `cn`, `SekarProvider`, `themeToCssVars`
+- Utilities: `cn`, `SekarProvider`, `themeToCssVars`, `createSekarTheme`, `deriveAccentTokens`
+- Editor: `RichTextEditor`, `sanitizeRichText` + `.k-prose` / `.k-editor-content` styles (Quill/TinyMCE/Summernote compatible)
 
 ## Notes
 
+- Passing only `accent` to `SekarProvider` automatically derives the accent palette
 - Light theme, single accent, 10px radius, hard pop shadows are the default
   Sekar v1 visual language.
 - `"use client"` is set on the package entry for Next.js app router.
