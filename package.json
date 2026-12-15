@@ -1,7 +1,21 @@
 {
   "name": "sekar",
   "private": true,
-  "description": "Sekar UI — React admin dashboard UI library (components, icons, tokens, styles).",
+  "description": "Sekar UI — React admin dashboard UI library with components, icons, design tokens, and compiled CSS.",
+  "keywords": [
+    "react",
+    "ui",
+    "ui-library",
+    "react-ui",
+    "component-library",
+    "design-system",
+    "admin-dashboard",
+    "dashboard",
+    "tailwindcss",
+    "radix-ui",
+    "icons",
+    "typescript"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
