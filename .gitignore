@@ -5,6 +5,7 @@ dist
 *.tsbuildinfo
 coverage
 .turbo
+*.tgz
 
 .env
 .env.*
