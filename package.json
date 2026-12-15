@@ -18,10 +18,10 @@
   "scripts": {
     "tokens:build": "node packages/tokens/scripts/build.mjs",
     "laravel:sync": "node scripts/sync-laravel-css.mjs",
-    "build:ui": "node packages/tokens/scripts/build.mjs && bun --filter sekar-ui build",
-    "build": "node packages/tokens/scripts/build.mjs && node scripts/sync-laravel-css.mjs && bun --filter sekar-ui build",
-    "typecheck": "bun --filter @sekar/react typecheck && bun --filter sekar-ui typecheck",
-    "test": "bun --filter sekar-ui test"
+    "build:ui": "node packages/tokens/scripts/build.mjs && bun --filter @sofronzz/sekar-ui build",
+    "build": "node packages/tokens/scripts/build.mjs && node scripts/sync-laravel-css.mjs && bun --filter @sofronzz/sekar-ui build",
+    "typecheck": "bun --filter @sekar/react typecheck && bun --filter @sofronzz/sekar-ui typecheck",
+    "test": "bun --filter @sofronzz/sekar-ui test"
   },
   "devDependencies": {
     "typescript": "^5.6.3"

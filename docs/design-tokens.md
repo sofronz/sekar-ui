@@ -10,9 +10,9 @@ Run `bun run tokens:build` after editing. Outputs:
 | `packages/tokens/dist/base.css` | Base reset + typography |
 | `packages/tokens/dist/index.js` | Typed JS token map |
 | `packages/tokens/dist/index.d.ts` | TypeScript types |
-| `packages/tokens/dist/tailwind-preset.js` | Tailwind preset (also copied to `sekar-ui/tailwind-preset`) |
+| `packages/tokens/dist/tailwind-preset.js` | Tailwind preset (also copied to `@sofronzz/sekar-ui/tailwind-preset`) |
 
-The `sekar-ui/styles.css` bundle inlines tokens, base, and surface CSS along
+The `@sofronzz/sekar-ui/styles.css` bundle inlines tokens, base, and surface CSS along
 with the bundled fonts and compiled component utilities. Consumers do not need
 Tailwind unless they want to extend it themselves.
 

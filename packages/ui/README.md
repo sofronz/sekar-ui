@@ -1,4 +1,4 @@
-# sekar-ui
+# @sofronzz/sekar-ui
 
 Single-package **Sekar v1** admin dashboard UI kit: React components, custom
 icons, design tokens, bundled fonts, and compiled CSS.
@@ -6,8 +6,8 @@ icons, design tokens, bundled fonts, and compiled CSS.
 ## Install
 
 ```sh
-bun add sekar-ui
-# or npm install sekar-ui
+bun add @sofronzz/sekar-ui
+# or npm install @sofronzz/sekar-ui
 ```
 
 React 18+ / React DOM 18+ are peer dependencies.
@@ -15,8 +15,8 @@ React 18+ / React DOM 18+ are peer dependencies.
 ## Usage
 
 ```tsx
-import "sekar-ui/styles.css";
-import { Button, Badge, DataTable, MetricCard, Wallet } from "sekar-ui";
+import "@sofronzz/sekar-ui/styles.css";
+import { Button, Badge, DataTable, MetricCard, Wallet } from "@sofronzz/sekar-ui";
 
 export function Example() {
   return (
@@ -29,7 +29,7 @@ export function Example() {
 }
 ```
 
-`sekar-ui/styles.css` already includes:
+`@sofronzz/sekar-ui/styles.css` already includes:
 
 - Fredoka (display) + Plus Jakarta Sans (body) fonts
 - design tokens (`--k-*` CSS variables)
@@ -43,7 +43,7 @@ No Tailwind setup is required.
 ### Option 1 — CSS variables (works everywhere, including Laravel)
 
 ```css
-@import "sekar-ui/styles.css";
+@import "@sofronzz/sekar-ui/styles.css";
 
 :root {
   --k-font-display: "Inter", sans-serif;
@@ -63,8 +63,8 @@ the bundled Sekar fonts are not downloaded by the browser.
 ### Option 2 — `SekarProvider` (JSX config)
 
 ```tsx
-import "sekar-ui/styles.css";
-import { SekarProvider } from "sekar-ui";
+import "@sofronzz/sekar-ui/styles.css";
+import { SekarProvider } from "@sofronzz/sekar-ui";
 
 <SekarProvider
   theme={{
@@ -90,18 +90,18 @@ Available theme keys: `fontDisplay`, `fontBody`, `fontMono`, `accent`,
 
 ```js
 // tailwind.config.js
-import preset from "sekar-ui/tailwind-preset";
+import preset from "@sofronzz/sekar-ui/tailwind-preset";
 
 export default {
   presets: [preset],
   content: [
     "./src/**/*.{ts,tsx}",
-    "./node_modules/sekar-ui/dist/**/*.js",
+    "./node_modules/@sofronzz/sekar-ui/dist/**/*.js",
   ],
 };
 ```
 
-You can still import `sekar-ui/styles.css` for tokens/base CSS.
+You can still import `@sofronzz/sekar-ui/styles.css` for tokens/base CSS.
 
 ## What's included
 

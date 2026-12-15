@@ -91,5 +91,5 @@ bun run laravel:sync
 - Interactive overlays (dialog, dropdown, select, tabs, tooltip, toast) are
   React-only for now; Blade parity via Alpine may come later.
 - DataTable, charts, and date/time pickers are React-only.
-- Laravel mirrors the same tokens/visual language as `sekar-ui` but is a
+- Laravel mirrors the same tokens/visual language as `@sofronzz/sekar-ui` but is a
   separate Composer package; interactive React components are not ported.

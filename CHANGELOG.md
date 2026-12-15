@@ -8,7 +8,7 @@ Initial open-source release as a **package-first** design system.
 
 ### Added
 
-- **`sekar-ui`** — single public package bundling everything: React
+- **`@sofronzz/sekar-ui`** — single public package bundling everything: React
   components, custom icons + `SekarLogo`, design tokens, bundled fonts
   (Fredoka + Plus Jakarta Sans), compiled `styles.css`, and a Tailwind preset.
   Includes `SekarProvider` / `themeToCssVars` for overriding CSS tokens
@@ -38,7 +38,7 @@ Initial open-source release as a **package-first** design system.
   separate repo/folder; `apps/preview` removed from this repository.
 - Rebranded from Karina to Sekar v1 (`@sekar/*` package scope).
 - `@sekar/tokens`, `@sekar/surface`, `@sekar/react`, and `@sekar/icons` are now
-  private internal packages consumed by the `sekar-ui` bundle.
+  private internal packages consumed by the `@sofronzz/sekar-ui` bundle.
 
 ### Fixed
 

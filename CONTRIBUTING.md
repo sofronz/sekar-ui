@@ -1,7 +1,7 @@
 # Contributing to Sekar
 
 Thanks for helping improve Sekar! This repository is a Bun workspace focused on
-the publishable `sekar-ui` package (plus internal source packages and a
+the publishable `@sofronzz/sekar-ui` package (plus internal source packages and a
 Laravel Blade adapter). The preview/docs website lives in a separate repo.
 
 ## Setup
@@ -29,8 +29,8 @@ bun run build
   hard pop shadows. Avoid glass/blur/translucent gradients.
 - **Component pattern.** New React components live in
   `packages/react/src/components/<name>/`, are exported from
-  `packages/react/src/index.ts` (and therefore re-exported by `sekar-ui`).
-- **Public API surface.** `sekar-ui` re-exports `@sekar/react`, `@sekar/icons`,
+  `packages/react/src/index.ts` (and therefore re-exported by `@sofronzz/sekar-ui`).
+- **Public API surface.** `@sofronzz/sekar-ui` re-exports `@sekar/react`, `@sekar/icons`,
   and `SekarProvider`. Add any new public utility to `packages/ui/src/index.ts`.
 - **Laravel parity.** If you change tokens or surface CSS, run
   `bun run laravel:sync`. New Blade components go in

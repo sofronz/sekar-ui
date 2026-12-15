@@ -98,7 +98,7 @@ const minimalReset = `
 `;
 
 const styles = [
-  "/* sekar-ui styles — generated. Includes fonts, tokens, surface, and component utilities. */",
+  "/* @sofronzz/sekar-ui styles — generated. Includes fonts, tokens, surface, and component utilities. */",
   fontsCss,
   tokensCss,
   baseCss,
@@ -114,4 +114,4 @@ const presetSrc = resolve(repo, "packages/tokens/dist/tailwind-preset.js");
 if (existsSync(presetSrc)) copyFileSync(presetSrc, resolve(dist, "tailwind-preset.js"));
 
 const sizeKb = (Buffer.byteLength(styles) / 1024).toFixed(1);
-console.log(`sekar-ui styles.css generated (${sizeKb} kB) + fonts + tailwind-preset`);
+console.log(`@sofronzz/sekar-ui styles.css generated (${sizeKb} kB) + fonts + tailwind-preset`);
