@@ -1,14 +1,15 @@
 {
   "name": "@sekar/icons",
+  "private": true,
   "version": "1.0.0",
   "description": "Custom SVG icon set for the Sekar v1 design system.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sofronz/karina.git",
+    "url": "git+https://github.com/sofronz/sekar-ui.git",
     "directory": "packages/icons"
   },
-  "homepage": "https://github.com/sofronz/karina#readme",
+  "homepage": "https://github.com/sofronz/sekar-ui#readme",
   "type": "module",
   "main": "./src/index.ts",
   "module": "./src/index.ts",

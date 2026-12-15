@@ -297,11 +297,19 @@ export function DataTable<T extends Record<string, unknown>>({
   React.useEffect(() => {
     onSelectionRef.current = onSelectionChange;
   });
+  // Simpan signature terakhir agar tidak memanggil parent berulang ketika
+  // `entries` berubah identitas (mis. prop `rowKey` berupa inline function).
+  const lastSelectionSignatureRef = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (!onSelectionRef.current) return;
-    onSelectionRef.current(
-      entries.filter((entry) => selected.has(entry.key)).map((entry) => entry.row),
-    );
+    const selectedEntries = entries.filter((entry) => selected.has(entry.key));
+    const signature = selectedEntries
+      .map((entry) => entry.key)
+      .sort()
+      .join("\u0000");
+    if (lastSelectionSignatureRef.current === signature) return;
+    lastSelectionSignatureRef.current = signature;
+    onSelectionRef.current(selectedEntries.map((entry) => entry.row));
   }, [selected, entries]);
 
   const pageKeys = paged.map((entry) => entry.key);

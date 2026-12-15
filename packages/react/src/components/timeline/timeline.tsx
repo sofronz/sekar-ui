@@ -45,19 +45,21 @@ export const TimelineItem = React.forwardRef<HTMLLIElement, TimelineItemProps>(
     <li
       ref={ref}
       data-slot="timeline-item"
-      className={cn("flex gap-3 pb-4 last:pb-0", className)}
+      className={cn("relative flex gap-3 pb-4 last:pb-0", className)}
       {...props}
     >
-      <div className="flex flex-col items-center">
-        <span
-          aria-hidden
-          className={cn(
-            "mt-1 h-3 w-3 shrink-0 rounded-full border-2 border-border-strong shadow-pop-sm",
-            DOT_TONE[tone],
-          )}
-        />
-        <span aria-hidden className="k-timeline-line mt-1 w-0.5 flex-1 bg-border" />
-      </div>
+      {/* Garis memanjang dari bawah dot sampai item berikutnya (termasuk padding). */}
+      <span
+        aria-hidden
+        className="k-timeline-line absolute left-[5px] top-4 -bottom-1 w-0.5 bg-border"
+      />
+      <span
+        aria-hidden
+        className={cn(
+          "relative z-10 mt-1 h-3 w-3 shrink-0 rounded-full border-2 border-border-strong shadow-pop-sm",
+          DOT_TONE[tone],
+        )}
+      />
       <div className="min-w-0 flex-1 pb-0.5">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
           <p className="font-display text-sm font-semibold text-content">{title}</p>

@@ -1,14 +1,15 @@
 {
   "name": "@sekar/tokens",
+  "private": true,
   "version": "1.0.0",
   "description": "Sekar v1 design tokens: CSS variables, TypeScript map, and Tailwind preset.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sofronz/karina.git",
+    "url": "git+https://github.com/sofronz/sekar-ui.git",
     "directory": "packages/tokens"
   },
-  "homepage": "https://github.com/sofronz/karina#readme",
+  "homepage": "https://github.com/sofronz/sekar-ui#readme",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

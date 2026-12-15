@@ -10,7 +10,11 @@ Run `bun run tokens:build` after editing. Outputs:
 | `packages/tokens/dist/base.css` | Base reset + typography |
 | `packages/tokens/dist/index.js` | Typed JS token map |
 | `packages/tokens/dist/index.d.ts` | TypeScript types |
-| `packages/tokens/dist/tailwind-preset.js` | Tailwind preset for the preview app |
+| `packages/tokens/dist/tailwind-preset.js` | Tailwind preset (also copied to `@sekar/ui/tailwind-preset`) |
+
+The `@sekar/ui/styles.css` bundle inlines tokens, base, and surface CSS along
+with the bundled fonts and compiled component utilities. Consumers do not need
+Tailwind unless they want to extend it themselves.
 
 ## Token groups
 
@@ -52,6 +56,12 @@ Run `bun run tokens:build` after editing. Outputs:
 3. One accent only (`--k-color-accent*`).
 4. Radius is 10px everywhere.
 5. Light theme only (no dark mode / alternate accent themes in v1).
+
+## Consumer customization
+
+Developers can override any `--k-*` variable in CSS or via `SekarProvider`
+(including fonts, accent, surfaces, radius, shadow). See
+[`packages/ui/README.md`](../packages/ui/README.md#theming).
 
 ## Laravel sync
 

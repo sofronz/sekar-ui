@@ -1,7 +1,12 @@
 # Components
 
-All React components are exported from `@sekar/react` and demoed in the
-preview at `#/components` with usage snippets.
+All React components are exported from `@sekar/ui` (sourced from the internal
+`@sekar/react` package) and share the same tokens and compiled styles.
+
+```tsx
+import "@sekar/ui/styles.css";
+import { Button, DataTable, Plus } from "@sekar/ui";
+```
 
 ## Primitives & inputs
 
@@ -49,18 +54,22 @@ hover tooltips and guide lines.
 
 > Overlay components require the relevant provider at the app root
 > (`ToastProvider`, `TooltipProvider`) and must be used inside a client
-> component (`"use client"`).
+> component (`"use client"` is set on the `@sekar/ui` entry).
 
 ## Icons
 
-`@sekar/icons` exports custom SVG icons (24×24, stroke 2, `currentColor`) plus
-`SekarLogo`. Browse them in the preview at `#/icons`.
+`@sekar/ui` also re-exports the custom SVG icons (24×24, stroke 2,
+`currentColor`) plus `SekarLogo` from the internal `@sekar/icons` package.
+
+## Utilities
+
+- `cn` — class name merger (clsx + tailwind-merge)
+- `SekarProvider`, `themeToCssVars`, `SekarTheme` — runtime theming
+- `./tailwind-preset` — Tailwind preset for consumers extending Tailwind
 
 ## Adding a component
 
 1. Create `packages/react/src/components/<name>/<name>.tsx` with typed props and JSDoc.
-2. Export it from `packages/react/src/index.ts`.
-3. Add a demo in `apps/preview/src/views/components/registry.tsx`.
-4. Add a usage snippet in `apps/preview/src/views/components/usages.ts`.
-5. Add i18n keys for any new copy (`apps/preview/src/i18n.tsx`).
-6. Run `bun run typecheck`, `bun run test`, `bun run build`.
+2. Export it from `packages/react/src/index.ts` (this is re-exported by `@sekar/ui`).
+3. Document it in `docs/components.md`.
+4. Run `bun run typecheck`, `bun run test`, `bun run build`.
