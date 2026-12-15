@@ -2,7 +2,7 @@
   <img src="docs/logo/sekar-wanita-jawa-badge.svg" alt="Sekar UI logo" width="160" height="160" />
 </div>
 
-# Sekar UI
+<h1 align="center">Sekar UI</h1>
 
 <div align="center">
 
