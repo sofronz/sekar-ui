@@ -3,6 +3,8 @@
 Single-package **Sekar v1** admin dashboard UI kit: React components, custom
 icons, design tokens, bundled fonts, and compiled CSS.
 
+📖 **Docs & live preview:** <https://sofronz.github.io/sekar-docs/>
+
 ## Install
 
 ```sh

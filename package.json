@@ -17,6 +17,7 @@
     "typescript"
   ],
   "license": "MIT",
+  "homepage": "https://sofronz.github.io/sekar-docs/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sofronz/sekar-ui.git"

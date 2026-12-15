@@ -10,6 +10,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/%40sofronzz%2Fsekar-ui?color=%237C4DFF)](https://www.npmjs.com/package/@sofronzz/sekar-ui)
 [![license MIT](https://img.shields.io/badge/license-MIT-1B1530)](LICENSE)
 [![react >=18](https://img.shields.io/badge/react-%3E%3D18-1B1530)](https://react.dev)
+[![docs](https://img.shields.io/badge/docs-sofronz.github.io%2Fsekar--docs-7C4DFF)](https://sofronz.github.io/sekar-docs/)
 
 </div>
 
@@ -17,6 +18,13 @@
 palette, a single purple accent, 10px radii, and hard "pop" shadows. One
 package ships everything you need — components, icons, design tokens, fonts,
 and compiled CSS — so you can install once and start building.
+
+📖 **Documentation & live preview:** [sofronz.github.io/sekar-docs](https://sofronz.github.io/sekar-docs/) —
+full guides, component API reference, theming playground, and an interactive
+dashboard preview ([docs](https://sofronz.github.io/sekar-docs/#/docs) ·
+[components](https://sofronz.github.io/sekar-docs/#/docs/components) ·
+[theming](https://sofronz.github.io/sekar-docs/#/docs/theming) ·
+[preview](https://sofronz.github.io/sekar-docs/#/preview)).
 
 ```sh
 bun add @sofronzz/sekar-ui
@@ -424,8 +432,9 @@ sekar-ui/
 
 Only `@sofronzz/sekar-ui` is published to npm. The internal `@sekar/*` packages
 are private and form the source consumed by the `@sofronzz/sekar-ui` bundle.
-The preview/documentation website lives in a separate repository so this repo
-stays focused on the package.
+The preview/documentation website lives in a separate repository and is
+published at [sofronz.github.io/sekar-docs](https://sofronz.github.io/sekar-docs/),
+so this repo stays focused on the package.
 
 ## Development
 
@@ -455,6 +464,8 @@ npm publish --access public --otp=123456
 
 ## Documentation
 
+- **[Documentation & live preview](https://sofronz.github.io/sekar-docs/)** —
+  hosted docs site: guides, component reference, theming, and dashboard preview
 - [`packages/ui/README.md`](packages/ui/README.md) — package usage & theming
 - [`docs/getting-started.md`](docs/getting-started.md)
 - [`docs/design-tokens.md`](docs/design-tokens.md)

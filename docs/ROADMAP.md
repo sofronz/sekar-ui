@@ -11,11 +11,11 @@
 
 - [x] Package-first repo: preview/docs site split into a separate repo/folder
 - [x] Bun tests + CI workflow
+- [x] Docs/preview website (separate repo) consuming the published `@sofronzz/sekar-ui` — live at [sofronz.github.io/sekar-docs](https://sofronz.github.io/sekar-docs/)
 
 ## Next
 
 - [ ] Publish `@sofronzz/sekar-ui` to npm (and set up release automation)
-- [ ] Docs/preview website (separate repo) consuming the published `@sofronzz/sekar-ui`
 - [ ] Library-level localization (DateInput month/day names, Combobox defaults)
 - [ ] Expanded test coverage: component unit tests, E2E, visual regression
 

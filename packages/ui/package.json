@@ -24,7 +24,7 @@
     "url": "git+https://github.com/sofronz/sekar-ui.git",
     "directory": "packages/ui"
   },
-  "homepage": "https://github.com/sofronz/sekar-ui#readme",
+  "homepage": "https://sofronz.github.io/sekar-docs/",
   "type": "module",
   "sideEffects": [
     "**/*.css"
