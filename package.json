@@ -1,7 +1,7 @@
 {
   "name": "sekar",
   "private": true,
-  "description": "Sekar v1 — admin dashboard design system (React + Laravel Blade).",
+  "description": "Sekar UI — React admin dashboard UI library (components, icons, tokens, styles).",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,9 +17,8 @@
   ],
   "scripts": {
     "tokens:build": "node packages/tokens/scripts/build.mjs",
-    "laravel:sync": "node scripts/sync-laravel-css.mjs",
     "build:ui": "node packages/tokens/scripts/build.mjs && bun --filter @sofronzz/sekar-ui build",
-    "build": "node packages/tokens/scripts/build.mjs && node scripts/sync-laravel-css.mjs && bun --filter @sofronzz/sekar-ui build",
+    "build": "node packages/tokens/scripts/build.mjs && bun --filter @sofronzz/sekar-ui build",
     "typecheck": "bun --filter @sekar/react typecheck && bun --filter @sofronzz/sekar-ui typecheck",
     "test": "bun --filter @sofronzz/sekar-ui test"
   },

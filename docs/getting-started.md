@@ -38,11 +38,10 @@ bun run build
 | Command | Description |
 | --- | --- |
 | `bun run build:ui` | Build tokens + `@sofronzz/sekar-ui` (`dist` JS + `styles.css` + fonts) |
-| `bun run build` | Build tokens, sync Laravel CSS, and build `@sofronzz/sekar-ui` |
+| `bun run build` | Build tokens and `@sofronzz/sekar-ui` (`dist` JS + `styles.css` + fonts) |
 | `bun run typecheck` | TypeScript check for `@sekar/react` and `@sofronzz/sekar-ui` |
 | `bun run test` | Run Bun tests for `@sofronzz/sekar-ui` |
 | `bun run tokens:build` | Regenerate tokens → `packages/tokens/dist` |
-| `bun run laravel:sync` | Copy tokens + surface CSS into `laravel/resources/css` |
 
 To inspect what will be published:
 
@@ -58,8 +57,6 @@ packages/tokens    @sekar/tokens  design tokens → CSS vars, TS types, Tailwind
 packages/surface   @sekar/surface base styles + panel surfaces + effects
 packages/react     @sekar/react   React component source
 packages/icons     @sekar/icons   custom SVG icon set
-laravel            Laravel Blade adapter
-scripts            sync scripts
 docs               documentation
 ```
 

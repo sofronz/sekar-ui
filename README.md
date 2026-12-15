@@ -5,8 +5,8 @@
 [![license MIT](https://img.shields.io/badge/license-MIT-1B1530)](LICENSE)
 [![react >=18](https://img.shields.io/badge/react-%3E%3D18-1B1530)](https://react.dev)
 
-**Sekar UI** is an opinionated admin dashboard design system for React: cream +
-ink palette, a single purple accent, 10px radii, and hard "pop" shadows. One
+**Sekar UI** is an opinionated React admin dashboard UI library: cream + ink
+palette, a single purple accent, 10px radii, and hard "pop" shadows. One
 package ships everything you need — components, icons, design tokens, fonts,
 and compiled CSS — so you can install once and start building.
 
@@ -28,7 +28,6 @@ dependencies.
 - [Theming](#theming)
 - [Tailwind preset](#tailwind-preset)
 - [Next.js](#nextjs)
-- [Laravel adapter](#laravel-adapter)
 - [Visual language](#visual-language)
 - [Repository structure](#repository-structure)
 - [Development](#development)
@@ -312,13 +311,6 @@ directly from client components or pages. In the App Router, import the CSS in
 import "@sofronzz/sekar-ui/styles.css";
 ```
 
-## Laravel adapter
-
-A separate Composer package in [`laravel/`](laravel) provides Blade anonymous
-components (`<x-k::button>`, `<x-k::badge>`, `<x-k::alert>`, …) with the same
-tokens, panel surfaces, and visual language. See
-[`laravel/README.md`](laravel/README.md) and
-[`docs/laravel.md`](docs/laravel.md).
 
 ## Visual language
 
@@ -354,9 +346,7 @@ sekar-ui/
 │   ├── surface/  @sekar/surface     — base styles, panels, dot/float effects
 │   ├── react/    @sekar/react       — React component source
 │   └── icons/    @sekar/icons       — custom SVG icon set
-├── laravel/      Blade adapter (Composer package `sekar/laravel`)
-├── docs/         Guides, tokens, components, Laravel, roadmap
-└── scripts/      Token → Laravel CSS sync
+└── docs/         Guides, tokens, components, roadmap
 ```
 
 Only `@sofronzz/sekar-ui` is published to npm. The internal `@sekar/*` packages
@@ -371,11 +361,10 @@ Requirements: [Bun](https://bun.sh) ≥ 1.4 and Node ≥ 20.
 ```sh
 bun install
 bun run build:ui     # build tokens + @sofronzz/sekar-ui (dist JS + styles.css + fonts)
-bun run build        # build tokens + sync Laravel CSS + build @sofronzz/sekar-ui
+bun run build        # build tokens + @sofronzz/sekar-ui
 bun run typecheck    # TypeScript check (@sekar/react + @sofronzz/sekar-ui)
 bun run test         # Bun tests
 bun run tokens:build # regenerate design tokens
-bun run laravel:sync # copy tokens + surface CSS into laravel/resources/css
 ```
 
 Inspect the publishable tarball:
@@ -397,7 +386,6 @@ npm publish --access public --otp=123456
 - [`docs/getting-started.md`](docs/getting-started.md)
 - [`docs/design-tokens.md`](docs/design-tokens.md)
 - [`docs/components.md`](docs/components.md)
-- [`docs/laravel.md`](docs/laravel.md)
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - [`CHANGELOG.md`](CHANGELOG.md)

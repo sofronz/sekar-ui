@@ -2,6 +2,13 @@
 
 All notable changes to Sekar are documented here.
 
+## [Unreleased]
+
+### Removed
+
+- Laravel Blade adapter (`laravel/`), Laravel docs, and the CSS sync script.
+  The repository is now focused solely on the React/JS library.
+
 ## [1.0.1] — 2026-12-15
 
 ### Changed
@@ -36,11 +43,10 @@ Initial open-source release as a **package-first** design system.
   FeedbackBanner, InformationAlert, ContentState, and chart components.
 - **Icon set** (`@sekar/icons`, internal): custom SVG icons including Sekar
   logo.
-- **Laravel adapter**: Blade anonymous components, publishable CSS
-  (tokens/surface/components), CSS sync script.
+
 - **Tests**: Bun tests for provider theming and token→CSS-var conversion.
 - **Docs**: README, package README, getting started, tokens, components,
-  Laravel guide, roadmap, contributing, changelog, and CI workflow.
+  roadmap, contributing, changelog, and CI workflow.
 
 ### Changed
 

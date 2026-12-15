@@ -63,7 +63,3 @@ Developers can override any `--k-*` variable in CSS or via `SekarProvider`
 (including fonts, accent, surfaces, radius, shadow). See
 [`packages/ui/README.md`](../packages/ui/README.md#theming).
 
-## Laravel sync
-
-`laravel/resources/css/tokens.css` and `surface.css` are generated copies.
-Run `bun run laravel:sync` (or `bun run build`) after token/surface changes.

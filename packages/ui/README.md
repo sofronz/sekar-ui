@@ -40,7 +40,7 @@ No Tailwind setup is required.
 
 ## Theming
 
-### Option 1 — CSS variables (works everywhere, including Laravel)
+### Option 1 — CSS variables (works everywhere)
 
 ```css
 @import "@sofronzz/sekar-ui/styles.css";
@@ -119,7 +119,7 @@ You can still import `@sofronzz/sekar-ui/styles.css` for tokens/base CSS.
 - Light theme, single accent, 10px radius, hard pop shadows are the default
   Sekar v1 visual language.
 - `"use client"` is set on the package entry for Next.js app router.
-- Laravel users can use the separate `sekar/laravel` Composer package.
+
 
 ## License
 
