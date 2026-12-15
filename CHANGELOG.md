@@ -2,7 +2,7 @@
 
 All notable changes to Sekar are documented here.
 
-## [Unreleased]
+## [1.0.2] — 2026-12-15
 
 ### Removed
 
