@@ -2,6 +2,16 @@
 
 All notable changes to Sekar are documented here.
 
+## [1.0.1] — 2026-12-15
+
+### Changed
+
+- Expanded README into full library documentation (installation, components,
+  DataTable example, icons, theming, Tailwind preset, Next.js notes, publish
+  instructions).
+- Added GitHub Actions publish workflow using npm Trusted Publishing
+  (OIDC, provenance) triggered by `v*` tags.
+
 ## [1.0.0] — 2026-12-15
 
 Initial open-source release as a **package-first** design system.
