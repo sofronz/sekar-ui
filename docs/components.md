@@ -1,11 +1,11 @@
 # Components
 
-All React components are exported from `@sekar/ui` (sourced from the internal
+All React components are exported from `sekar-ui` (sourced from the internal
 `@sekar/react` package) and share the same tokens and compiled styles.
 
 ```tsx
-import "@sekar/ui/styles.css";
-import { Button, DataTable, Plus } from "@sekar/ui";
+import "sekar-ui/styles.css";
+import { Button, DataTable, Plus } from "sekar-ui";
 ```
 
 ## Primitives & inputs
@@ -54,11 +54,11 @@ hover tooltips and guide lines.
 
 > Overlay components require the relevant provider at the app root
 > (`ToastProvider`, `TooltipProvider`) and must be used inside a client
-> component (`"use client"` is set on the `@sekar/ui` entry).
+> component (`"use client"` is set on the `sekar-ui` entry).
 
 ## Icons
 
-`@sekar/ui` also re-exports the custom SVG icons (24×24, stroke 2,
+`sekar-ui` also re-exports the custom SVG icons (24×24, stroke 2,
 `currentColor`) plus `SekarLogo` from the internal `@sekar/icons` package.
 
 ## Utilities
@@ -70,6 +70,6 @@ hover tooltips and guide lines.
 ## Adding a component
 
 1. Create `packages/react/src/components/<name>/<name>.tsx` with typed props and JSDoc.
-2. Export it from `packages/react/src/index.ts` (this is re-exported by `@sekar/ui`).
+2. Export it from `packages/react/src/index.ts` (this is re-exported by `sekar-ui`).
 3. Document it in `docs/components.md`.
 4. Run `bun run typecheck`, `bun run test`, `bun run build`.

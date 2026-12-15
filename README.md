@@ -3,20 +3,20 @@
 **Sekar** is an opinionated admin dashboard design system built around a
 cream + ink palette, a single purple accent, 10px radii, and hard "pop" shadows.
 This repository is **package-first**: it ships one public npm package,
-[`@sekar/ui`](packages/ui), containing every React component, the custom icon
+[`sekar-ui`](packages/ui), containing every React component, the custom icon
 set, design tokens, bundled fonts, and compiled CSS. A separate Laravel Blade
 adapter lives in [`laravel/`](laravel).
 
 ```sh
-bun add @sekar/ui
-# or npm install @sekar/ui / pnpm add @sekar/ui
+bun add sekar-ui
+# or npm install sekar-ui / pnpm add sekar-ui
 ```
 
 ## Install & use
 
 ```tsx
-import "@sekar/ui/styles.css";
-import { Button, Badge, Card, CardContent, MetricCard, Wallet } from "@sekar/ui";
+import "sekar-ui/styles.css";
+import { Button, Badge, Card, CardContent, MetricCard, Wallet } from "sekar-ui";
 
 export function Example() {
   return (
@@ -35,7 +35,7 @@ export function Example() {
 }
 ```
 
-`@sekar/ui/styles.css` already bundles:
+`sekar-ui/styles.css` already bundles:
 
 - Fredoka (display) + Plus Jakarta Sans (body) fonts
 - design tokens (`--k-*` CSS variables)
@@ -65,7 +65,7 @@ preset.
 ```
 sekar-ui/
 ├── packages/
-│   ├── ui/       @sekar/ui      — PUBLIC single package (components + icons + tokens + styles.css)
+│   ├── ui/       sekar-ui      — PUBLIC single package (components + icons + tokens + styles.css)
 │   ├── tokens/   @sekar/tokens  — design tokens → CSS vars + TS + Tailwind preset (private)
 │   ├── surface/  @sekar/surface — base styles, panels, dot/float effects (private)
 │   ├── react/    @sekar/react   — React component source (private)
@@ -75,7 +75,7 @@ sekar-ui/
 └── scripts/       Token → Laravel CSS sync
 ```
 
-Only `@sekar/ui` is published to npm; the internal packages are private and
+Only `sekar-ui` is published to npm; the internal packages are private and
 exist as the source of truth consumed by the bundle. The preview/docs website
 lives in a **separate repository/folder** so this repo stays focused on the
 package.
@@ -89,10 +89,10 @@ package.
 
 ```sh
 bun install
-bun run build:ui     # build tokens + @sekar/ui (dist JS + styles.css + fonts)
-bun run build        # build tokens + sync Laravel CSS + build @sekar/ui
-bun run typecheck    # TypeScript check (@sekar/react + @sekar/ui)
-bun run test         # Bun tests (@sekar/ui provider tests)
+bun run build:ui     # build tokens + sekar-ui (dist JS + styles.css + fonts)
+bun run build        # build tokens + sync Laravel CSS + build sekar-ui
+bun run typecheck    # TypeScript check (@sekar/react + sekar-ui)
+bun run test         # Bun tests (sekar-ui provider tests)
 bun run tokens:build # regenerate design tokens
 bun run laravel:sync # copy tokens + surface CSS into laravel/resources/css
 ```
