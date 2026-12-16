@@ -1,9 +1,9 @@
 import * as React from "react";
 
-/** Props standar ikon Sekar — kompatibel dengan `<svg>`. */
+/** Standard Sekar icon props — compatible with `<svg>`. */
 export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, "children"> {}
 
-/** Basis ikon: 24×24, stroke 2, ujung bulat, mewarisi warna teks. */
+/** Icon base: 24×24, stroke 2, round caps, inherits the text color. */
 function Base({ children, ...props }: IconProps & { children: React.ReactNode }) {
   return (
     <svg
@@ -27,11 +27,11 @@ function Base({ children, ...props }: IconProps & { children: React.ReactNode })
 /* ============================ Brand ============================ */
 
 /**
- * Logo Sekar — ilustrasi vector wanita Jawa.
+ * Sekar logo — vector illustration of a Javanese woman.
  *
- * Menampilkan sanggul dengan tusuk konde, hiasan melati, anting, dan kebaya
- * berbatik kawung dalam palet warna Sekar. Logo ini full-color (bukan
- * `currentColor`); sesuaikan ukuran lewat `className` atau `width`/`height`.
+ * Shows a sanggul with a tusuk konde, jasmine ornaments, earrings, and a
+ * kawung-batik kebaya in the Sekar palette. This logo is full-color (not
+ * `currentColor`); adjust its size via `className` or `width`/`height`.
  */
 export function SekarLogo(props: IconProps) {
   const patternId = React.useId().replace(/:/g, "");
@@ -168,9 +168,9 @@ export function SekarLogo(props: IconProps) {
   );
 }
 
-/* ============================ Navigasi ============================ */
+/* ============================ Navigation ============================ */
 
-/** Grid dashboard. */
+/** Dashboard grid. */
 export function LayoutDashboard(props: IconProps) {
   return (
     <Base {...props}>
@@ -182,7 +182,7 @@ export function LayoutDashboard(props: IconProps) {
   );
 }
 
-/** Panah dua arah (transaksi). */
+/** Two-way arrows (transactions). */
 export function ArrowLeftRight(props: IconProps) {
   return (
     <Base {...props}>
@@ -194,7 +194,7 @@ export function ArrowLeftRight(props: IconProps) {
   );
 }
 
-/** Sekelompok pengguna. */
+/** Group of users. */
 export function Users(props: IconProps) {
   return (
     <Base {...props}>
@@ -206,7 +206,7 @@ export function Users(props: IconProps) {
   );
 }
 
-/** Kotak paket. */
+/** Package box. */
 export function Package(props: IconProps) {
   return (
     <Base {...props}>
@@ -217,7 +217,7 @@ export function Package(props: IconProps) {
   );
 }
 
-/** Grafik batang. */
+/** Bar chart. */
 export function BarChart3(props: IconProps) {
   return (
     <Base {...props}>
@@ -229,7 +229,7 @@ export function BarChart3(props: IconProps) {
   );
 }
 
-/** Pengaturan (slider). */
+/** Settings (sliders). */
 export function Settings(props: IconProps) {
   return (
     <Base {...props}>
@@ -241,7 +241,7 @@ export function Settings(props: IconProps) {
   );
 }
 
-/** Tumpukan lapisan. */
+/** Stack of layers. */
 export function FileText(props: IconProps) {
   return (
     <Base {...props}>
@@ -263,7 +263,7 @@ export function Layers(props: IconProps) {
   );
 }
 
-/** Lonceng notifikasi. */
+/** Notification bell. */
 export function Bell(props: IconProps) {
   return (
     <Base {...props}>
@@ -273,7 +273,7 @@ export function Bell(props: IconProps) {
   );
 }
 
-/** Rumah. */
+/** Home. */
 export function Home(props: IconProps) {
   return (
     <Base {...props}>
@@ -282,7 +282,7 @@ export function Home(props: IconProps) {
   );
 }
 
-/** Menu (tiga garis). */
+/** Menu (three lines). */
 export function Menu(props: IconProps) {
   return (
     <Base {...props}>
@@ -293,9 +293,9 @@ export function Menu(props: IconProps) {
   );
 }
 
-/* ============================ Keuangan ============================ */
+/* ============================ Finance ============================ */
 
-/** Dompet. */
+/** Wallet. */
 export function Wallet(props: IconProps) {
   return (
     <Base {...props}>
@@ -306,7 +306,7 @@ export function Wallet(props: IconProps) {
   );
 }
 
-/** Kartu kredit. */
+/** Credit card. */
 export function CreditCard(props: IconProps) {
   return (
     <Base {...props}>
@@ -317,7 +317,7 @@ export function CreditCard(props: IconProps) {
   );
 }
 
-/** Persen. */
+/** Percent. */
 export function Percent(props: IconProps) {
   return (
     <Base {...props}>
@@ -328,7 +328,7 @@ export function Percent(props: IconProps) {
   );
 }
 
-/** Tren naik. */
+/** Upward trend. */
 export function TrendingUp(props: IconProps) {
   return (
     <Base {...props}>
@@ -338,7 +338,7 @@ export function TrendingUp(props: IconProps) {
   );
 }
 
-/** Tren turun. */
+/** Downward trend. */
 export function TrendingDown(props: IconProps) {
   return (
     <Base {...props}>
@@ -348,7 +348,7 @@ export function TrendingDown(props: IconProps) {
   );
 }
 
-/** Struk / receipt. */
+/** Receipt. */
 export function Receipt(props: IconProps) {
   return (
     <Base {...props}>
@@ -359,9 +359,9 @@ export function Receipt(props: IconProps) {
   );
 }
 
-/* ============================ Waktu & aksi ============================ */
+/* ============================ Time & actions ============================ */
 
-/** Kalender. */
+/** Calendar. */
 export function Calendar(props: IconProps) {
   return (
     <Base {...props}>
@@ -373,7 +373,7 @@ export function Calendar(props: IconProps) {
   );
 }
 
-/** Jam. */
+/** Clock. */
 export function Clock(props: IconProps) {
   return (
     <Base {...props}>
@@ -383,7 +383,7 @@ export function Clock(props: IconProps) {
   );
 }
 
-/** Panah ke atas-kiri/kanan (buka detail). */
+/** Up-left/right arrow (open details). */
 export function ArrowUpRight(props: IconProps) {
   return (
     <Base {...props}>
@@ -393,7 +393,7 @@ export function ArrowUpRight(props: IconProps) {
   );
 }
 
-/** Chevron bawah. */
+/** Chevron down. */
 export function ChevronDown(props: IconProps) {
   return (
     <Base {...props}>
@@ -402,7 +402,7 @@ export function ChevronDown(props: IconProps) {
   );
 }
 
-/** Chevron atas. */
+/** Chevron up. */
 export function ChevronUp(props: IconProps) {
   return (
     <Base {...props}>
@@ -411,7 +411,7 @@ export function ChevronUp(props: IconProps) {
   );
 }
 
-/** Chevron kiri. */
+/** Chevron left. */
 export function ChevronLeft(props: IconProps) {
   return (
     <Base {...props}>
@@ -420,7 +420,7 @@ export function ChevronLeft(props: IconProps) {
   );
 }
 
-/** Chevron kanan. */
+/** Chevron right. */
 export function ChevronRight(props: IconProps) {
   return (
     <Base {...props}>
@@ -429,7 +429,7 @@ export function ChevronRight(props: IconProps) {
   );
 }
 
-/** Pencarian. */
+/** Search. */
 export function Search(props: IconProps) {
   return (
     <Base {...props}>
@@ -439,7 +439,7 @@ export function Search(props: IconProps) {
   );
 }
 
-/** Tambah. */
+/** Add. */
 export function Plus(props: IconProps) {
   return (
     <Base {...props}>
@@ -449,7 +449,7 @@ export function Plus(props: IconProps) {
   );
 }
 
-/** Kurang. */
+/** Minus. */
 export function Minus(props: IconProps) {
   return (
     <Base {...props}>
@@ -458,7 +458,7 @@ export function Minus(props: IconProps) {
   );
 }
 
-/** Tutup. */
+/** Close. */
 export function X(props: IconProps) {
   return (
     <Base {...props}>
@@ -468,7 +468,7 @@ export function X(props: IconProps) {
   );
 }
 
-/** Centang. */
+/** Check. */
 export function Check(props: IconProps) {
   return (
     <Base {...props}>
@@ -477,7 +477,7 @@ export function Check(props: IconProps) {
   );
 }
 
-/** Titik tiga (aksi lain). */
+/** Three dots (more actions). */
 export function MoreHorizontal(props: IconProps) {
   return (
     <Base {...props}>
@@ -488,7 +488,7 @@ export function MoreHorizontal(props: IconProps) {
   );
 }
 
-/** Muat ulang. */
+/** Reload. */
 export function Refresh(props: IconProps) {
   return (
     <Base {...props}>
@@ -500,9 +500,9 @@ export function Refresh(props: IconProps) {
   );
 }
 
-/* ============================ Berkas & data ============================ */
+/* ============================ Files & data ============================ */
 
-/** Unduh. */
+/** Download. */
 export function Download(props: IconProps) {
   return (
     <Base {...props}>
@@ -513,7 +513,7 @@ export function Download(props: IconProps) {
   );
 }
 
-/** Unggah. */
+/** Upload. */
 export function Upload(props: IconProps) {
   return (
     <Base {...props}>
@@ -524,7 +524,7 @@ export function Upload(props: IconProps) {
   );
 }
 
-/** Hapus. */
+/** Delete. */
 export function Trash(props: IconProps) {
   return (
     <Base {...props}>
@@ -537,7 +537,7 @@ export function Trash(props: IconProps) {
   );
 }
 
-/** Edit (pensil). */
+/** Edit (pencil). */
 export function Edit(props: IconProps) {
   return (
     <Base {...props}>
@@ -547,7 +547,7 @@ export function Edit(props: IconProps) {
   );
 }
 
-/** Salin. */
+/** Copy. */
 export function Copy(props: IconProps) {
   return (
     <Base {...props}>
@@ -566,7 +566,7 @@ export function Filter(props: IconProps) {
   );
 }
 
-/* ============================ Status & lain ============================ */
+/* ============================ Status & misc ============================ */
 
 /** Info. */
 export function Info(props: IconProps) {
@@ -579,7 +579,7 @@ export function Info(props: IconProps) {
   );
 }
 
-/** Peringatan (segitiga). */
+/** Warning (triangle). */
 export function AlertTriangle(props: IconProps) {
   return (
     <Base {...props}>
@@ -590,7 +590,7 @@ export function AlertTriangle(props: IconProps) {
   );
 }
 
-/** Peringatan (lingkaran). */
+/** Warning (circle). */
 export function AlertCircle(props: IconProps) {
   return (
     <Base {...props}>
@@ -601,7 +601,7 @@ export function AlertCircle(props: IconProps) {
   );
 }
 
-/** Sukses. */
+/** Success. */
 export function CheckCircle(props: IconProps) {
   return (
     <Base {...props}>
@@ -611,7 +611,7 @@ export function CheckCircle(props: IconProps) {
   );
 }
 
-/** Gagal. */
+/** Error/failure. */
 export function XCircle(props: IconProps) {
   return (
     <Base {...props}>
@@ -622,7 +622,7 @@ export function XCircle(props: IconProps) {
   );
 }
 
-/** Mata. */
+/** Eye. */
 export function Eye(props: IconProps) {
   return (
     <Base {...props}>
@@ -632,7 +632,7 @@ export function Eye(props: IconProps) {
   );
 }
 
-/** Kunci. */
+/** Lock. */
 export function Lock(props: IconProps) {
   return (
     <Base {...props}>
@@ -642,7 +642,7 @@ export function Lock(props: IconProps) {
   );
 }
 
-/** Surat. */
+/** Mail. */
 export function Mail(props: IconProps) {
   return (
     <Base {...props}>
@@ -652,7 +652,7 @@ export function Mail(props: IconProps) {
   );
 }
 
-/** Bintang. */
+/** Star. */
 export function Star(props: IconProps) {
   return (
     <Base {...props}>
@@ -661,7 +661,7 @@ export function Star(props: IconProps) {
   );
 }
 
-/** Hati. */
+/** Heart. */
 export function Heart(props: IconProps) {
   return (
     <Base {...props}>
@@ -670,7 +670,7 @@ export function Heart(props: IconProps) {
   );
 }
 
-/** Kilau (sparkles). */
+/** Sparkle (sparkles). */
 export function Sparkles(props: IconProps) {
   return (
     <Base {...props}>
@@ -680,7 +680,7 @@ export function Sparkles(props: IconProps) {
   );
 }
 
-/** Keluar. */
+/** Logout. */
 export function LogOut(props: IconProps) {
   return (
     <Base {...props}>
@@ -691,7 +691,7 @@ export function LogOut(props: IconProps) {
   );
 }
 
-/** Tautan. */
+/** Link. */
 export function LinkIcon(props: IconProps) {
   return (
     <Base {...props}>
@@ -701,7 +701,7 @@ export function LinkIcon(props: IconProps) {
   );
 }
 
-/** Bola dunia. */
+/** Globe. */
 export function Globe(props: IconProps) {
   return (
     <Base {...props}>
@@ -712,7 +712,7 @@ export function Globe(props: IconProps) {
   );
 }
 
-/** Matahari. */
+/** Sun. */
 export function Sun(props: IconProps) {
   return (
     <Base {...props}>
@@ -729,7 +729,7 @@ export function Sun(props: IconProps) {
   );
 }
 
-/** Bulan. */
+/** Moon. */
 export function Moon(props: IconProps) {
   return (
     <Base {...props}>
@@ -740,7 +740,7 @@ export function Moon(props: IconProps) {
 
 /* ============================ Editor & CMS ============================ */
 
-/** Huruf tebal (bold). */
+/** Bold text. */
 export function Bold(props: IconProps) {
   return (
     <Base {...props}>
@@ -750,7 +750,7 @@ export function Bold(props: IconProps) {
   );
 }
 
-/** Huruf miring (italic). */
+/** Italic text. */
 export function Italic(props: IconProps) {
   return (
     <Base {...props}>
@@ -761,7 +761,7 @@ export function Italic(props: IconProps) {
   );
 }
 
-/** Garis bawah (underline). */
+/** Underline. */
 export function Underline(props: IconProps) {
   return (
     <Base {...props}>
@@ -771,7 +771,7 @@ export function Underline(props: IconProps) {
   );
 }
 
-/** Teks dicoret (strikethrough). */
+/** Strikethrough text. */
 export function Strikethrough(props: IconProps) {
   return (
     <Base {...props}>
@@ -782,7 +782,7 @@ export function Strikethrough(props: IconProps) {
   );
 }
 
-/** Daftar bullet. */
+/** Bullet list. */
 export function List(props: IconProps) {
   return (
     <Base {...props}>
@@ -796,7 +796,7 @@ export function List(props: IconProps) {
   );
 }
 
-/** Daftar bernomor. */
+/** Numbered list. */
 export function ListOrdered(props: IconProps) {
   return (
     <Base {...props}>
@@ -810,7 +810,7 @@ export function ListOrdered(props: IconProps) {
   );
 }
 
-/** Kutipan (blockquote). */
+/** Quote (blockquote). */
 export function Quote(props: IconProps) {
   return (
     <Base {...props}>
@@ -820,7 +820,7 @@ export function Quote(props: IconProps) {
   );
 }
 
-/** Blok kode. */
+/** Code block. */
 export function Code(props: IconProps) {
   return (
     <Base {...props}>
@@ -831,7 +831,7 @@ export function Code(props: IconProps) {
   );
 }
 
-/** Batalkan aksi (undo). */
+/** Undo action. */
 export function Undo(props: IconProps) {
   return (
     <Base {...props}>
@@ -841,7 +841,7 @@ export function Undo(props: IconProps) {
   );
 }
 
-/** Ulangi aksi (redo). */
+/** Redo action. */
 export function Redo(props: IconProps) {
   return (
     <Base {...props}>
@@ -876,7 +876,7 @@ export function Heading3(props: IconProps) {
   );
 }
 
-/** Hapus format teks. */
+/** Remove text formatting. */
 export function RemoveFormatting(props: IconProps) {
   return (
     <Base {...props}>
@@ -889,7 +889,7 @@ export function RemoveFormatting(props: IconProps) {
   );
 }
 
-/** Gambar / media. */
+/** Image / media. */
 export function Image(props: IconProps) {
   return (
     <Base {...props}>

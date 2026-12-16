@@ -155,6 +155,10 @@ Every component accepts `className` and spreads standard HTML attributes.
 | `FileUpload` | File upload dropzone with file list, `accept`, `maxSizeMb`, `maxFiles`, and drag & drop |
 | `RichTextEditor` | Dependency-free rich text editor: bold/italic/underline/strike, H2/H3, lists, quote, code block, link, undo/redo, paste sanitization |
 | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | Panel container |
+| `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` | Single/multiple accordion with keyboard navigation |
+| `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` | Controlled/uncontrolled disclosure primitive |
+| `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `CarouselDots` | Native scroll-snap carousel with optional controls and dots |
+| `CodeBlock` | Code block with language label, copy button, and `panel`/`flat` variants |
 | `MetricCard` | KPI tile with label, value, trend, and icon |
 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Accessible tabs |
 | `Timeline`, `TimelineItem` | Vertical timeline with `default`, `success`, `warning`, `danger` tones |
@@ -170,7 +174,7 @@ Every component accepts `className` and spreads standard HTML attributes.
 | `DropdownMenu` | Radix dropdown with labels, separators, items, shortcuts |
 | `Tooltip` | Requires `TooltipProvider` at app root |
 | `ToastProvider`, `useToast` | Toast notifications; wrap app or feature root |
-| `FeedbackBanner`, `InformationAlert` | Inline banners and alerts |
+| `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction` | Unified inline alert: `info`, `success`, `warning`, `danger` |
 | `Progress`, `Skeleton`, `Spinner` | Loading and progress feedback |
 
 ### Charts

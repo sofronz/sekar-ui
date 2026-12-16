@@ -1,20 +1,20 @@
 /**
- * Utility warna untuk derivasi tema Sekar.
+ * Color utilities for Sekar theme derivation.
  *
- * Semua fungsi murni (tanpa DOM) agar mudah diuji dan dipakai di server maupun
- * client. Mendukung input hex 3/6 digit dan `rgb()` / `rgba()`; format lain
- * (mis. `hsl()`, `var(--x)`) menghasilkan `null` sehingga pemanggil bisa
- * mempertahankan nilai default secara aman.
+ * All functions are pure (no DOM) so they are easy to test and can run on both
+ * server and client. Supports 3/6-digit hex and `rgb()` / `rgba()` inputs; other
+ * formats (e.g. `hsl()`, `var(--x)`) return `null` so callers can safely keep
+ * their default values.
  */
 
-/** Warna RGB 0–255 per channel. */
+/** RGB color with 0–255 channels. */
 export interface Rgb {
   r: number;
   g: number;
   b: number;
 }
 
-/** Token aksen turunan yang dihitung dari warna primary. */
+/** Derived accent tokens computed from the primary color. */
 export interface DerivedAccentTokens {
   accentStrong: string;
   accentAlt: string;
@@ -29,10 +29,10 @@ const clamp = (value: number, min = 0, max = 255) =>
   Math.min(max, Math.max(min, value));
 
 /**
- * Parse string warna menjadi RGB.
+ * Parse a color string into RGB.
  *
- * @param input Warna dalam format `#rgb`, `#rrggbb`, `rgb(...)`, atau `rgba(...)`.
- * @returns Objek `Rgb`, atau `null` bila format tidak dikenali.
+ * @param input Color in `#rgb`, `#rrggbb`, `rgb(...)`, or `rgba(...)` format.
+ * @returns An `Rgb` object, or `null` when the format is not recognized.
  */
 export function parseColor(input: string): Rgb | null {
   const value = input.trim();
@@ -69,7 +69,7 @@ export function parseColor(input: string): Rgb | null {
   return null;
 }
 
-/** Konversi RGB ke hex lowercase `#rrggbb`. */
+/** Convert RGB to a lowercase `#rrggbb` hex string. */
 export function toHex({ r, g, b }: Rgb): string {
   const part = (channel: number) =>
     clamp(Math.round(channel)).toString(16).padStart(2, "0");
@@ -77,11 +77,11 @@ export function toHex({ r, g, b }: Rgb): string {
 }
 
 /**
- * Campur dua warna.
+ * Mix two colors.
  *
- * @param a Warna dasar.
- * @param b Warna tujuan.
- * @param weight Proporsi warna `b` (0 = `a` penuh, 1 = `b` penuh).
+ * @param a Base color.
+ * @param b Target color.
+ * @param weight Proportion of color `b` (0 = all `a`, 1 = all `b`).
  */
 export function mixColor(a: Rgb, b: Rgb, weight: number): Rgb {
   const t = Math.min(1, Math.max(0, weight));
@@ -92,7 +92,7 @@ export function mixColor(a: Rgb, b: Rgb, weight: number): Rgb {
   };
 }
 
-/** Relative luminance (WCAG) dari RGB. */
+/** Relative luminance (WCAG) of an RGB color. */
 export function luminance({ r, g, b }: Rgb): number {
   const channel = (value: number) => {
     const c = value / 255;
@@ -101,7 +101,7 @@ export function luminance({ r, g, b }: Rgb): number {
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 }
 
-/** Rasio kontras WCAG antara dua warna. */
+/** WCAG contrast ratio between two colors. */
 export function contrastRatio(a: Rgb, b: Rgb): number {
   const la = luminance(a);
   const lb = luminance(b);
@@ -111,10 +111,10 @@ export function contrastRatio(a: Rgb, b: Rgb): number {
 }
 
 /**
- * Pilih warna teks (putih atau ink) dengan kontras tertinggi di atas warna latar.
+ * Pick the text color (white or ink) with the highest contrast against the background.
  *
- * @param background Warna latar solid.
- * @param ink Warna teks gelap (default `#1b1530`).
+ * @param background Solid background color.
+ * @param ink Dark text color (default `#1b1530`).
  */
 export function contrastText(background: Rgb, ink: Rgb = { r: 0x1b, g: 0x15, b: 0x30 }): string {
   const white: Rgb = { r: 255, g: 255, b: 255 };
@@ -123,24 +123,24 @@ export function contrastText(background: Rgb, ink: Rgb = { r: 0x1b, g: 0x15, b: 
     : toHex(ink);
 }
 
-/** Opsi konteks untuk derivasi token aksen. */
+/** Context options for accent token derivation. */
 export interface DeriveAccentOptions {
-  /** Background halaman; dipakai untuk membuat `accentSoft`. Default `#fff8ec`. */
+  /** Page background; used to build `accentSoft`. Default `#fff8ec`. */
   background?: string;
-  /** Warna teks gelap untuk kontras. Default `#1b1530`. */
+  /** Dark text color for contrast. Default `#1b1530`. */
   ink?: string;
 }
 
 /**
- * Hitung token aksen turunan dari satu warna primary.
+ * Compute derived accent tokens from a single primary color.
  *
- * Menghasilkan `accentStrong`, `accentAlt`, `accentSoft`, `accentHover`,
- * `accentText`, `ring`, dan `switchOnBg` agar seluruh komponen tetap konsisten
- * saat consumer hanya mengganti `accent`.
+ * Produces `accentStrong`, `accentAlt`, `accentSoft`, `accentHover`,
+ * `accentText`, `ring`, and `switchOnBg` so all components stay consistent
+ * when consumers only override `accent`.
  *
- * @param accent Warna primary (hex/rgb).
- * @param options Konteks background & ink.
- * @returns Token turunan, atau `undefined` bila `accent` tidak bisa di-parse.
+ * @param accent Primary color (hex/rgb).
+ * @param options Background & ink context.
+ * @returns Derived tokens, or `undefined` when `accent` cannot be parsed.
  */
 export function deriveAccentTokens(
   accent: string,

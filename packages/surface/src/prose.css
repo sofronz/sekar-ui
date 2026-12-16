@@ -1,10 +1,10 @@
 /*
  * Sekar prose & editor content (v1).
  *
- * `.k-editor-content` dipakai area editable `RichTextEditor`, `.k-prose`
- * untuk rendering konten di luar editor. Kedua class juga kompatibel dengan
- * output editor pihak ketiga (Quill, TinyMCE, Summernote) lewat wrapper class
- * `.k-editor-quill`, `.k-editor-tinymce`, `.k-editor-summernote`.
+ * `.k-editor-content` is used by the `RichTextEditor` editable area, `.k-prose`
+ * is for rendering content outside the editor. Both classes are also compatible
+ * with third-party editor output (Quill, TinyMCE, Summernote) via the wrapper
+ * classes `.k-editor-quill`, `.k-editor-tinymce`, `.k-editor-summernote`.
  */
 
 .k-editor-content,
@@ -245,7 +245,7 @@
   font-weight: 600;
 }
 
-/* Area editable: caret & seleksi mengikuti aksen. */
+/* Editable area: caret & selection follow the accent. */
 .k-editor-input {
   caret-color: var(--k-color-accent);
   outline: none;
@@ -256,7 +256,7 @@
   background-color: var(--k-color-accent-soft);
 }
 
-/* Chrome minimal untuk wrapper editor pihak ketiga. */
+/* Minimal chrome for third-party editor wrappers. */
 .k-editor-quill .ql-toolbar.ql-snow,
 .k-editor-summernote .note-toolbar {
   background-color: var(--k-color-surface);

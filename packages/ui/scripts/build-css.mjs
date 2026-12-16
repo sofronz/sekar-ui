@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 mkdirSync(dist, { recursive: true });
 mkdirSync(resolve(dist, "fonts"), { recursive: true });
 
-/** Salin font CSS + file font dari @fontsource, tulis ulang url ke ./fonts. */
+/** Copy font CSS + font files from @fontsource, rewriting urls to ./fonts. */
 function buildFontsCss() {
   const fontDirs = new Map();
   const cssChunks = [];
@@ -50,7 +50,7 @@ function buildFontsCss() {
   return cssChunks.join("\n\n");
 }
 
-/** Compile utilitas Tailwind yang dipakai komponen internal. */
+/** Compile Tailwind utilities used by the internal components. */
 async function buildTailwindCss() {
   const presetPath = resolve(repo, "packages/tokens/dist/tailwind-preset.js");
   const presetModule = await import(pathToFileURL(presetPath).href);
@@ -86,9 +86,9 @@ const surfaceCss = ["base.css", "panel.css", "effects.css", "prose.css"]
   .join("\n");
 const tailwindCss = await buildTailwindCss();
 
-// Reset minimal agar utility `border-*` bekerja tanpa Tailwind preflight.
+// Minimal reset so `border-*` utilities work without Tailwind preflight.
 const minimalReset = `
-/* Minimal reset (preflight dimatikan agar tidak mengganggu app consumer) */
+/* Minimal reset (preflight disabled so it doesn't interfere with consumer apps) */
 *, ::before, ::after {
   box-sizing: border-box;
   border-width: 0;
@@ -109,7 +109,7 @@ const styles = [
 
 writeFileSync(resolve(dist, "styles.css"), styles);
 
-// Tailwind preset untuk consumer yang ingin extend Tailwind sendiri.
+// Tailwind preset for consumers who want to extend Tailwind themselves.
 const presetSrc = resolve(repo, "packages/tokens/dist/tailwind-preset.js");
 if (existsSync(presetSrc)) copyFileSync(presetSrc, resolve(dist, "tailwind-preset.js"));
 

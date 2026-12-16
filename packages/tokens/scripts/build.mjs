@@ -129,6 +129,7 @@ const preset = {
         border: {
           DEFAULT: c("border"),
           strong: c("borderStrong"),
+          subtle: c("borderSubtle"),
         },
         content: {
           DEFAULT: c("text"),

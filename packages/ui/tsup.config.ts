@@ -11,12 +11,12 @@ export default defineConfig({
   splitting: false,
   sourcemap: false,
   treeshake: true,
-  // Bundle internal workspace packages (termasuk deklarasi tipe).
+  // Bundle internal workspace packages (including type declarations).
   noExternal: [/^@sekar\//],
-  // React & runtime deps tetap external (di-install oleh consumer).
+  // React & runtime deps stay external (installed by the consumer).
   external: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
   async onSuccess() {
-    // Tandai entry sebagai client module (Next.js app router).
+    // Mark the entry as a client module (Next.js app router).
     const file = fileURLToPath(new URL("./dist/index.js", import.meta.url));
     const code = readFileSync(file, "utf8");
     if (!code.startsWith('"use client"')) {

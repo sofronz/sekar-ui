@@ -4,61 +4,61 @@ import * as React from "react";
 import { deriveAccentTokens } from "./color";
 
 /**
- * Token tema yang bisa di-override pemakai.
+ * Theme tokens that users can override.
  *
- * Semua nilai dipetakan ke CSS variables `--k-*` pada `:root`, sehingga
- * komponen Sekar otomatis mengikuti tanpa perlu mengubah class.
+ * Every value is mapped to `--k-*` CSS variables on `:root`, so Sekar
+ * components follow automatically without changing any class names.
  *
- * Saat `accent` diisi, token turunan (`accentStrong`, `accentAlt`,
- * `accentSoft`, `accentHover`, `accentText`, `ring`, `switchOnBg`) dihitung
- * otomatis kecuali di-override eksplisit.
+ * When `accent` is provided, the derived tokens (`accentStrong`, `accentAlt`,
+ * `accentSoft`, `accentHover`, `accentText`, `ring`, `switchOnBg`) are computed
+ * automatically unless explicitly overridden.
  */
 export interface SekarTheme {
-  /** Font untuk heading/display (default: Fredoka). */
+  /** Font for headings/display (default: Fredoka). */
   fontDisplay?: string;
-  /** Font untuk body/UI (default: Plus Jakarta Sans Variable). */
+  /** Font for body/UI (default: Plus Jakarta Sans Variable). */
   fontBody?: string;
-  /** Font monospace. */
+  /** Monospace font. */
   fontMono?: string;
-  /** Warna aksen utama (primary). */
+  /** Main accent color (primary). */
   accent?: string;
-  /** Warna aksen lebih terang (hover/highlight). */
+  /** Lighter accent color (hover/highlight). */
   accentStrong?: string;
-  /** Warna aksen lebih gelap (teks di atas soft background). */
+  /** Darker accent color (text on soft background). */
   accentAlt?: string;
-  /** Background lembut untuk aksen. */
+  /** Soft background for the accent. */
   accentSoft?: string;
-  /** Warna teks di atas aksen solid. */
+  /** Text color on a solid accent. */
   accentText?: string;
-  /** Warna aksen saat hover (default turunan dari `accent`). */
+  /** Accent color on hover (derived from `accent` by default). */
   accentHover?: string;
-  /** Warna focus ring (default `accent`). */
+  /** Focus ring color (default `accent`). */
   ring?: string;
-  /** Background switch saat aktif (default `accent`). */
+  /** Switch background when on (default `accent`). */
   switchOnBg?: string;
-  /** Background switch saat nonaktif. */
+  /** Switch background when off. */
   switchOffBg?: string;
-  /** Warna thumb switch. */
+  /** Switch thumb color. */
   switchThumb?: string;
-  /** Background halaman. */
+  /** Page background. */
   background?: string;
-  /** Warna panel/kartu utama. */
+  /** Primary panel/card color. */
   surface?: string;
-  /** Warna panel sekunder. */
+  /** Secondary panel color. */
   surfaceAlt?: string;
-  /** Warna area inset. */
+  /** Inset area color. */
   surfaceInset?: string;
-  /** Warna teks utama. */
+  /** Primary text color. */
   text?: string;
-  /** Warna teks muted. */
+  /** Muted text color. */
   textMuted?: string;
-  /** Warna border. */
+  /** Border color. */
   border?: string;
-  /** Warna border tebal/ink. */
+  /** Strong/ink border color. */
   borderStrong?: string;
-  /** Warna shadow pop. */
+  /** Pop shadow color. */
   shadow?: string;
-  /** Radius global (angka px atau CSS length). */
+  /** Global radius (number in px or CSS length). */
   radius?: number | string;
 }
 
@@ -98,7 +98,7 @@ const THEME_VARS: Record<Exclude<keyof SekarTheme, "radius">, string> = {
   shadow: "--k-color-shadow",
 };
 
-/** Key tema yang dihitung ulang dari `accent` bila tidak diisi eksplisit. */
+/** Theme keys recomputed from `accent` when not explicitly set. */
 const DERIVED_FROM_ACCENT = [
   "accentStrong",
   "accentAlt",
@@ -110,10 +110,11 @@ const DERIVED_FROM_ACCENT = [
 ] as const;
 
 /**
- * Konversi objek tema menjadi map CSS variable `--k-*`.
+ * Convert a theme object into a `--k-*` CSS variable map.
  *
- * Bila `theme.accent` diisi, token aksen turunan yang tidak disebut eksplisit
- * akan didapat dari {@link deriveAccentTokens} agar palet tetap harmonis.
+ * When `theme.accent` is provided, derived accent tokens that are not
+ * explicitly set come from {@link deriveAccentTokens} so the palette stays
+ * harmonious.
  */
 export function themeToCssVars(theme: SekarTheme): Record<string, string> {
   const vars: Record<string, string> = {};
@@ -142,13 +143,13 @@ export function themeToCssVars(theme: SekarTheme): Record<string, string> {
 }
 
 /**
- * Buat objek tema lengkap dari satu warna primary.
+ * Build a complete theme object from a single primary color.
  *
- * Token turunan aksen dihitung otomatis, lalu field tambahan pada `theme`
- * (font, radius, surface, dst.) menimpa hasil default.
+ * Derived accent tokens are computed automatically, then extra fields in
+ * `theme` (font, radius, surface, etc.) override the defaults.
  *
- * @param theme Tema dengan minimal `accent`.
- * @returns Tema siap dikirim ke `<SekarProvider theme={...} />`.
+ * @param theme Theme with at least `accent`.
+ * @returns Theme ready to pass to `<SekarProvider theme={...} />`.
  */
 export function createSekarTheme(
   theme: SekarTheme & { accent: string },
@@ -161,10 +162,10 @@ export function createSekarTheme(
 }
 
 /**
- * Provider opsional untuk override tema Sekar lewat JS/JSX.
+ * Optional provider to override the Sekar theme from JS/JSX.
  *
- * Menerapkan token sebagai CSS variables di `document.documentElement` dan
- * mengembalikannya saat unmount. Tanpa provider, tema default Sekar dipakai.
+ * Applies tokens as CSS variables on `document.documentElement` and restores
+ * them on unmount. Without a provider, the default Sekar theme is used.
  */
 export function SekarProvider({
   theme,

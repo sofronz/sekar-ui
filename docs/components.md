@@ -20,10 +20,12 @@ import { Button, DataTable, Plus } from "@sofronzz/sekar-ui";
 - `TimeInput` — `HH:mm` picker
 - `Checkbox` — checked / indeterminate / disabled
 - `Switch`, `ToggleButton` / `Toggle`
-- `Progress`, `Separator`, `Spinner`, `Skeleton`
+- `Progress`, `Separator`, `Skeleton`
+- `Spinner` — Sekar-style loading ring (ink outline + accent arc + pixel block); props `size`, `label`, `tone`: `accent` (default) | `current`
 - `FileUpload` — file upload dropzone + file list (`value`, `onChange(files)`, `accept`, `multiple`, `maxSizeMb`, `maxFiles`, `disabled`, `messages`)
 - `RichTextEditor` — dependency-free rich text editor (`value`, `onChange(html)`, `placeholder`, `readOnly`, `disabled`, `minHeight`); content styling via `.k-prose`/`.k-editor-content` and adapters for Quill/TinyMCE/Summernote
 - `Grid` & `GridItem` — responsive 12-column grid (`cols`, `sm/md/lg/xl`, `gap`, `span`)
+- `CodeBlock` — code block with language label + built-in copy button; `variant`: `panel` (default), `flat`; `labels` for localization
 
 ## Data display
 
@@ -45,9 +47,15 @@ import { Button, DataTable, Plus } from "@sofronzz/sekar-ui";
 `DonutChart`, `Sparkline`, `CHART_PALETTE` — lightweight SVG/HTML charts with
 hover tooltips and guide lines.
 
+## Disclosure & carousel
+
+- `Accordion` (`AccordionItem`, `AccordionTrigger`, `AccordionContent`) — `type`: `single` (with `collapsible`) or `multiple`; controlled (`value`/`onValueChange`) or uncontrolled (`defaultValue`); keyboard ArrowUp/ArrowDown/Home/End
+- `Collapsible` (`CollapsibleTrigger`, `CollapsibleContent`) — controlled (`open`/`onOpenChange`) or uncontrolled (`defaultOpen`); content supports `forceMount`
+- `Carousel` (`CarouselContent`, `CarouselItem`, plus optional `CarouselPrevious`, `CarouselNext`, `CarouselDots`) — native scroll-snap; props `loop`, `labels` (`previous`, `next`, `goTo`), `controls`: `none` (default) | `buttons` | `dots` | `both`; items default `basis-full`, override with `className`
+
 ## Feedback & overlays
 
-- `FeedbackBanner`, `InformationAlert`
+- `Alert` (`AlertTitle`, `AlertDescription`, `AlertAction`) — single unified alert. Props: `variant`: `info` | `success` | `warning` | `danger`, `title`, `description`, `action`, `onClose`, `closeLabel`, `icon` (default `true`); or compose children with `AlertTitle`/`AlertDescription`/`AlertAction`. Replaces the former `InformationAlert` and `FeedbackBanner`.
 - `Dialog` (`DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`)
 - `Sheet` (`SheetTrigger`, `SheetContent`, `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetFooter`)
 - `DropdownMenu` (`DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)

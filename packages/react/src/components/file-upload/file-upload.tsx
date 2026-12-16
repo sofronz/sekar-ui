@@ -4,53 +4,53 @@ import * as React from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 
-/** Pesan yang bisa dilokalkan untuk `FileUpload` (placeholder: `{name}`, `{max}`, `{maxFiles}`). */
+/** Localizable messages for `FileUpload` (placeholders: `{name}`, `{max}`, `{maxFiles}`). */
 export interface FileUploadMessages {
-  /** Teks judul dropzone. Default: "Drag & drop files here or". */
+  /** Dropzone heading text. Default: "Drag & drop files here or". */
   dropzone?: string;
-  /** Label tombol pada dropzone. Default: "Choose file". */
+  /** Button label on the dropzone. Default: "Choose file". */
   button?: string;
-  /** Teks bantuan di bawah judul. Default: "Click or drag files to upload". */
+  /** Helper text under the heading. Default: "Click or drag files to upload". */
   hint?: string;
-  /** Label aksesibel tombol hapus file. */
+  /** Accessible label for the remove-file button. */
   remove?: string;
-  /** Pesan file terlalu besar. */
+  /** Message when a file is too large. */
   tooLarge?: string;
-  /** Pesan tipe file tidak sesuai `accept`. */
+  /** Message when a file type does not match `accept`. */
   invalidType?: string;
-  /** Pesan melebihi batas jumlah file. */
+  /** Message when the file count limit is exceeded. */
   maxFiles?: string;
 }
 
 export interface FileUploadProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
-  /** Daftar file terkontrol. */
+  /** Controlled file list. */
   value?: File[];
-  /** Daftar file awal saat tidak terkontrol. */
+  /** Initial file list when uncontrolled. */
   defaultValue?: File[];
-  /** Callback saat daftar file berubah. */
+  /** Callback fired when the file list changes. */
   onChange?: (files: File[]) => void;
-  /** Filter tipe file (format atribut `accept`, mis. `image/*,.pdf`). */
+  /** File type filter (same format as the `accept` attribute, e.g. `image/*,.pdf`). */
   accept?: string;
-  /** Izinkan lebih dari satu file. Default `false`. */
+  /** Allow more than one file. Default `false`. */
   multiple?: boolean;
-  /** Batas ukuran per file dalam MB. */
+  /** Maximum size per file in MB. */
   maxSizeMb?: number;
-  /** Batas maksimum jumlah file. */
+  /** Maximum number of files. */
   maxFiles?: number;
-  /** Nonaktifkan dropzone & input. */
+  /** Disable the dropzone & input. */
   disabled?: boolean;
-  /** Judul utama dropzone (menggantikan pesan `dropzone`). */
+  /** Main dropzone heading (overrides the `dropzone` message). */
   label?: string;
-  /** Teks bantuan (menggantikan pesan `hint`). */
+  /** Helper text (overrides the `hint` message). */
   hint?: string;
-  /** Label tombol pilih file (menggantikan pesan `button`). */
+  /** Choose-file button label (overrides the `button` message). */
   buttonLabel?: string;
-  /** Teks dwibahasa/lokal untuk pesan internal. */
+  /** Localized/bilingual strings for internal messages. */
   messages?: FileUploadMessages;
-  /** Tampilkan daftar file terpilih. Default `true`. */
+  /** Show the selected file list. Default `true`. */
   showFileList?: boolean;
-  /** Atribut `name` untuk input file (berguna pada submit form native). */
+  /** `name` attribute for the file input (useful for native form submission). */
   name?: string;
 }
 
@@ -64,14 +64,14 @@ const DEFAULT_MESSAGES: Required<FileUploadMessages> = {
   maxFiles: "You can add at most {maxFiles} files",
 };
 
-/** Format ukuran file (bytes) menjadi KB/MB yang ringkas. */
+/** Format a file size (bytes) into a compact KB/MB string. */
 export function formatFileSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 KB";
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-/** Cek apakah file cocok dengan string `accept` (mime, wildcard `image/*`, atau ekstensi `.pdf`). */
+/** Check whether a file matches the `accept` string (mime, `image/*` wildcard, or `.pdf` extension). */
 export function matchesAccept(file: File, accept?: string): boolean {
   if (!accept) return true;
   const patterns = accept
@@ -88,13 +88,13 @@ export function matchesAccept(file: File, accept?: string): boolean {
   });
 }
 
-/** Ambil ekstensi file untuk badge (maks. 4 karakter). */
+/** Get the file extension for the badge (max 4 characters). */
 function fileExtension(name: string): string {
   const ext = name.includes(".") ? name.split(".").pop() ?? "" : "";
   return ext.slice(0, 4).toUpperCase() || "FILE";
 }
 
-/** Isi placeholder `{key}` pada template pesan. */
+/** Fill `{key}` placeholders in a message template. */
 function template(text: string, vars: Record<string, string | number>): string {
   let result = text;
   for (const [key, value] of Object.entries(vars)) {
@@ -104,13 +104,12 @@ function template(text: string, vars: Record<string, string | number>): string {
 }
 
 /**
- * Input upload file bergaya Sekar: dropzone dengan border tegas, tombol pilih
- * file, daftar file terpilih (nama, ukuran, hapus), validasi `accept`,
- * `maxSizeMb`, dan `maxFiles`.
+ * Sekar-style file upload input: dropzone with a strong border, choose-file
+ * button, selected file list (name, size, remove), and validation for `accept`,
+ * `maxSizeMb`, and `maxFiles`.
  *
- * Mendukung mode terkontrol (`value` + `onChange`) maupun tidak terkontrol
- * (`defaultValue`). Dapat menerima klik, drag & drop, serta keyboard lewat
- * tombol pilih file.
+ * Supports controlled (`value` + `onChange`) and uncontrolled (`defaultValue`)
+ * modes. Accepts click, drag & drop, and keyboard via the choose-file button.
  */
 export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
   (

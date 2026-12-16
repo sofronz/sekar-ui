@@ -22,6 +22,53 @@ export {
   CardFooter,
 } from "./components/card/card";
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge/badge";
+export {
+  CodeBlock,
+  type CodeBlockProps,
+  type CodeBlockLabels,
+} from "./components/code-block/code-block";
+
+export {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertAction,
+  type AlertProps,
+  type AlertVariant,
+} from "./components/alert/alert";
+export {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+  type AccordionProps,
+  type AccordionItemProps,
+  type AccordionTriggerProps,
+  type AccordionContentProps,
+} from "./components/accordion/accordion";
+export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+  type CollapsibleProps,
+  type CollapsibleTriggerProps,
+  type CollapsibleContentProps,
+} from "./components/collapsible/collapsible";
+export {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  CarouselDots,
+  type CarouselProps,
+  type CarouselLabels,
+  type CarouselControls,
+  type CarouselContentProps,
+  type CarouselItemProps,
+  type CarouselButtonProps,
+  type CarouselDotsProps,
+} from "./components/carousel/carousel";
 export { Separator, type SeparatorProps } from "./components/separator/separator";
 export { Spinner, type SpinnerProps } from "./components/spinner/spinner";
 export { Skeleton, type SkeletonProps } from "./components/skeleton/skeleton";
@@ -168,16 +215,6 @@ export {
   NavigationItem,
   type NavigationItemProps,
 } from "./components/navigation-item/navigation-item";
-export {
-  FeedbackBanner,
-  type FeedbackBannerProps,
-  type BannerTone,
-} from "./components/feedback-banner/feedback-banner";
-export {
-  InformationAlert,
-  type InformationAlertProps,
-  type AlertTone,
-} from "./components/information-alert/information-alert";
 export {
   RichTextEditor,
   sanitizeRichText,

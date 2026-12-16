@@ -5,19 +5,19 @@ import { cn } from "../../lib/cn";
 
 export interface RichTextEditorProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
-  /** HTML konten (mode terkontrol). */
+  /** Content HTML (controlled mode). */
   value?: string;
-  /** HTML awal saat tidak terkontrol. */
+  /** Initial HTML when uncontrolled. */
   defaultValue?: string;
-  /** Callback saat konten berubah (menerima HTML). */
+  /** Callback fired when content changes (receives HTML). */
   onChange?: (html: string) => void;
-  /** Teks placeholder saat konten kosong. */
+  /** Placeholder text when content is empty. */
   placeholder?: string;
-  /** Nonaktifkan editor & toolbar. */
+  /** Disable the editor & toolbar. */
   disabled?: boolean;
-  /** Mode baca saja (toolbar disembunyikan). */
+  /** Read-only mode (toolbar hidden). */
   readOnly?: boolean;
-  /** Tinggi minimal area konten (px atau CSS length). Default 180. */
+  /** Minimum content area height (px or CSS length). Default 180. */
   minHeight?: number | string;
 }
 
@@ -39,11 +39,11 @@ type ToolbarAction =
 
 interface ToolbarButton {
   action: ToolbarAction;
-  /** Glyph yang ditampilkan. */
+  /** Glyph displayed on the button. */
   glyph: string;
-  /** Nama aksesibel. */
+  /** Accessible name. */
   label: string;
-  /** Kelas tambahan untuk glyph (mis. bold/italic). */
+  /** Extra classes for the glyph (e.g. bold/italic). */
   glyphClassName?: string;
 }
 
@@ -81,14 +81,14 @@ const ALLOWED_TAGS = new Set([
 const SAFE_ATTRS = new Set(["href", "src", "alt", "title", "target", "rel", "colspan", "rowspan"]);
 
 /**
- * Bersihkan HTML hasil paste agar aman ditampilkan di editor.
+ * Sanitize pasted HTML so it is safe to render in the editor.
  *
- * Menghapus elemen berbahaya (script/style/iframe/object/embed), tag yang
- * tidak dikenal (diganti teksnya), serta atribut `on*` dan URL `javascript:`.
- * Ini hanya lapisan baseline; consumer tetap wajib sanitasi di server.
+ * Removes dangerous elements (script/style/iframe/object/embed), unknown tags
+ * (their text content is kept), plus `on*` attributes and `javascript:` URLs.
+ * This is only a baseline layer; consumers must still sanitize on the server.
  *
- * @param html HTML mentah dari paste.
- * @returns HTML bersih yang aman ditempel ke editor.
+ * @param html Raw pasted HTML.
+ * @returns Clean HTML that is safe to insert into the editor.
  */
 export function sanitizeRichText(html: string): string {
   if (typeof DOMParser === "undefined") return html;
@@ -131,7 +131,7 @@ export function sanitizeRichText(html: string): string {
   return root.innerHTML;
 }
 
-/** Jalankan perintah format pada dokumen dengan aman (bila tersedia). */
+/** Run a formatting command on the document safely (when available). */
 function exec(command: string, value?: string): boolean {
   try {
     if (typeof document === "undefined" || typeof document.execCommand !== "function") {
@@ -143,7 +143,7 @@ function exec(command: string, value?: string): boolean {
   }
 }
 
-/** Cek status aktif perintah format. */
+/** Check whether a formatting command is active. */
 function queryState(command: string): boolean {
   try {
     return typeof document !== "undefined" && !!document.queryCommandState?.(command);
@@ -152,7 +152,7 @@ function queryState(command: string): boolean {
   }
 }
 
-/** Ambil nama block aktif (`h2`, `h3`, `blockquote`, `pre`). */
+/** Get the active block name (`h2`, `h3`, `blockquote`, `pre`). */
 function queryBlock(): string {
   try {
     return (document.queryCommandValue?.("formatBlock") ?? "").toLowerCase().replace(/[<>]/g, "");
@@ -162,15 +162,15 @@ function queryBlock(): string {
 }
 
 /**
- * Editor teks kaya ringan tanpa dependency eksternal.
+ * Lightweight rich text editor with no external dependencies.
  *
- * Toolbar menyediakan format dasar (bold/italic/underline/strike, heading
- * H2/H3, list, quote, code block, link, clear formatting, undo/redo). Konten
- * berupa string HTML dan dapat dirender di luar editor memakai class
- * `.k-prose` / `.k-editor-content`.
+ * The toolbar provides basic formatting (bold/italic/underline/strike, H2/H3
+ * headings, lists, quote, code block, link, clear formatting, undo/redo).
+ * Content is an HTML string that can be rendered outside the editor using the
+ * `.k-prose` / `.k-editor-content` classes.
  *
- * Catatan keamanan: HTML yang dihasilkan tidak disanitasi untuk penyimpanan;
- * lakukan sanitasi di server sebelum menampilkan konten dari pengguna lain.
+ * Security note: the generated HTML is not sanitized for storage; sanitize on
+ * the server before rendering content from other users.
  */
 export const RichTextEditor = React.forwardRef<HTMLDivElement, RichTextEditorProps>(
   (
@@ -204,7 +204,7 @@ export const RichTextEditor = React.forwardRef<HTMLDivElement, RichTextEditorPro
       [ref],
     );
 
-    // Sinkronkan HTML eksternal ke DOM hanya bila berbeda (mencegah caret jump).
+    // Sync external HTML into the DOM only when different (prevents caret jumps).
     React.useEffect(() => {
       const el = editorRef.current;
       if (!el) return;
