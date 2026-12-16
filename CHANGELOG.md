@@ -2,6 +2,40 @@
 
 All notable changes to Sekar are documented here.
 
+## [1.2.0] — 2026-12-16
+
+### Added
+
+- **`Alert`** (`AlertTitle`, `AlertDescription`, `AlertAction`) — unified alert
+  with `variant`: `info`, `success`, `warning`, `danger`, compact props
+  (`title`, `description`, `action`, `onClose`, `closeLabel`), composable
+  children, and optional status icon. **Replaces `InformationAlert` and
+  `FeedbackBanner` (both removed).**
+- **`Accordion`** (`AccordionItem`, `AccordionTrigger`, `AccordionContent`)
+  — dependency-free single/multiple accordion with keyboard navigation and
+  controlled/uncontrolled API.
+- **`Collapsible`** (`CollapsibleTrigger`, `CollapsibleContent`) —
+  controlled/uncontrolled disclosure primitive.
+- **`Carousel`** (`CarouselContent`, `CarouselItem`, `CarouselPrevious`,
+  `CarouselNext`, `CarouselDots`) — native scroll-snap carousel with looping,
+  `controls` mode (`none` | `buttons` | `dots` | `both`), dot indicators, and
+  localized labels.
+- **`CodeBlock`** — code block with language label, built-in copy button, and
+  `panel`/`flat` variants.
+- New token `--k-color-border-subtle` (`border-border-subtle` in the Tailwind
+  preset).
+
+### Changed
+
+- **`Spinner`** redesigned to match Sekar styling (chunky ink outline ring,
+  accent arc, pixel block) with `label` and `tone` (`accent` | `current`) props
+  and reduced-motion support.
+
+### Removed
+
+- **Breaking:** `InformationAlert` and `FeedbackBanner` exports removed — use
+  `Alert` instead.
+
 ## [1.1.0] — 2026-12-15
 
 ### Added
